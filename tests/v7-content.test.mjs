@@ -96,19 +96,20 @@ test("V7 conceptual task demo is interactive and clearly not live", () => {
   assert.match(demo, /不会触发真实任务/);
 });
 
-test("V7.1 global footer links to both connected-world websites", () => {
+test("V8.2 connected future precedes the compact corporate footer", () => {
+  const home = read("components/v7/DigitalFlagship.tsx");
+  const vision = read("components/v8/ConnectedFuture.tsx");
   const footer = read("components/layout/Footer.tsx");
-  const style = read("app/v7-footer.css");
-  for (const href of ["https://www.waoc.io/", "https://www.weareoneconnection.org/"]) {
-    assert.ok(footer.includes(href), href);
-  }
-  assert.match(footer, /v73-network-footer/);
-  assert.match(footer, /noopener noreferrer/);
-  assert.match(footer, /Intelligence, in connection/);
-  assert.match(footer, /智能之外，连接世界/);
-  assert.match(style, /@media\(max-width:550px\)/);
+  const css = read("app/v8-cinematic.css");
+  assert.match(home, /<ConnectedFuture locale={locale} \/>/);
+  for (const href of ["https://www.waoc.io/", "https://www.weareoneconnection.org/"]) assert.ok(vision.includes(href));
+  assert.match(vision, /noopener noreferrer/);
+  assert.match(vision, /Intelligence creates possibility/);
+  assert.match(vision, /连接赋予方向/);
+  assert.match(footer, /v82-signature-footer/);
+  assert.doesNotMatch(footer, /v73-network-footer|v7-footer-lead/);
+  assert.match(css, /\.v82-future-vision/);
 });
-
 test("V7.3 OneHack is discoverable, bilingual, and bounded to authorized security", () => {
   const page=read("app/[locale]/onehack/page.tsx");
   const products=read("components/v7/EditorialPages.tsx");
@@ -213,4 +214,24 @@ test("V8.1 full Atlas stays on secondary page and offers constellation/list mode
   assert.match(css,/\.v81-atlas-map-galaxy/);
   assert.match(css,/\.v81-atlas-map-directory/);
   assert.match(read("app/globals.css"),/v8-living\.css/);
+});
+
+test("V8.2 restores pearl floating system and introduces three distinct cinematic scenes", () => {
+  const living = read("components/v8/LivingEcosystem.tsx");
+  const home = read("components/v7/DigitalFlagship.tsx");
+  const art = read("components/v8/CinematicArt.tsx");
+  const styles = read("app/v8-cinematic.css");
+  assert.doesNotMatch(living, /v81-living-orbit v81-living-orbit-a/);
+  assert.match(living, /v82-ambient-mist/);
+  assert.match(styles, /\.v81-living\{border:0;background:transparent/);
+  assert.match(styles, /\.v81-living-orbit\{display:none/);
+  assert.match(styles, /v82-float/);
+  for(const name of ["CognitiveBloom","HorizonSculpture","ConnectedRibbon"]) assert.ok(art.includes(name), name);
+  assert.match(home, /<CognitiveBloom/);
+  assert.match(home, /<HorizonSculpture/);
+  assert.match(home, /<ConnectedFuture/);
+  assert.match(styles, /\.v7-research\{background:linear-gradient/);
+  assert.match(styles, /\.v7-ending\{background:linear-gradient/);
+  assert.match(styles, /prefers-reduced-motion:reduce/);
+  assert.match(read("app/globals.css"), /v8-cinematic\.css/);
 });

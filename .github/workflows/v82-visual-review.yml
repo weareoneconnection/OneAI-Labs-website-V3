@@ -2,7 +2,7 @@ name: V8.2 Cinematic Visual Capture
 
 on:
   push:
-    branches: [feat/v8-2-cinematic-living-universe]
+    branches: [feat/v8-2-cinematic-living-universe, feat/v8-2-final-visual-polish]
   workflow_dispatch:
 
 permissions:
@@ -20,16 +20,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Screenshot homepage scenes at desktop and mobile sizes
+      - name: Install lightweight browser control
+        run: npm install --no-save --package-lock=false playwright-core
+      - name: Capture full sections with browser element screenshots
         shell: bash
         run: |
           set -euo pipefail
-          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
-          if [ -z "$CHROME" ]; then
-            echo "::error::Headless Chrome is not available."
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$CHROME_PATH" ]; then
+            echo "::error::Chrome/Chromium missing"
             exit 1
           fi
-          mkdir -p visual-review-v82
           npm run start -- -p 3000 >/tmp/v82-next.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
@@ -38,16 +39,7 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:3000/ >/dev/null
-          for item in "en:/:" "zh:/zh:" "ecosystem:/#ecosystem:ecosystem" "research:/#v7-research-title:research" "closing:/#v7-ending-title:closing" "vision:/#v82-future-title:vision"; do
-            name="${item%%:*}"
-            parts="${item#*:}"
-            route="${parts%%:*}"
-            for viewport in "1440,1000:desktop" "390,844:mobile"; do
-              dims="${viewport%%:*}"
-              label="${viewport#*:}"
-              "$CHROME" --headless --no-sandbox --disable-gpu --hide-scrollbars --disable-dev-shm-usage --virtual-time-budget=2400 --window-size="$dims" --screenshot="visual-review-v82/${name}-${label}.png" "http://127.0.0.1:3000${route}"
-            done
-          done
+          node scripts/v82-visual-capture.mjs
           test "$(find visual-review-v82 -name '*.png' | wc -l)" -eq 12
       - name: Upload visual-review frames
         uses: actions/upload-artifact@v4

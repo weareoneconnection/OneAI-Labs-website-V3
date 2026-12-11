@@ -10,9 +10,13 @@ export function CognitiveBloom() {
       <defs>
         <radialGradient id="v82-bloom-light"><stop stopColor="#FFFFFF" stopOpacity=".85"/><stop offset=".5" stopColor="#BFC0DB" stopOpacity=".37"/><stop offset="1" stopColor="#BFC0DB" stopOpacity="0"/></radialGradient>
         <linearGradient id="v82-bloom-thread" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF" stopOpacity=".92"/><stop offset=".42" stopColor="#8E91B9" stopOpacity=".88"/><stop offset=".75" stopColor="#E7D9F1" stopOpacity=".92"/><stop offset="1" stopColor="#8885AF" stopOpacity=".38"/></linearGradient>
+        <linearGradient id="v82-bloom-glass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFFFFF" stopOpacity=".72"/><stop offset=".38" stopColor="#CAC7E5" stopOpacity=".24"/><stop offset=".67" stopColor="#898EBA" stopOpacity=".5"/><stop offset="1" stopColor="#FAEFFC" stopOpacity=".18"/></linearGradient>
         <radialGradient id="v82-bloom-core" cx=".3" cy=".22"><stop stopColor="#FFFFFF"/><stop offset=".25" stopColor="#E7E4F7"/><stop offset=".65" stopColor="#9497BF"/><stop offset="1" stopColor="#555B80"/></radialGradient>
       </defs>
       <circle cx="325" cy="315" r="284" fill="url(#v82-bloom-light)"/>
+      <g className="v82-bloom-volume">
+        {Array.from({length:9},(_,i)=><ellipse key={i} cx="325" cy="315" rx={45+i*2} ry={175+i*3} fill="url(#v82-bloom-glass)" stroke="#EEE8FA" strokeOpacity=".3" strokeWidth=".9" transform={`rotate(${i*40} 325 315)`} opacity={.13+(i%4)*.035}/>)}
+      </g>
       <g className="v82-bloom-filaments" fill="none" stroke="url(#v82-bloom-thread)">
         {filaments.map(i=><path key={i} d={`M ${325 + 9*Math.cos(i*.18)} ${315 + 9*Math.sin(i*.18)} C ${110+14*i} ${40+i*4} ${550-i*10} ${65+9*i} ${325+245*Math.cos(i*2.399)} ${315+235*Math.sin(i*2.399)}`} strokeWidth={i%5===0?"1.9":".8"} opacity={.32+(i%8)*.08}/>)}
       </g>

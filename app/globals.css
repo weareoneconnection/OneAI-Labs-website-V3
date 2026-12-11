@@ -4,6 +4,7 @@
 @import "./v7.css";
 @import "./v7-deep.css";
 @import "./v7-footer.css";
+@import "./v7-trust.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

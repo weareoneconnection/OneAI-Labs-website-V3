@@ -58,3 +58,28 @@
 @media(max-width:1020px){.v8-atlas-stage{grid-template-columns:1fr}.v8-atlas-map{min-height:460px;border-right:0;border-bottom:1px solid #9DA4BA44}.v8-atlas-detail{min-height:300px}}
 @media(max-width:640px){.v8-atlas{padding:1rem}.v8-atlas-top{gap:.8rem}.v8-atlas-total strong{font-size:1.8rem}.v8-atlas-stage{min-height:0}.v8-atlas-map{min-height:0;padding:1rem .3rem}.v8-atlas-node-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.v8-atlas-node{min-height:90px;padding:.7rem}.v8-atlas-search{width:100%}.v8-atlas-search input{width:100%}.v8-atlas-home{padding:4rem 1.4rem}.v8-atlas-page-hero{padding:5rem 1.4rem}.v8-atlas-page-content{padding:0 1.4rem 5rem}}
 @media(prefers-reduced-motion:reduce){.v8-atlas-node,.v8-atlas-filters button{transition:none!important}.v8-atlas-node:hover{transform:none}}
+
+/* P1: cross-page design foundation. Preserve the approved V7 homepage art direction. */
+.v7-global-header,.v7-footer,.v7-deep-page,.v7-trust-page,.v73-onehack,.v74-recycle,.v8-atlas-page,.v8-research-project{font-kerning:normal;font-feature-settings:"kern" 1}
+.v7-global-header{border-bottom-color:#A6A0BE30;backdrop-filter:blur(20px)}
+.v7-global-header-home{background:#F2EEE8F2}
+.v7-global-header :is(a,button):focus-visible,
+.v7-footer :is(a,button):focus-visible,
+.v7-deep-page :is(a,button):focus-visible,
+.v7-trust-page :is(a,button):focus-visible,
+.v73-onehack :is(a,button):focus-visible,
+.v74-recycle :is(a,button):focus-visible{outline:3px solid #B6A4EC;outline-offset:4px}
+.v7-deep-page h1,.v7-deep-page h2,.v7-footer h2,.v7-trust-page h1,.v73-onehack h1,.v74-recycle h1,.v8-atlas-page h1{text-wrap:balance}
+.v7-deep-page p,.v7-footer p,.v73-onehack p,.v74-recycle p{overflow-wrap:break-word}
+.v7-deep-intro-products{background:#E6E0E7}
+.v7-deep-intro-research{background:#EEE9E3}
+.v7-product-row:hover,.v7-stack-row:hover{background:#BDB7D224}
+.v7-footer{background:#0F1420}
+.v73-network-footer{background:#111722}
+.v7-footer-fine{background:#0E131C}
+html[lang^="zh"] .v7-deep-page h1,
+html[lang^="zh"] .v7-deep-page h2,
+html[lang^="zh"] .v8-research-project h1,
+html[lang^="zh"] .v8-atlas-page h1{letter-spacing:-.045em;line-height:1.17}
+@media(max-width:700px){.v7-deep-page h1,.v8-atlas-page h1,.v7-trust-page h1,.v74-recycle h1{overflow-wrap:break-word}}
+@media(prefers-reduced-motion:reduce){.v8-atlas *, .v8-research-project *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

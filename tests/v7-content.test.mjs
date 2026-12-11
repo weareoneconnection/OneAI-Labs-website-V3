@@ -335,7 +335,7 @@ test("V8.4 final release has a separate OneClaw page and correct metadata", () =
   assert.match(nav,/label: \{ en: "OneClaw", zh: "OneClaw" \}, href: "\/oneclaw"/);
   assert.match(sitemap,/"\/oneclaw"/);
   assert.match(claw,/pageMetadata\(locale,"\/oneclaw"/);
-  assert.match(claw,/Execution needs authority/);
+  assert.match(claw,/Action needs authority/);
   assert.match(claw,/行动必须有授权/);
   assert.match(claw,/href=\{localePath\(locale,"\/agent-os"\)\}/);
   assert.match(home,/String\(i\+1\)\.padStart\(2,"0"\)/);

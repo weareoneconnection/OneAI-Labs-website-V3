@@ -22,7 +22,7 @@ export const theOneFacts: Record<Locale, {
       { value: "6", label: "delivery channels" },
       { value: "3", label: "coding engine paths" }
     ],
-    snapshotNote: "Product-code snapshot verified 29 October 2026. Engine and channel availability depends on workspace configuration."
+    snapshotNote: "Historical product-code snapshot from 29 October 2026, not a current inventory or live benchmark. Actual availability depends on workspace configuration."
   },
   zh: {
     eyebrow: "TheOne · 正式产品",
@@ -36,7 +36,7 @@ export const theOneFacts: Record<Locale, {
       { value: "6", label: "种推送渠道" },
       { value: "3", label: "条编程引擎路径" }
     ],
-    snapshotNote: "数据按 2026 年 10 月 29 日产品代码核验；引擎与渠道的实际可用性取决于工作空间配置。"
+    snapshotNote: "2026 年 10 月 29 日历史产品代码快照，并非当前完整清单或实时基准。实际可用性取决于工作空间配置。"
   }
 };
 

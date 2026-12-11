@@ -12,7 +12,9 @@ release validation live in [`docs/WEBSITE_OPERATIONS.md`](docs/WEBSITE_OPERATION
 OneAI Labs is a commercial website focused on:
 
 - OneAI Core: AI SaaS Operating Layer
-- Seven-system platform: Core, Forge, TheOne, OneMission, OneClaw, OneField and Independent Verifier
+- V6 homepage: a concise intelligence-infrastructure thesis, interactive four-layer system map and deep-page navigation
+- Seven existing platform responsibilities: Core, Forge, TheOne, OneMission, OneClaw, OneField and Independent Verifier
+- OneMind and OneGPU are research tracks, not additional certified production platform systems
 - Applied businesses: OneAI Construction and OneVideo Studio
 - Conversion: product access, assessment and a bounded 30-day governed agent pilot
 
@@ -88,6 +90,7 @@ export const site = {
 ## Route Structure
 
 - `/` - OneAI Labs commercial homepage
+- `/research` - OneMind, independent computing and specialized research with evidence boundaries
 - `/core` - OneAI Core details
 - `/forge` - OneForge capability control plane
 - `/agent-os` - Agent systems overview
@@ -143,6 +146,7 @@ builds stay clean.
 ```bash
 npm ci
 npm run check
+npm run test:content
 npm audit --omit=dev
 git diff --check
 ```

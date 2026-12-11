@@ -4,7 +4,7 @@ This is the canonical source for company facts and public positioning used by th
 corporate website. Product pages may explain a system in more detail, but they must
 not contradict this document.
 
-Last reviewed: 29 October 2026.
+Last reviewed for V6 positioning: 12 December 2026.
 
 ## Legal identity
 
@@ -127,3 +127,32 @@ When company facts, platform ownership or maturity change:
 
 Historical V2 and V3 notes are preserved only as release history and are not current
 company documentation.
+
+
+## V6 website hierarchy — updated 12 December 2026
+
+The public homepage is a **flagship architecture statement**, not an exhaustive
+product directory, investor deck or release dashboard. It contains:
+- OneAI Labs' real-work intelligence-infrastructure thesis.
+- Four navigable layers: Intelligence, Cognition & Control, Durable Execution,
+  Memory & Proof.
+- Four deep-page entrances: Products, Research, Trust and Developers.
+
+Seven existing platform responsibilities remain as documented above. OneMind is
+an adjacent independent cognitive research platform, not an eighth production
+service silently merged into the platform. The read-only OneField ↔ OneMind
+P10.6 protocol was merged and automatically tested in both source repositories;
+real staging credentials, live consent-revocation demonstration and blinded
+paired-task benefits remain separate acceptance gates. The public website
+must not claim that these live checks or production activation occurred.
+
+OneGPU is independent compute R&D and has not been integrated into TheOne or
+OneForge. OneHack, YiVerse and other specialized agents must be portrayed as
+independent exploratory systems unless their public deployment, commercial
+readiness and security scope are verified separately.
+
+No public enterprise customer, service-level commitment, independent assurance
+certification, model-quality increase or universal multi-agent integration may
+be inferred from code milestones. Every research card names what remains
+unverified. Existing product stage labels must also be checked against real
+public service availability before release.

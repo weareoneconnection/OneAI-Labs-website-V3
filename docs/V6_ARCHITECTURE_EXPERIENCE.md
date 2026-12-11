@@ -66,3 +66,4 @@ Required manual Vercel Preview acceptance (not achieved by CI alone):
 - Written production release approval and rollback plan.
 
 Do not automatically deploy or merge this branch into main.
+The V6 interactive architecture uses roving tab focus: Arrow keys, Home and End select layers and keep keyboard focus on the selected node. CI also runs a live localhost route smoke after the production build.

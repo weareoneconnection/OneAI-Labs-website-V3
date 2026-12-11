@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     twitter: {
       card: "summary_large_image",
       title: "OneAI Labs",
-      description: locale === "zh" ? "面向真实工作的可治理 AI 运行平台" : "Governed AI Operating Platform for Real Work",
+      description: locale === "zh" ? "面向真实世界的智能基础设施" : "Intelligence Infrastructure for Real Work",
       images: [socialImage]
     }
   };

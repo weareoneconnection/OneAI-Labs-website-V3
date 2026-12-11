@@ -32,3 +32,16 @@ jobs:
         run: npm run test:content
       - name: Next.js production build
         run: npm run build
+      - name: Bilingual route and metadata smoke
+        run: |
+          npm run start -- -p 3000 > /tmp/oneai-v6-next.log 2>&1 &
+          pid=$!
+          trap 'kill $pid 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          for path in / /zh /platform /zh/platform /research /zh/research /products /zh/products /sitemap.xml /robots.txt; do
+            curl -fsSL --max-redirs 5 --output /dev/null "http://127.0.0.1:3000$path"
+            echo "PASS $path"
+          done

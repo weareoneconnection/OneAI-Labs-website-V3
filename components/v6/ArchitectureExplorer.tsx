@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Cpu, BrainCircuit, Workflow, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { architecturePillars, type PillarId } from "@/data/v6-architecture";
 import { localePath, type Locale } from "@/lib/i18n";
 
@@ -30,6 +30,19 @@ const words = {
 
 export function ArchitectureExplorer({ locale }: { locale: Locale }) {
   const [active, setActive] = useState<PillarId>("governance");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  function onTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const index = architecturePillars.findIndex((item) => item.id === active);
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % architecturePillars.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index + architecturePillars.length - 1) % architecturePillars.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = architecturePillars.length - 1;
+    else return;
+    event.preventDefault();
+    setActive(architecturePillars[next].id);
+    tabRefs.current[next]?.focus();
+  }
   const selected = architecturePillars.find((item) => item.id === active) ?? architecturePillars[1];
   const t = words[locale];
 
@@ -40,14 +53,16 @@ export function ArchitectureExplorer({ locale }: { locale: Locale }) {
         <span className="v6-orbit-indicator" aria-hidden="true"><i /> <i /> <i /></span>
       </div>
       <p className="v6-machine-caption">{t.description}</p>
-      <div className="v6-architecture-grid" role="tablist" aria-label={t.description}>
-        {architecturePillars.map((pillar) => {
+      <div className="v6-architecture-grid" role="tablist" aria-label={t.description} onKeyDown={onTabKeyDown}>
+        {architecturePillars.map((pillar, index) => {
           const Icon = icons[pillar.id];
           const chosen = pillar.id === active;
           return (
             <button
               type="button"
               role="tab"
+              ref={(node) => { tabRefs.current[index] = node; }}
+              tabIndex={chosen ? 0 : -1}
               key={pillar.id}
               id={"v6-pill-" + pillar.id}
               aria-selected={chosen}

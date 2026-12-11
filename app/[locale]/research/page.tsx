@@ -52,7 +52,7 @@ export default async function ResearchPage({ params }: PageParams) {
       <PageHero {...t.hero} ctaHref={localePath(locale,"/platform")} ctaLabel={t.cta}/>
       <section className="site-shell-wide py-16 sm:py-24">
         <div className="flex max-w-3xl flex-col gap-4">
-          <p className="v6-eyebrow"><Microscope size={17} aria-hidden="true"/>{t.heading}</p>
+          <p className="v6-eyebrow"><Microscope size={17} aria-hidden="true"/>{locale === "zh" ? "研究方向 / 01—03" : "RESEARCH FRONTIERS / 01—03"}</p>
           <h2 className="text-2xl font-medium tracking-tight sm:text-4xl">{t.heading}</h2>
           <p className="text-base leading-8 text-slate-400">{t.intro}</p>
         </div>

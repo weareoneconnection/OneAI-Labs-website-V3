@@ -1,8 +1,8 @@
-name: V8.3 Living Intelligence Field Quality
+name: V8.4 Living Energy Sculpture Quality
 
 on:
   push:
-    branches: [feat/v8-3-living-intelligence-field, main]
+    branches: [feat/v8-4-living-energy-sculpture, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
         run: npm run typecheck
       - name: ESLint
         run: npm run lint
-      - name: V8.3 energy field, accessibility and truthful ecosystem gate
+      - name: V8.4 optical sculpture, energy field and ecosystem truth gate
         run: npm run test:content
       - name: Next.js production build
         run: npm run build

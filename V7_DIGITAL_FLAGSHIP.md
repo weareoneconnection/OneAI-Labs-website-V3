@@ -1,21 +1,31 @@
 # OneAI Labs V7.0 — Digital Flagship
 
-## Delivered on the V7 development branch
-- Bilingual six-scene homepage replacing V6 hero and editorial destination stack.
-- Pearl Future visual language: warm paper, lilac metallic sculpture, deep-space technology, interactive ecosystem navigation, research editorial and dark closing statement.
-- CSS-only progressive visual compositions without third-party WebGL dependencies.
-- Responsive mobile node list, semantic sections, reduced-motion fallbacks and links into retained production routes.
-- Clear statement that ecosystem connections are **not** evidence of production system integration.
+## Implemented in PR #4
+- Six-scene bilingual V7 homepage with Pearl Future visual narrative.
+- Global editorial navigation with six audience-first destinations, accessible desktop dropdowns, mobile menu and locale switching.
+- Technology destination replaced with a detailed four-layer responsibility index and explicit boundaries.
+- Research destination rebuilt into three evidence-aware research tracks, with stage and limitations visible beside descriptions.
+- Products destination redesigned with TheOne focus and three further product pathways.
+- Global premium editorial footer, preserving legal, contact, developer and organization routes.
+- Responsive V7 CSS namespaces, reduced-motion support, and preservation of existing legacy deep product pages.
+- V7 content gates replace old V6-specific landing-page assertions; CI workflow updated.
 
-## Architecture preserved
-Existing Next.js 16 App Router, locale routing, metadata, tracked product destinations, product content, privacy and contact routes remain untouched. Global V7 styles are namespaced to `.v7-home` for progressive migration.
+## Files
+- `components/v7/DigitalFlagship.tsx`
+- `components/v7/EditorialPages.tsx`
+- `app/v7.css`, `app/v7-deep.css`, `app/v7-footer.css`
+- `components/layout/Navbar.tsx`, `components/layout/Footer.tsx`
+- `app/[locale]/page.tsx`, `platform/page.tsx`, `research/page.tsx`, `products/page.tsx`
+- `data/nav.ts`, `tests/v7-content.test.mjs`, workflow and package scripts.
 
-## Remaining V7 phases
-1. Full-depth navbar/footer and secondary-page brand system.
-2. Production-backed architecture visualization with verified integration metadata.
-3. Genuine product demos and research publications / evidence registry.
-4. High-fidelity browser visual QA at mobile/tablet/desktop sizes.
-5. CI checks: typecheck, lint, content tests, build, and Lighthouse field or lab measurements.
+## Important content guardrails
+A conceptual ecosystem illustration is not a deployed topology. OneMind remains adjacent research with incomplete live cross-service evaluation; OneGPU remains independent R&D. No fake metrics, customer logos, or unpublished achievements were added.
 
-## Release gate
-This branch is **not production ready** merely because code was committed. Do not merge or deploy before CI, accessibility, cross-browser and bilingual content checks pass. No verified performance or test results are claimed here.
+## Before merge or launch
+1. CI must complete successfully: npm ci, TypeScript, ESLint, V7 content tests, Next production build and bilingual smoke checks.
+2. Review desktop / tablet / mobile screenshots, keyboard operation and reduced-motion behavior.
+3. Confirm performance and accessibility targets using real browser Lighthouse reports.
+4. Review footer legal details, bilingual marketing copy, actual product availability and verified integration statuses.
+5. Review remaining detail pages (Developers, Company, Trust) and consider V7 treatment before a complete flagship release.
+
+No claim is made that design, performance or production release have passed acceptance until evidence is available.

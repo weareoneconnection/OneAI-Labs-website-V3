@@ -1,24 +1,24 @@
 /* OneAI Labs official identity V2: approved bitmap emblem, live accessible wordmark.
    Header uses the standard lockup, footer includes the brand signature and manifesto. */
 .v7-brand{
-  gap:.62rem;
+  gap:.45rem;
   display:inline-flex;
   align-items:center;
   flex-shrink:0;
   text-decoration:none;
 }
 .v7-brand .oneai-official-mark{
-  width:40px;height:40px;display:block;
+  width:58px;height:58px;display:block;
   object-fit:contain;flex:none;
-  border-radius:12px;
-  box-shadow:0 3px 15px rgba(95,75,166,.17);
+  border-radius:0;background:transparent;
+  box-shadow:none;filter:drop-shadow(0 3px 7px rgba(103,71,179,.16));
 }
 .oneai-official-wordmark{display:flex;flex-direction:column;justify-content:center;gap:0;line-height:1.1;color:inherit}
-.oneai-official-wordmark strong{font-weight:820;font-size:1.04rem;letter-spacing:-.035em}
-.oneai-official-wordmark small{font-weight:700;font-size:.48rem;letter-spacing:.42em;margin-left:.13rem;color:#7867AC}
+.oneai-official-wordmark strong{font-weight:820;font-size:1.18rem;letter-spacing:-.035em}
+.oneai-official-wordmark small{font-weight:700;font-size:.55rem;letter-spacing:.42em;margin-left:.13rem;color:#7867AC}
 .v7-brand:focus-visible{outline-offset:5px}
 .oneai-official-footer-lockup{display:flex;align-items:center;gap:1rem}
-.oneai-official-footer-lockup img{width:64px;height:64px;object-fit:contain;border-radius:16px}
+.oneai-official-footer-lockup img{width:64px;height:64px;object-fit:contain;border-radius:0;background:transparent}
 .oneai-official-footer-lockup strong{font-weight:750;letter-spacing:.035em;font-size:1.45rem;color:#F5F2FC}
 .v82-signature-footer .v7-footer-identity .oneai-brand-motto{
   color:#C0AEDF;
@@ -37,13 +37,13 @@
   letter-spacing:.11em;
 }
 @media(max-width:1120px){
-  .v7-brand .oneai-official-mark{width:36px;height:36px}
-  .oneai-official-wordmark strong{font-size:.92rem}
+  .v7-brand .oneai-official-mark{width:49px;height:49px}
+  .oneai-official-wordmark strong{font-size:1.02rem}
 }
 @media(max-width:700px){
-  .v7-brand .oneai-official-mark{width:34px;height:34px;border-radius:10px}
+  .v7-brand .oneai-official-mark{width:43px;height:43px;border-radius:0}
   .v7-brand{gap:.45rem}
-  .oneai-official-wordmark strong{font-size:.86rem}
+  .oneai-official-wordmark strong{font-size:.94rem}
   .oneai-official-wordmark small{font-size:.44rem}
   .oneai-official-footer-lockup img{width:54px;height:54px}
   .v82-signature-footer .v7-footer-fine span:last-child{line-height:1.7}

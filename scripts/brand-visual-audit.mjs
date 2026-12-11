@@ -16,6 +16,16 @@ for(const [locale,width,height] of [["en",1440,900],["zh",1440,900],["en",390,84
  const brand=page.locator("header.v7-global-header a.v7-brand");
  const logo=brand.locator("img.oneai-official-mark");
  const image=await logo.evaluate(el=>({src:el.getAttribute("src"),loaded:el.complete&&el.naturalWidth>0,naturalWidth:el.naturalWidth,width:el.getBoundingClientRect().width}));
+ const logoTransparency=await logo.evaluate(async (img)=>{
+   await img.decode();const canvas=document.createElement("canvas");
+   canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+   const c=canvas.getContext("2d");if(!c)return null;
+   c.drawImage(img,0,0);
+   const sample=(x,y)=>Array.from(c.getImageData(x,y,1,1).data);
+   return {topLeft:sample(0,0),topRight:sample(canvas.width-1,0),center:sample(Math.floor(canvas.width/2),Math.floor(canvas.height/2))};
+ });
+ if(!logoTransparency||logoTransparency.topLeft[3]>10||logoTransparency.topRight[3]>10)errors.push("Logo still has opaque background tile "+locale+" "+width);
+ if(!logoTransparency||logoTransparency.center[3]<110)errors.push("Logo is transparent/blank at the center "+locale+" "+width);
  const wordmark=await brand.locator(".oneai-official-wordmark").innerText();
  const footer=page.locator("footer.v82-signature-footer");
  const motto=await footer.locator(".oneai-brand-motto").innerText();
@@ -30,7 +40,7 @@ for(const [locale,width,height] of [["en",1440,900],["zh",1440,900],["en",390,84
  await page.locator("header.v7-global-header").screenshot({path:headerScreenshot,animations:"disabled"});
  const footerScreenshot=`brand-qa/footer-${locale}-${width}.png`;
  await footer.screenshot({path:footerScreenshot,animations:"disabled"});
- findings.push({locale,width,image,wordmark,motto,footerImage,overflow,jsErrors,headerScreenshot,footerScreenshot});
+ findings.push({locale,width,image,logoTransparency,wordmark,motto,footerImage,overflow,jsErrors,headerScreenshot,footerScreenshot});
  await page.close();
 }
 for(const target of ["/icon","/opengraph-image","/brand/oneai-official-icon.webp"]){

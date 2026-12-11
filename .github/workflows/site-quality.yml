@@ -2,7 +2,7 @@ name: V8.4 Living Energy Sculpture Quality
 
 on:
   push:
-    branches: [feat/v8-4-living-energy-sculpture, feat/final-oneai-logo-brand-release, main]
+    branches: [feat/v8-4-living-energy-sculpture, feat/final-oneai-logo-brand-release, fix/brand-logo-visibility, main]
   pull_request:
     branches: [main]
   workflow_dispatch:

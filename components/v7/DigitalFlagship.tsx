@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { site } from "@/lib/constants";
 import { WorkflowWalkthrough } from "@/components/v7/WorkflowWalkthrough";
 import { LivingIntelligenceField } from "@/components/v7/LivingIntelligenceField";
+import { SceneNavigator } from "@/components/v7/SceneNavigator";
 import { localePath, type Locale } from "@/lib/i18n";
 
 type TextSet = {
@@ -72,7 +73,8 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
     <div className={"v7-home" + (locale === "zh" ? " v7-zh" : "")}>
-      <section className="v7-arrival" aria-labelledby="v7-title">
+      <SceneNavigator locale={locale} />
+      <section id="arrival" className="v7-arrival" aria-labelledby="v7-title">
         <div className="v7-arrival-grid" aria-hidden="true" />
         <div className="v7-arrival-copy">
           <p className="v7-kicker"><span className="v7-kicker-rule" />{t.eyebrow}</p>
@@ -95,7 +97,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <span className="v7-field-index" aria-hidden="true">ONE / INTELLIGENCE / SYSTEMS</span>
       </section>
 
-      <section className="v7-ecosystem" aria-labelledby="v7-map-title">
+      <section id="ecosystem" className="v7-ecosystem" aria-labelledby="v7-map-title">
         <div className="v7-editorial-head">
           <p className="v7-label">{t.mapLabel}</p>
           <h2 id="v7-map-title">{t.mapTitle}</h2>
@@ -122,7 +124,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <Link href={localePath(locale, "/platform")} className="v7-text-link v7-map-cta">{t.viewTechnology}<ArrowRight size={19} aria-hidden="true" /></Link>
       </section>
 
-      <section className="v7-experience" aria-labelledby="v7-experience-title">
+      <section id="experience" className="v7-experience" aria-labelledby="v7-experience-title">
         <div className="v7-experience-head">
           <p className="v7-label">{t.experienceLabel}</p>
           <h2 id="v7-experience-title">{t.experienceTitle}</h2>
@@ -132,7 +134,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <WorkflowWalkthrough locale={locale} />
       </section>
 
-      <section className="v7-research" aria-labelledby="v7-research-title">
+      <section id="research" className="v7-research" aria-labelledby="v7-research-title">
         <div className="v7-research-copy">
           <p className="v7-label">{t.researchLabel}</p>
           <h2 id="v7-research-title">{t.researchTitle}</h2>
@@ -142,7 +144,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <div className="v7-research-visual" aria-hidden="true"><LivingIntelligenceField variant="research" /><span>RESEARCH<br/>IS A<br/><em>FRONTIER.</em></span></div>
       </section>
 
-      <section className="v7-ending" aria-labelledby="v7-ending-title">
+      <section id="future" className="v7-ending" aria-labelledby="v7-ending-title">
         <p className="v7-label">{t.closingLabel}</p>
         <h2 id="v7-ending-title">{t.closingTitle}<br/><em>{t.closingAccent}</em></h2>
         <p>{t.closingBody}</p>

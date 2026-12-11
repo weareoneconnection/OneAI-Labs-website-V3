@@ -10,7 +10,10 @@ const content = {
     explore: "Explore", platform: "Technology", research: "Research", products: "Products", developers: "Developers",
     company: "Company", about: "About", trust: "Trust & evidence", careers: "Careers", contact: "Contact",
     connect: "A conversation can change what comes next.", action: "Get in touch",
-    legal: "Legal", privacy: "Privacy", terms: "Terms", rights: "All rights reserved."
+    legal: "Legal", privacy: "Privacy", terms: "Terms", rights: "All rights reserved.",
+    networkEyebrow: "BEYOND THE LAB", networkTitle: "Part of a wider connected world.",
+    waocLabel: "WAOC", waocText: "Explore the wider connection ecosystem.",
+    manifestoLabel: "We Are One Connection", manifestoText: "Explore the manifesto and the philosophy of connection."
   },
   zh: {
     statement: "探索人工智能之后的世界。",
@@ -18,7 +21,10 @@ const content = {
     explore: "探索", platform: "技术", research: "研究", products: "产品", developers: "开发者",
     company: "公司", about: "关于我们", trust: "可信与证据", careers: "加入我们", contact: "联系",
     connect: "每一次交流，都可能成为下一段旅程的起点。", action: "联系我们",
-    legal: "法律", privacy: "隐私", terms: "条款", rights: "保留所有权利。"
+    legal: "法律", privacy: "隐私", terms: "条款", rights: "保留所有权利。",
+    networkEyebrow: "超越实验室", networkTitle: "连接更广阔的世界。",
+    waocLabel: "WAOC", waocText: "探索更广泛的连接生态。",
+    manifestoLabel: "We Are One Connection", manifestoText: "探索连接宣言与共同的理念。"
   }
 } as const;
 
@@ -36,8 +42,24 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="v7-footer-identity"><strong>OneAI Labs</strong><p>{site.legalName}<br/>{site.registrationNo}</p><p>{t.connect}</p></div>
       <nav aria-label={t.explore}><h3>{t.explore}</h3>{link(t.platform,"/platform")}{link(t.research,"/research")}{link(t.products,"/products")}{link(t.developers,"/developers")}</nav>
       <nav aria-label={t.company}><h3>{t.company}</h3>{link(t.about,"/company")}{link(t.trust,"/trust")}{link(t.careers,"/careers")}{link(t.contact,"/contact")}</nav>
-      <nav aria-label={t.legal}><h3>{t.legal}</h3>{link(t.privacy,"/privacy")}{link(t.terms,"/terms")}<a href={site.docsUrl}>Core Docs</a><a href={site.waocUrl}>WAOC Network</a></nav>
+      <nav aria-label={t.legal}><h3>{t.legal}</h3>{link(t.privacy,"/privacy")}{link(t.terms,"/terms")}<a href={site.docsUrl}>Core Docs</a></nav>
     </div>
+    <section className="v7-connected-world" aria-labelledby="v7-connected-title">
+      <div className="v7-connected-heading">
+        <p>{t.networkEyebrow}</p>
+        <h2 id="v7-connected-title">{t.networkTitle}</h2>
+      </div>
+      <div className="v7-connected-links">
+        <a href="https://www.waoc.io/" target="_blank" rel="noopener noreferrer" aria-label="WAOC (opens in a new tab)">
+          <span><small>01 / CONNECTION ECOSYSTEM</small><strong>{t.waocLabel}</strong><em>{t.waocText}</em></span>
+          <ArrowUpRight size={25} aria-hidden="true" />
+        </a>
+        <a href="https://www.weareoneconnection.org/" target="_blank" rel="noopener noreferrer" aria-label="We Are One Connection (opens in a new tab)">
+          <span><small>02 / THE MANIFESTO</small><strong>{t.manifestoLabel}</strong><em>{t.manifestoText}</em></span>
+          <ArrowUpRight size={25} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
     <div className="v7-footer-fine"><span>© {new Date().getFullYear()} OneAI Labs. {t.rights}</span><a href={`mailto:${site.email}`}>{site.email}</a><span>INTELLIGENCE / RESEARCH / REALITY</span></div>
   </footer>;
 }

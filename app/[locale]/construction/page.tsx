@@ -58,8 +58,8 @@ const content = {
     ],
     twinCaption: "Figures are what the running product reports on its demo project, calibration status included.",
     stackEyebrow: "How it connects",
-    stackHeading: "Which parts of the platform Construction actually runs on.",
-    stackBody: "Construction is not a separate stack with a shared logo. It consumes the same layers described across this site, which is why its governance claims are the platform's governance claims.",
+    stackHeading: "How Construction relates to the OneAI Labs architecture.",
+    stackBody: "The layers below describe the intended architecture and responsibility boundaries. Exact live integrations and governance controls must be verified against the current Construction deployment; brand affiliation alone is not proof of production interoperability.",
     stack: [
       { layer: "OneAI Core", role: "Model access, routing and cost guards behind every document, answer and forecast.", icon: Layers },
       { layer: "OneForge", role: "The capability lifecycle: evaluated training, release gates and rollback for the models it runs.", icon: ShieldCheck },
@@ -109,8 +109,8 @@ const content = {
     ],
     twinCaption: "图中数字来自运行中的产品在其演示项目上的真实输出，包含其校准状态。",
     stackEyebrow: "如何连接",
-    stackHeading: "Construction 实际跑在平台的哪几层上。",
-    stackBody: "Construction 不是一套换了标的独立技术栈。它消费的就是本站描述的同一批层次——所以它的治理承诺，就是平台的治理承诺。",
+    stackHeading: "Construction 与 OneAI Labs 技术架构的关系。",
+    stackBody: "以下展示平台相关能力的架构定位与职责边界。实际生产集成、治理控制及具体部署状态，需要以 Construction 当前版本和可核验的运行证据为准，品牌关联本身不等于已实现系统互通。",
     stack: [
       { layer: "OneAI Core", role: "每一份文档、每一个回答、每一次预测背后的模型接入、路由与成本护栏。", icon: Layers },
       { layer: "OneForge", role: "能力生命周期：它所用模型的评测训练、发布门禁与回滚。", icon: ShieldCheck },

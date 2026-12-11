@@ -70,6 +70,39 @@ try {
     await page.close();
   }
 
+
+  // Actual V8.4 motion verification. Static reduced-motion screenshots cannot
+  // prove that the Canvas scene is alive on regular desktop browsers.
+  {
+    const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1,reducedMotion:"no-preference"});
+    const pageErrors=[];
+    page.on("pageerror",e=>pageErrors.push(e.message));
+    await page.goto(origin+"/",{waitUntil:"networkidle"});
+    const section=page.locator(".v81-ecosystem-home");
+    await section.scrollIntoViewIfNeeded();
+    const canvas=section.locator("canvas.v83-energy-canvas");
+    await canvas.waitFor({state:"visible"});
+    const measure=()=>canvas.evaluate(el=>{
+      const c=el.getContext("2d");
+      if(!c)return {filled:0,sum:0};
+      const data=c.getImageData(0,0,el.width,el.height).data;
+      let filled=0,sum=0;
+      for(let i=3;i<data.length;i+=160){if(data[i]>0)filled++;sum+=data[i]}
+      return {filled,sum};
+    });
+    await page.waitForTimeout(850);
+    const first=await measure();
+    await page.waitForTimeout(1100);
+    const second=await measure();
+    if(first.filled<25||second.filled<25)report.errors.push("V8.4 live Canvas energy field appears blank on desktop");
+    if(first.sum===second.sum)report.errors.push("V8.4 live Canvas energy field did not advance frames");
+    await page.addStyleTag({content: ".v7-global-header { visibility:hidden!important }"});
+    const screenshot="release-audit/screenshots/ecosystem-live-energy-en-1440.png";
+    await section.screenshot({path:screenshot,animations:"allow"});
+    report.motion={first,second,screenshot,pageErrors};
+    if(pageErrors.length)report.errors.push(...pageErrors.map(x=>"live motion: "+x));
+    await page.close();
+  }
   // Product/detail pages: visual smoke at actual desktop and mobile widths,
   // including localized headings, runtime errors, and any horizontal overflow.
   report.productViews=[];

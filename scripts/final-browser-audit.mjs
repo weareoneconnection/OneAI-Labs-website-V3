@@ -62,6 +62,7 @@ try {
     const recycle=section.locator(".v81-living-node",{hasText:"AI Recycle OS"});await recycle.click();
     const details=await section.locator(".v81-living-info").innerText();
     if(!/research|研发/i.test(details))report.errors.push("AI Recycle classification not visible "+locale);
+    await page.addStyleTag({content: ".v7-global-header { visibility: hidden !important; }"});
     const filename=`release-audit/screenshots/ecosystem-${locale}-${width}.png`;
     await section.screenshot({path:filename,animations:"disabled"});
     report.views.push({locale,width,count,geometry,consoleErrors,filename});

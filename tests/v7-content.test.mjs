@@ -115,7 +115,7 @@ test("V7.3 OneHack is discoverable, bilingual, and bounded to authorized securit
   const nav=read("data/nav.ts");
   const sitemap=read("app/sitemap.ts");
   assert.match(page, /authorized assessment/i);
-  assert.match(page, /明确授权/);
+  assert.match(page, /授权边界/);
   assert.match(page, /Research principles/);
   assert.match(page, /pageMetadata/);
   assert.match(products, /OneHack/);

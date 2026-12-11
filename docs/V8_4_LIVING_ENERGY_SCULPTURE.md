@@ -18,3 +18,14 @@ The V8.3 energy field appeared too faint on a light Pearl Future background. V8.
 - Keyboard/screen-reader, reduced motion and contrast verification.
 - Actual Lighthouse/Core Web Vitals. CI does not substitute for human design sign-off.
 - No automatic main merge or production deployment.
+
+## V8.4 Ecosystem completeness correction
+- The homepage curation increased from **8 to 12** named systems, restoring OneClaw, OneMission, OneAI Bot and OneAI Trading OS.
+- OneClaw and OneMission already existed in the canonical registry; OneAI Bot and Trading OS were added to the registry, with independently scoped, bilingual descriptions and maturity limits.
+- A dedicated bilingual OneAI Bot page was added; the existing Trading OS product page is reused.
+- The complete Atlas now derives 14 total records automatically. AI Recycle OS remains independent R&D and OneGPU remains a separate research entry outside the homepage selection.
+- The 12-node design is intentionally balanced around the sculptural center on desktops. Tablet/mobile switches to 3/2-column accessible controls without shrinking labels into unreadable planetary dots.
+- Selected energy rays derive their angle from the actual selected node coordinates rather than a hard-coded eight-angle array.
+- Regression tests check count, exact missing entries, registration, route links, responsive layout and bilingual navigation.
+
+Do not label the twelve systems as verified technical integrations. The constellation is a **brand exploration metaphor**.

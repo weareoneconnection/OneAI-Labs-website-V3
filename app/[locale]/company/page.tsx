@@ -57,7 +57,7 @@ const content = {
       { title: "Reversible by default", text: "Promotions can be rolled back, and have been. Reversibility is demonstrated rather than promised.", icon: RotateCcw },
       { title: "Named accountability", text: "Every release has an approver, and a promotion needs a second principal with separate credentials.", icon: GitBranch }
     ],
-    proofNote: "The figures behind these are on the homepage, taken from OneForge's control plane.",
+    proofNote: "Review current evidence and underlying system records; the flagship homepage is not a live metrics dashboard.",
     proofLink: "See the measured figures",
     commercialEyebrow: "How to work with us",
     commercialHeading: "Use the product today, or prove one workflow with us.",
@@ -232,7 +232,7 @@ export default async function CompanyPage({ params }: PageParams) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <p className="text-sm leading-6 text-slate-500">{t.proofNote}</p>
             <Link
-              href={localePath(locale, "/")}
+              href={localePath(locale, "/evidence")}
               className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-oneai-cyan transition hover:text-cyan-200"
             >
               {t.proofLink} <ArrowUpRight className="h-4 w-4" />

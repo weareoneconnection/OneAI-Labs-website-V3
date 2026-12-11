@@ -838,3 +838,7 @@
   .oa-mg-node span { display: none; }
   .oa-mg-core { width: 124px; height: 124px; }
 }
+
+/* V8.4 final QA: contain the legacy Construction twin and links at narrow CJK viewports.
+   Clip only the horizontal axis; do not cut off vertical content. */
+.oa-construction-page { max-width: 100%; overflow-x: clip; }

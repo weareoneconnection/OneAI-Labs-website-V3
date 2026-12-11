@@ -53,8 +53,8 @@ const content = {
       },
       cta: {
         heading: "See the Trading OS cockpit live.",
-        body: "The dry-run cockpit shows scan, decision, guardrail and journal state in one operating layer — no account or deposit involved.",
-        openLabel: "Open Trading OS",
+        body: "The Trading OS opens in its own application. Sign-in may be required to explore its scan, decision, risk guardrail and journal workflows; no deposit is necessary to view the research interface.",
+        openLabel: "Open Trading OS sign-in",
         href: PRODUCT_URL,
         demoLabel: "Request Demo"
       },
@@ -95,8 +95,8 @@ const content = {
       },
       cta: {
         heading: "在线体验 Trading OS 驾驶舱。",
-        body: "试运行驾驶舱在一个操作层里展示扫描、决策、护栏和日志状态——不涉及任何账户或入金。",
-        openLabel: "打开 Trading OS",
+        body: "Trading OS 将在独立应用中打开，查看市场研究、风险护栏与交易日志等功能可能需要登录；浏览研究界面不需要入金。",
+        openLabel: "进入 Trading OS 登录页",
         href: PRODUCT_URL,
         demoLabel: "预约演示"
       },

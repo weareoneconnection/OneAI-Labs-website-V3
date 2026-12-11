@@ -5,10 +5,10 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const copy = {
   en: {
-    eyebrow: "AI RECYCLE OS / DIGITAL ASSET REGENERATION",
+    eyebrow: "AI RECYCLE OS / RESEARCH & DEVELOPMENT",
     title: "Give digital assets\na second life.",
     intro: "AI Recycle OS is an independent asset-regeneration and lifecycle research platform. Its current reference implementation provides deterministic source cleanup, recoverable jobs, static evaluation and auditable artifact records.",
-    state: "R&D / REFERENCE PLATFORM",
+    state: "IN RESEARCH & DEVELOPMENT / REFERENCE PLATFORM",
     index: "WHAT THE REFERENCE PLATFORM DOES",
     features: [
       { name: "Asset lifecycle", detail: "Import source-code assets, record versions and trace their origin." },
@@ -23,10 +23,10 @@ const copy = {
     contact: "Discuss AI Recycle OS", research: "Explore research", source: "Source repository"
   },
   zh: {
-    eyebrow: "AI RECYCLE OS / 数字资产再生",
+    eyebrow: "AI RECYCLE OS / 数字资产再生研发",
     title: "让数字资产，\n焕发新的生命力。",
     intro: "AI Recycle OS 是独立研发的数字资产再生与生命周期平台。当前参考实现已具备确定性源代码清理、可恢复任务、静态评估和可审计产物记录等基础能力。",
-    state: "研发阶段 / 参考平台",
+    state: "正在研发 / 参考平台",
     index: "已实现的参考平台能力",
     features: [
       { name: "资产生命周期", detail: "导入源代码资产，记录版本、来源与历史变更。" },

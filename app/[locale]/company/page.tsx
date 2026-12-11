@@ -101,7 +101,7 @@ const content = {
       { title: "默认可回退", text: "晋级可以回滚，而且真的回滚过。可回退是被证明的，不是被承诺的。", icon: RotateCcw },
       { title: "责任落到人", text: "每一次发布都有审批人，每一次晋级都需要第二主体用独立凭证签核。", icon: GitBranch }
     ],
-    proofNote: "支撑这些原则的数字在首页，取自 OneForge 的控制平面。",
+    proofNote: "相关证据与评估结果应以独立来源为准；新版首页不再展示实时指标。",
     proofLink: "查看实测数字",
     commercialEyebrow: "如何与我们合作",
     commercialHeading: "今天就使用产品，或与我们共同验证一个流程。",

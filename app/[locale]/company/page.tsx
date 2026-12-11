@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, GitBranch, RotateCcw, ScrollText, ShieldCheck } from "lucide-react";
-import { PageHero } from "@/components/sections/PageHero";
 import { CompanyProfileSection } from "@/components/sections/CompanyProfileSection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { site } from "@/lib/constants";
@@ -57,7 +56,7 @@ const content = {
       { title: "Reversible by default", text: "Promotions can be rolled back, and have been. Reversibility is demonstrated rather than promised.", icon: RotateCcw },
       { title: "Named accountability", text: "Every release has an approver, and a promotion needs a second principal with separate credentials.", icon: GitBranch }
     ],
-    proofNote: "The figures behind these are on the homepage, taken from OneForge's control plane.",
+    proofNote: "Review current evidence and underlying system records; the flagship homepage is not a live metrics dashboard.",
     proofLink: "See the measured figures",
     commercialEyebrow: "How to work with us",
     commercialHeading: "Use the product today, or prove one workflow with us.",
@@ -102,7 +101,7 @@ const content = {
       { title: "默认可回退", text: "晋级可以回滚，而且真的回滚过。可回退是被证明的，不是被承诺的。", icon: RotateCcw },
       { title: "责任落到人", text: "每一次发布都有审批人，每一次晋级都需要第二主体用独立凭证签核。", icon: GitBranch }
     ],
-    proofNote: "支撑这些原则的数字在首页，取自 OneForge 的控制平面。",
+    proofNote: "相关证据与评估结果应以独立来源为准；新版首页不再展示实时指标。",
     proofLink: "查看实测数字",
     commercialEyebrow: "如何与我们合作",
     commercialHeading: "今天就使用产品，或与我们共同验证一个流程。",
@@ -136,13 +135,12 @@ export default async function CompanyPage({ params }: PageParams) {
 
   return (
     <>
-      <PageHero
-        eyebrow={t.hero.eyebrow}
-        title={t.hero.title}
-        description={t.hero.description}
-        ctaHref={`mailto:${site.email}`}
-        ctaLabel={t.hero.ctaLabel}
-      />
+      <header className="v7-company-hero">
+        <p className="v7-deep-eyebrow">{t.hero.eyebrow} / ONEAI LABS</p>
+        <h1>{t.hero.title}</h1>
+        <p>{t.hero.description}</p>
+        <a href={`mailto:${site.email}`}>{t.hero.ctaLabel}<ArrowUpRight size={18} aria-hidden="true" /></a>
+      </header>
 
       <section className="site-shell-wide section-y">
         <div className="max-w-3xl">
@@ -232,7 +230,7 @@ export default async function CompanyPage({ params }: PageParams) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <p className="text-sm leading-6 text-slate-500">{t.proofNote}</p>
             <Link
-              href={localePath(locale, "/")}
+              href={localePath(locale, "/evidence")}
               className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-oneai-cyan transition hover:text-cyan-200"
             >
               {t.proofLink} <ArrowUpRight className="h-4 w-4" />

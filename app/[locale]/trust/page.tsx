@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Database, FileText, Gauge, ShieldCheck, ShieldQuestion, UserCheck } from "lucide-react";
 
-import { PageHero } from "@/components/sections/PageHero";
-import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { site } from "@/lib/constants";
 import { localePath } from "@/lib/i18n";
 import { pageMetadata, type PageParams } from "@/lib/seo";
@@ -124,54 +122,34 @@ export async function generateMetadata({ params }: PageParams) {
 export default async function TrustPage({ params }: PageParams) {
   const { locale } = await params;
   const t = content[locale];
-
-  return (
-    <>
-      <PageHero
-        eyebrow={t.hero.eyebrow}
-        title={t.hero.title}
-        description={t.hero.description}
-        ctaHref={localePath(locale, "/evidence")}
-        ctaLabel={t.hero.ctaLabel}
-      />
-
-      <section className="border-b border-white/10">
-        <div className="site-shell-wide section-y">
-          <div className="grid gap-4 md:grid-cols-2">
-            {groups.map((group) => {
-              const Icon = group.icon;
-              return (
-                <div key={group.key} className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-oneai-bg text-oneai-cyan">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-white">{t.headings[group.key as keyof typeof t.headings]}</h3>
-                  </div>
-                  <ul className="mt-5 space-y-3">
-                    {group.items.map((item) => (
-                      <li key={item.en} className="text-sm leading-6 text-slate-400">
-                        {locale === "zh" ? item.zh : item.en}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+  return <div className="v7-trust-page">
+    <header className="v7-trust-hero">
+      <div className="v7-trust-halo" aria-hidden="true" />
+      <p className="v7-deep-eyebrow">{t.hero.eyebrow} / ONEAI LABS</p>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.description}</p>
+      <Link className="v7-trust-arrow" href={localePath(locale, "/evidence")}>{t.hero.ctaLabel}<ArrowUpRight size={19} aria-hidden="true" /></Link>
+      <span className="v7-trust-index" aria-hidden="true">TRUST / GOVERNANCE / REALITY</span>
+    </header>
+    <section className="v7-trust-index-section" aria-label={locale === "zh" ? "可信与治理领域" : "Trust and governance domains"}>
+      {groups.map((group, index) => {
+        const Icon = group.icon;
+        return <article className="v7-trust-domain" key={group.key}>
+          <div className="v7-trust-number">0{index + 1} / 06</div>
+          <div className="v7-trust-domain-copy">
+            <div className="v7-trust-domain-title"><Icon size={24} strokeWidth={1.5} aria-hidden="true" /><h2>{t.headings[group.key as keyof typeof t.headings]}</h2></div>
+            <ul>{group.items.map(item => <li key={item.en}>{locale === "zh" ? item.zh : item.en}</li>)}</ul>
           </div>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={localePath(locale, "/evidence")} className="inline-flex items-center gap-2 text-sm font-semibold text-oneai-cyan transition hover:text-cyan-200">
-              {t.evidenceLink} <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-sm font-semibold text-oneai-cyan transition hover:text-cyan-200">
-              {t.contactLink} <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <FinalCTASection locale={locale} />
-    </>
-  );
+        </article>;
+      })}
+    </section>
+    <section className="v7-trust-outro">
+      <p className="v7-deep-eyebrow">{locale === "zh" ? "证明比宣称更重要" : "EVIDENCE OVER CLAIMS"}</p>
+      <h2>{locale === "zh" ? "真正的信任，经得起检验。" : "Trust should be inspectable."}</h2>
+      <div className="v7-trust-actions">
+        <Link href={localePath(locale, "/evidence")}>{t.evidenceLink}<ArrowUpRight size={19} aria-hidden="true" /></Link>
+        <a href={`mailto:${site.email}`}>{t.contactLink}<ArrowUpRight size={19} aria-hidden="true" /></a>
+      </div>
+    </section>
+  </div>;
 }

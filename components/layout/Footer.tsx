@@ -1,178 +1,43 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/constants";
 import { localePath, type Locale } from "@/lib/i18n";
-import { LogoMark } from "@/components/brand/LogoMark";
 
 const content = {
   en: {
-    blurb: "Intelligence infrastructure for real-world work: models, governed control, durable execution, trusted memory and evidence.",
-    incorporated: "Incorporated",
-    openCore: "Open OneAI Core",
-    docs: "Core Docs",
-    rights: "All rights reserved.",
-    privacy: "Privacy Policy",
-    terms: "Terms of Use",
-    columns: [
-      {
-        heading: "Platform",
-        links: [
-          ["Architecture", "/platform"],
-          ["Research", "/research"],
-          ["OneAI Core", "/core"],
-          ["OneForge", "/forge"],
-          ["TheOne", "/theone"],
-          ["OneMission", "/mission"],
-          ["OneField", "/field"],
-          ["Agent Systems", "/agent-os"],
-          ["Studio", "/studio"],
-          ["Pricing", "/pricing"]
-        ]
-      },
-      {
-        heading: "Products",
-        links: [
-          ["All products", "/products"],
-          ["OneAI Construction", "/construction"],
-          ["OneVideo Studio", "/video"],
-          ["Industries", "/industries"],
-          ["AI agent development", "/solutions/agents"],
-          ["30-Day Agent Pilot", "/pilot"],
-          ["Enterprise AI training", "/solutions/training"]
-        ]
-      },
-      {
-        heading: "Trust",
-        links: [
-          ["Evidence", "/evidence"],
-          ["Trust Center", "/trust"],
-          ["Developers", "/developers"]
-        ]
-      },
-      {
-        heading: "Company",
-        links: [
-          ["About", "/company"],
-          ["Careers", "/careers"],
-          ["Contact", "/contact"],
-          ["Privacy", "/privacy"],
-          ["Terms", "/terms"]
-        ]
-      }
-    ]
+    statement: "Building what comes after AI.",
+    intro: "Research, technology and products for a world shaped by intelligence.",
+    explore: "Explore", platform: "Technology", research: "Research", products: "Products", developers: "Developers",
+    company: "Company", about: "About", trust: "Trust & evidence", careers: "Careers", contact: "Contact",
+    connect: "A conversation can change what comes next.", action: "Get in touch",
+    legal: "Legal", privacy: "Privacy", terms: "Terms", rights: "All rights reserved."
   },
   zh: {
-    blurb: "连接模型、认知治理、持久执行、可信记忆与可验证结果的智能基础设施。",
-    incorporated: "注册于",
-    openCore: "打开 OneAI Core",
-    docs: "Core 文档",
-    rights: "保留所有权利。",
-    privacy: "隐私政策",
-    terms: "使用条款",
-    columns: [
-      {
-        heading: "平台",
-        links: [
-          ["核心架构", "/platform"],
-          ["前沿研究", "/research"],
-          ["OneAI Core", "/core"],
-          ["OneForge", "/forge"],
-          ["TheOne", "/theone"],
-          ["OneMission", "/mission"],
-          ["OneField", "/field"],
-          ["Agent 系统", "/agent-os"],
-          ["Studio", "/studio"],
-          ["定价", "/pricing"]
-        ]
-      },
-      {
-        heading: "产品",
-        links: [
-          ["全部产品", "/products"],
-          ["OneAI Construction", "/construction"],
-          ["OneVideo Studio", "/video"],
-          ["行业", "/industries"],
-          ["AI 智能体开发", "/solutions/agents"],
-          ["30 天 Agent 试点", "/pilot"],
-          ["企业 AI 训练", "/solutions/training"]
-        ]
-      },
-      {
-        heading: "信任",
-        links: [
-          ["Evidence 证据", "/evidence"],
-          ["Trust Center", "/trust"],
-          ["开发者文档", "/developers"]
-        ]
-      },
-      {
-        heading: "公司",
-        links: [
-          ["关于我们", "/company"],
-          ["加入我们", "/careers"],
-          ["联系我们", "/contact"],
-          ["隐私政策", "/privacy"],
-          ["使用条款", "/terms"]
-        ]
-      }
-    ]
+    statement: "探索人工智能之后的世界。",
+    intro: "以研究、技术与产品，探索智能塑造未来的无限可能。",
+    explore: "探索", platform: "技术", research: "研究", products: "产品", developers: "开发者",
+    company: "公司", about: "关于我们", trust: "可信与证据", careers: "加入我们", contact: "联系",
+    connect: "每一次交流，都可能成为下一段旅程的起点。", action: "联系我们",
+    legal: "法律", privacy: "隐私", terms: "条款", rights: "保留所有权利。"
   }
 } as const;
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = content[locale];
-
-  return (
-    <footer className="border-t border-white/10 bg-oneai-bg">
-      <div className="site-shell-wide grid gap-10 py-10 sm:py-12 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))]">
-        <div className="min-w-0">
-          <div className="flex items-center gap-3">
-            <LogoMark className="h-10 w-10 shrink-0" />
-            <div>
-              <div className="text-lg font-semibold">OneAI Labs</div>
-            </div>
-          </div>
-          <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">{t.blurb}</p>
-          <p className="mt-4 break-words text-xs leading-6 text-slate-500">
-            {site.legalName} · {site.registrationNo} · {t.incorporated} {site.incorporatedOn}
-          </p>
-        </div>
-        {t.columns.map((column) => (
-          <div key={column.heading} className="min-w-0">
-            <h3 className="text-sm font-semibold text-white">{column.heading}</h3>
-            <div className="mt-4 grid gap-2">
-              {column.links.map(([label, href]) => (
-                <Link key={href} href={localePath(locale, href)} className="text-sm text-slate-400 hover:text-white">
-                  {label}
-                </Link>
-              ))}
-              {/* The off-site surfaces hang off the column they belong to rather than
-                  in a separate "Ecosystem" list nobody was looking for. */}
-              {column.heading === "Platform" || column.heading === "平台" ? (
-                <a href={site.appUrl} className="text-sm text-slate-400 hover:text-white">{t.openCore}</a>
-              ) : null}
-              {column.heading === "Trust" || column.heading === "信任" ? (
-                <>
-                  <a href={site.docsUrl} className="text-sm text-slate-400 hover:text-white">{t.docs}</a>
-                  <a href={site.apiUrl} className="break-all text-sm text-slate-400 hover:text-white">{site.apiUrl.replace("https://", "")}</a>
-                </>
-              ) : null}
-              {column.heading === "Company" || column.heading === "公司" ? (
-                <>
-                  <a href={site.waocUrl} className="text-sm text-slate-400 hover:text-white">WAOC Network</a>
-                  <a href={`mailto:${site.email}`} className="break-all text-sm text-slate-400 hover:text-white">{site.email}</a>
-                </>
-              ) : null}
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="border-t border-white/10 px-4 py-6 text-center text-xs text-slate-500">
-        <span>© {new Date().getFullYear()} OneAI Labs. {t.rights}</span>
-        <span className="mx-2 text-slate-700">·</span>
-        <Link href={localePath(locale, "/privacy")} className="hover:text-slate-300">{t.privacy}</Link>
-        <span className="mx-2 text-slate-700">·</span>
-        <Link href={localePath(locale, "/terms")} className="hover:text-slate-300">{t.terms}</Link>
-      </div>
-    </footer>
-  );
+  const link = (label: string, path: string) => <Link href={localePath(locale,path)}>{label}</Link>;
+  return <footer className="v7-footer">
+    <div className="v7-footer-lead">
+      <span className="v7-footer-eyebrow">ONEAI LABS / BEYOND INTELLIGENCE</span>
+      <h2>{t.statement}</h2>
+      <p>{t.intro}</p>
+      <Link href={localePath(locale,"/contact")} className="v7-footer-cta">{t.action}<ArrowUpRight size={19} aria-hidden="true"/></Link>
+    </div>
+    <div className="v7-footer-bottom">
+      <div className="v7-footer-identity"><strong>OneAI Labs</strong><p>{site.legalName}<br/>{site.registrationNo}</p><p>{t.connect}</p></div>
+      <nav aria-label={t.explore}><h3>{t.explore}</h3>{link(t.platform,"/platform")}{link(t.research,"/research")}{link(t.products,"/products")}{link(t.developers,"/developers")}</nav>
+      <nav aria-label={t.company}><h3>{t.company}</h3>{link(t.about,"/company")}{link(t.trust,"/trust")}{link(t.careers,"/careers")}{link(t.contact,"/contact")}</nav>
+      <nav aria-label={t.legal}><h3>{t.legal}</h3>{link(t.privacy,"/privacy")}{link(t.terms,"/terms")}<a href={site.docsUrl}>Core Docs</a><a href={site.waocUrl}>WAOC Network</a></nav>
+    </div>
+    <div className="v7-footer-fine"><span>© {new Date().getFullYear()} OneAI Labs. {t.rights}</span><a href={`mailto:${site.email}`}>{site.email}</a><span>INTELLIGENCE / RESEARCH / REALITY</span></div>
+  </footer>;
 }

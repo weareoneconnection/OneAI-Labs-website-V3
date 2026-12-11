@@ -7,18 +7,18 @@ import { site } from "@/lib/constants";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
-  en: { title: "OneField · Trusted Shared Reality Layer", description: "OneField provides tenant-scoped evidence, consent, context and verifier-linked records across the OneAI operating platform." },
-  zh: { title: "OneField · 可信共享现实层", description: "OneField 为 OneAI 运行平台提供租户隔离的证据、授权、上下文与 Verifier 关联记录。" }
+  en: { title: "OneField · Trusted Memory & Coordination", description: "OneField provides a tenant-scoped memory graph, consent-gated knowledge, revocable access and evidence references for governed AI systems." },
+  zh: { title: "OneField · 可信记忆与协作基础设施", description: "OneField 通过租户隔离记忆图谱、Consent 授权、可撤销知识读取与验证证据引用，构建可信协作基础设施。" }
 };
 
 const content = {
   en: {
-    hero: { eyebrow: "OneField", title: "A shared reality every agent can verify.", description: "OneField preserves cross-system evidence and scoped context without confusing memory with permission or current mission state." },
+    hero: { eyebrow: "OneField", title: "Shared knowledge. Clear permission.", description: "A versioned memory and coordination layer that keeps tenant identity, consent, source provenance and independent verification distinct." },
     features: [
       { title: "Tenant Isolation", description: "Core records carry tenant identity and are constrained by database-level policy.", icon: FileLock2 },
       { title: "Consent Receipts", description: "Purpose, principal and consent are recorded before sensitive context is reused.", icon: BadgeCheck },
-      { title: "Scoped Context", description: "Agents receive the smallest context pack needed for the current task.", icon: Layers3 },
-      { title: "Evidence Reconciliation", description: "Delivery attempts, acknowledgements and verifier links make missing facts visible.", icon: RefreshCcw }
+      { title: "Versioned Memory Graph", description: "Knowledge references retain version and provenance; stale or revoked projections fail closed.", icon: Layers3 },
+      { title: "Revocable Knowledge Grants", description: "Read-only OneMind P10.6 protocol checks authorization revision; real cross-service staging is still pending.", icon: RefreshCcw }
     ],
     detail: {
       workflow: { eyebrow: "Shared reality", heading: "From settled outcome to reusable context.", steps: [
@@ -36,12 +36,12 @@ const content = {
     } satisfies VerticalDetailContent
   },
   zh: {
-    hero: { eyebrow: "OneField", title: "每个 Agent 都能验证的共享现实。", description: "OneField 保存跨系统证据与限定范围的上下文，同时保持记忆、权限和当前 Mission 状态彼此分离。" },
+    hero: { eyebrow: "OneField", title: "共享知识，明确授权边界。", description: "以版本化记忆与协作网络为基础，清晰区分租户身份、Consent、来源证据及独立验证。" },
     features: [
       { title: "租户隔离", description: "核心记录携带租户身份，并由数据库级策略约束。", icon: FileLock2 },
       { title: "授权回执", description: "敏感上下文复用前，记录用途、主体与授权。", icon: BadgeCheck },
-      { title: "限定上下文", description: "Agent 只获得当前任务所需的最小上下文包。", icon: Layers3 },
-      { title: "证据对账", description: "投递尝试、确认与 Verifier 关联让缺失事实可见。", icon: RefreshCcw }
+      { title: "版本化记忆图谱", description: "知识引用包含版本与来源信息，过期或撤销的图谱投影会被阻断。", icon: Layers3 },
+      { title: "可撤销知识授权", description: "OneMind P10.6 只读协议核验授权修订值；真实跨服务预发布联调仍待完成。", icon: RefreshCcw }
     ],
     detail: {
       workflow: { eyebrow: "共享现实", heading: "从已结算结果到可复用上下文。", steps: [
@@ -61,4 +61,4 @@ const content = {
 } as const;
 
 export async function generateMetadata({ params }: PageParams) { const { locale } = await params; return pageMetadata(locale, "/field", meta); }
-export default async function FieldPage({ params }: PageParams) { const { locale } = await params; const t = content[locale]; return <><PageHero {...t.hero} /><section className="site-shell py-16 sm:py-20"><div className="m-carousel gap-4 md:grid md:grid-cols-2 lg:grid-cols-4">{t.features.map((item) => <FeatureCard key={item.title} {...item} />)}</div><div className="mt-8 flex items-center gap-3 rounded-2xl border border-emerald-300/20 bg-emerald-300/[0.04] p-5 text-sm leading-6 text-slate-300"><Database className="h-5 w-5 shrink-0 text-emerald-200" /><span>Evidence → Consent → Verification link → Context pack → Reconciliation</span></div></section><VerticalDetail locale={locale} content={t.detail} /><FinalCTASection locale={locale} /></>; }
+export default async function FieldPage({ params }: PageParams) { const { locale } = await params; const t = content[locale]; return <><PageHero {...t.hero} /><section className="site-shell py-16 sm:py-20"><div className="m-carousel gap-4 md:grid md:grid-cols-2 lg:grid-cols-4">{t.features.map((item) => <FeatureCard key={item.title} {...item} />)}</div><div className="mt-8 flex items-center gap-3 rounded-2xl border border-emerald-300/20 bg-emerald-300/[0.04] p-5 text-sm leading-6 text-slate-300"><Database className="h-5 w-5 shrink-0 text-emerald-200" /><span>{locale === "zh" ? "记忆版本 → Consent → 授权修订 → 证据引用 → 受控知识读取" : "Memory version → Consent → Authorization revision → Evidence reference → Scoped knowledge read"}</span></div></section><VerticalDetail locale={locale} content={t.detail} /><FinalCTASection locale={locale} /></>; }

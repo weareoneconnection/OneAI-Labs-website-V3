@@ -15,7 +15,7 @@ const labels = {
     download: "Download Desktop",
     learn: "TheOne inside the OneAI platform",
     imageAlt: "TheOne web workspace with example content",
-    imageNote: "Current product interface with example content; not a live task or benchmark result."
+    imageNote: "Representative product interface from the prior release; not a live task, current feature audit or benchmark result."
   },
   zh: {
     official: "访问 TheOne 官网",
@@ -23,7 +23,7 @@ const labels = {
     download: "下载桌面版",
     learn: "了解 TheOne 在 OneAI 平台中的位置",
     imageAlt: "TheOne 网页工作空间，包含示例内容",
-    imageNote: "当前产品界面，包含示例内容；不是实时任务或性能测试结果。"
+    imageNote: "前一版本的代表性产品界面，包含示例内容；不是实时任务、当前功能验收或性能基准。"
   }
 } as const;
 

@@ -8,7 +8,7 @@ const content = {
   en: {
     eyebrow: "Agent Systems",
     heading: "Govern intent. Persist the mission. Execute and prove the result.",
-    body: "TheOne, OneMission, OneClaw and OneField separate reasoning, operational truth, side effects and shared evidence. Independent verification sits between action and accepted fact.",
+    body: "TheOne, OneMission, OneClaw and OneField separate reasoning, operational truth, side effects and shared evidence. Independent verification sits between action and accepted fact. This responsibility map is not evidence that every live integration has been deployed.",
     cards: [
       { title: "TheOne", description: "The governed agent kernel: turns a goal into a policy-aware plan and execution contract.", icon: Cpu, href: "/theone" },
       { title: "OneMission", description: "The durable mission runtime: task graphs, assignments, leases, recovery, approvals and verified completion.", icon: ListChecks, href: "/mission" },
@@ -20,7 +20,7 @@ const content = {
   zh: {
     eyebrow: "Agent Systems",
     heading: "治理意图，持久化 Mission，执行并验证结果。",
-    body: "TheOne、OneMission、OneClaw 与 OneField 将推理、运行事实、副作用和共享证据分离；独立验证位于动作与可信事实之间。",
+    body: "TheOne、OneMission、OneClaw 与 OneField 将推理、运行事实、副作用和共享证据分离；独立验证位于动作与可信事实之间。本职责示意不代表所有跨系统连接已经完成生产部署。",
     cards: [
       { title: "TheOne", description: "受治理的 Agent 内核：把目标转化为符合策略的计划与执行契约。", icon: Cpu, href: "/theone" },
       { title: "OneMission", description: "持久 Mission 运行时：任务图、分配、租约、恢复、审批与验证后完成。", icon: ListChecks, href: "/mission" },

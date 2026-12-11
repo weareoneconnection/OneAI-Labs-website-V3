@@ -45,15 +45,11 @@ export function AgentOSSection({ locale }: { locale: Locale }) {
         <AgentFlowDiagram />
       </div>
       <div className="mt-12 m-carousel gap-4 md:grid md:grid-cols-2 xl:grid-cols-4">
-        {t.cards.map((card) =>
-          card.href ? (
-            <Link key={card.title} href={localePath(locale, card.href)} className="group block">
-              <FeatureCard title={card.title} description={card.description} icon={card.icon} />
-            </Link>
-          ) : (
-            <FeatureCard key={card.title} title={card.title} description={card.description} icon={card.icon} />
-          )
-        )}
+        {t.cards.map((card) => (
+          <Link key={card.title} href={localePath(locale, card.href)} className="group block">
+            <FeatureCard title={card.title} description={card.description} icon={card.icon} />
+          </Link>
+        ))}
       </div>
       <Link href={localePath(locale, "/theone")} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-oneai-cyan transition hover:text-cyan-200">
         {t.goDeeper} <ArrowUpRight className="h-4 w-4" />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, CircleDot, Sparkles } from "lucide-react";
 import { ecosystemEntries, type EcosystemEntry } from "@/data/ecosystem";
 import { localePath, type Locale } from "@/lib/i18n";
+import { LivingEnergyField } from "@/components/v8/LivingEnergyField";
 
 /** Hand-composed selection for a visually calm editorial homepage.
  * All content, maturity boundaries and links come from the shared registry.
@@ -43,6 +44,7 @@ export function LivingEcosystem({locale}:{locale:Locale}){
   const [selected,setSelected]=useState<string|null>(null);
   const t=copy[locale];
   const current=nodes.find(x=>x.id===selected);
+  const activeIndex=nodes.findIndex(x=>x.id===selected);
   return <div className="v81-living" aria-label={t.eyebrow}>
     <div className="v81-living-top">
       <div><span className="v81-living-eyebrow"><Sparkles size={15} aria-hidden="true"/>{t.eyebrow}</span><p>{t.description}</p></div>
@@ -50,15 +52,18 @@ export function LivingEcosystem({locale}:{locale:Locale}){
     </div>
     <div className="v81-living-visual">
       <div className="v82-ambient-mist" aria-hidden="true"/>
+      <LivingEnergyField activeIndex={activeIndex >= 0 ? activeIndex : null} />
       <div className="v81-living-center" aria-label={t.center}>
         <span className="v81-living-core" aria-hidden="true"/>
+        <span className="v83-energy-skin" aria-hidden="true"/>
         <strong>OneAI</strong><small>LABS</small>
       </div>
       <div className="v81-living-nodes" role="group" aria-label={t.select}>
         {nodes.map((entry,i)=><button type="button" key={entry.id}
           className={"v81-living-node v81-type-"+entry.category+(entry.id===selected?" is-selected":"")}
           style={{"--node-x":position[entry.id as keyof typeof position].x,"--node-y":position[entry.id as keyof typeof position].y,"--float-delay":`${i * -.65}s`} as CSSProperties}
-          aria-pressed={entry.id===selected} onClick={()=>setSelected(v=>v===entry.id?null:entry.id)}>
+          aria-pressed={entry.id===selected} onClick={()=>setSelected(v=>v===entry.id?null:entry.id)}
+          onMouseEnter={()=>setSelected(entry.id)}>
           <span className="v81-living-node-dot" aria-hidden="true"/>
           <span>{entry.name}</span><small>0{i+1}</small>
         </button>)}

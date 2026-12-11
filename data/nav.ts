@@ -10,7 +10,7 @@ export const navEntries: NavEntry[] = [
     { label: { en: "Architecture", zh: "技术架构" }, href: "/platform", hint: { en: "Boundaries, responsibilities, evidence", zh: "职责边界、体系与证据" } },
     { label: { en: "OneAI Core", zh: "OneAI Core" }, href: "/core" },
     { label: { en: "OneForge", zh: "OneForge" }, href: "/forge" },
-    { label: { en: "OneClaw", zh: "OneClaw" }, href: "/agent-os", hint: { en: "Governed agent execution", zh: "受控智能体执行" } },
+    { label: { en: "OneClaw", zh: "OneClaw" }, href: "/oneclaw", hint: { en: "Governed agent execution", zh: "受控智能体执行" } },
     { label: { en: "OneMission", zh: "OneMission" }, href: "/mission", hint: { en: "Mission runtime", zh: "任务运行时" } },
     { label: { en: "OneField", zh: "OneField" }, href: "/field" },
     { label: { en: "Evidence", zh: "证据" }, href: "/evidence" }

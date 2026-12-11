@@ -7,10 +7,11 @@ import { useEffect, useRef } from "react";
  * The scene is rendered only while visible. Reduced-motion and no-canvas
  * contexts preserve the CSS optical sculpture and accessible HTML controls.
  */
-export function LivingEnergyField({ activeIndex }: { activeIndex: number | null }) {
+export function LivingEnergyField({ activeIndex, activeAngle }: { activeIndex: number | null; activeAngle: number | null }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(activeIndex);
-  useEffect(() => { activeRef.current = activeIndex; }, [activeIndex]);
+  const angleRef = useRef(activeAngle);
+  useEffect(() => { activeRef.current = activeIndex; angleRef.current = activeAngle; }, [activeIndex, activeAngle]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -29,8 +30,7 @@ export function LivingEnergyField({ activeIndex }: { activeIndex: number | null 
       radius: .82 + (i % 7) * .054,
       size: .55 + (i % 5) * .36
     }));
-    // 8 positions mirror selected outer labels editorially; no deployed links.
-    const directions = [-2.3, -1.57, -.68, .07, .77, 1.64, 2.39, Math.PI];
+    // Directions are calculated from actual HTML label coordinates, not a hard-coded eight-node list.
     let pointerX = 0, pointerY = 0;
     function resize() {
       if (!canvas || !ctx) return;
@@ -117,9 +117,9 @@ export function LivingEnergyField({ activeIndex }: { activeIndex: number | null 
         ctx.beginPath(); ctx.arc(x, y, i % 4 === 0 ? 2.7 : 1.65, 0, pi2); ctx.fill();
       }
       const index = activeRef.current;
-      if (index !== null && index >= 0 && index < directions.length) {
+      if (index !== null && index >= 0 && angleRef.current !== null) {
         // A temporary editorial selection beam, not a real service-connection line.
-        const angle = directions[index];
+        const angle = angleRef.current;
         const endX = centerX + Math.cos(angle) * scale * 2.35;
         const endY = centerY + Math.sin(angle) * scale * 1.83;
         const grad = ctx.createLinearGradient(centerX, centerY, endX, endY);

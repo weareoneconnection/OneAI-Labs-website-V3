@@ -14,6 +14,7 @@ const routes = [
   "/video",
   "/products",
   "/onehack",
+  "/ai-recycle",
   "/evidence",
   "/trust",
   "/industries",

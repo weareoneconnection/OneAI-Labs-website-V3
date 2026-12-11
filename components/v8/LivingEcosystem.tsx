@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CircleDot, Orbit } from "lucide-react";
 import { ecosystemEntries, type EcosystemEntry } from "@/data/ecosystem";
@@ -59,7 +59,7 @@ export function LivingEcosystem({locale}:{locale:Locale}){
       <div className="v81-living-nodes" role="group" aria-label={t.select}>
         {nodes.map((entry,i)=><button type="button" key={entry.id}
           className={"v81-living-node v81-type-"+entry.category+(entry.id===selected?" is-selected":"")}
-          style={{"--node-x":position[entry.id as keyof typeof position].x,"--node-y":position[entry.id as keyof typeof position].y} as React.CSSProperties}
+          style={{"--node-x":position[entry.id as keyof typeof position].x,"--node-y":position[entry.id as keyof typeof position].y} as CSSProperties}
           aria-pressed={entry.id===selected} onClick={()=>setSelected(v=>v===entry.id?null:entry.id)}>
           <span className="v81-living-node-dot" aria-hidden="true"/>
           <span>{entry.name}</span><small>0{i+1}</small>

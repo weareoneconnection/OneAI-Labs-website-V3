@@ -40,3 +40,9 @@ V7.2 **refines** the accepted V7 Pearl Future aesthetic, rather than restarting 
 
 ## Merge policy
 Stacked PR against `feat/v7-1-connected-universe` until V7.1 PR is merged. After V7.1 merges to main, rebase or retarget V7.2 against main, rerun full CI, and review the exact resulting diff. No auto merge or production deployment.
+
+## Complete-brand touchpoints implemented
+- Share cards (`app/opengraph-image.tsx`) now use the Pearl Future palette, minimal brand thesis and restrained optical motif instead of the older blue/gold control-plane promotion.
+- The browser icon (`app/icon.tsx`) now uses a small-scale, high-contrast optical glyph.
+- EN/ZH metadata in `app/[locale]/layout.tsx` uses the current V7.2 brand line while retaining product/technical discovery keywords.
+- A dedicated workflow (`.github/workflows/v7-visual-preview.yml`) builds the site and records ten viewport screenshots (EN/ZH home, Technology, Research, Products, each at desktop/mobile). **The artifacts are for human review, not automated design acceptance.**

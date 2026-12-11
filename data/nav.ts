@@ -18,6 +18,7 @@ export const navEntries: NavEntry[] = [
     { label: { en: "Research frontiers", zh: "研究前沿" }, href: "/research" },
     { label: { en: "OneMind", zh: "OneMind" }, href: "/research/onemind" },
     { label: { en: "OneGPU", zh: "OneGPU" }, href: "/research/onegpu" },
+    { label: { en: "AI Recycle OS", zh: "AI Recycle OS" }, href: "/ai-recycle", hint: { en: "Research & development", zh: "正在研发" } },
     { label: { en: "OneHack research", zh: "OneHack 研究" }, href: "/research/onehack" }
   ] },
   { label: { en: "Products", zh: "产品" }, items: [
@@ -26,7 +27,6 @@ export const navEntries: NavEntry[] = [
     { label: { en: "OneAI Construction", zh: "OneAI Construction" }, href: "/construction" },
     { label: { en: "OneVideo Studio", zh: "OneVideo Studio" }, href: "/video" },
     { label: { en: "OneHack", zh: "OneHack" }, href: "/onehack", hint: { en: "Authorized security research", zh: "授权安全研究" } },
-    { label: { en: "AI Recycle OS", zh: "AI Recycle OS" }, href: "/ai-recycle", hint: { en: "Digital asset regeneration", zh: "数字资产再生" } },
     { label: { en: "Enterprise pilot", zh: "企业试点" }, href: "/pilot" },
     { label: { en: "Pricing", zh: "定价" }, href: "/pricing" }
   ] },

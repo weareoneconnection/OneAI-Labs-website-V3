@@ -18,7 +18,7 @@ test("V7 routes render bilingual flagship and three editorial pages", () => {
 
 test("V7 homepage has semantic headings, accessible link destinations and maturity disclosure", () => {
   const home = read("components/v7/DigitalFlagship.tsx");
-  for(const section of ["v7-arrival", "v7-field", "v8-atlas-home", "v7-experience", "v7-research", "v7-ending"]) {
+  for(const section of ["v7-arrival", "v7-field", "v81-ecosystem-home", "v7-experience", "v7-research", "v7-ending"]) {
     assert.match(home, new RegExp(section));
   }
   assert.match(home, /aria-labelledby/);
@@ -151,7 +151,7 @@ test("V8 is a single-source registry with explicit independent research boundari
   for (const name of ["OneAI Core","OneForge","TheOne","OneMission","OneClaw","OneField","OneVideo Studio","OneHack","AI Recycle OS","OneMind","OneGPU"]) assert.ok(data.includes(name), name);
   assert.match(data, /Not integrated into TheOne or OneForge/);
   assert.match(data, /Static cleanup is not autonomous AI repair/);
-  assert.match(main, /IntelligenceAtlas/);
+  assert.match(main, /LivingEcosystem/);
   assert.match(deep, /researchEntries/);
   assert.match(deep, /productEntries/);
 });
@@ -177,4 +177,40 @@ test("V8 research dossiers have independent bilingual routes and bounded factual
   assert.match(read("app/sitemap.ts"), /"\/research\/onegpu"/);
   assert.match(read("app/sitemap.ts"), /"\/research\/onehack"/);
   assert.match(read("data/nav.ts"), /"\/ecosystem"/);
+});
+
+test("V8.1 homepage is a curated central constellation, not the full Atlas directory", () => {
+  const home=read("components/v7/DigitalFlagship.tsx");
+  const living=read("components/v8/LivingEcosystem.tsx");
+  const css=read("app/v8-living.css");
+  assert.match(home,/LivingEcosystem/);
+  assert.doesNotMatch(home,/IntelligenceAtlas/);
+  assert.match(living,/v81-living-center/);
+  assert.match(living,/OneAI/);
+  assert.match(living,/featuredIds/);
+  assert.match(living,/onehack/);
+  assert.match(living,/ai-recycle/);
+  assert.match(living,/onefield/);
+  assert.match(living,/onemind/);
+  assert.match(living,/ecosystemEntries/);
+  assert.match(living,/aria-pressed/);
+  assert.match(living,/独立研究/);
+  assert.match(living,/technical integration/);
+  assert.match(css,/\.v81-living-center/);
+  assert.match(css,/@media\(max-width:700px\)/);
+  assert.match(css,/prefers-reduced-motion:reduce/);
+});
+test("V8.1 full Atlas stays on secondary page and offers constellation/list modes", () => {
+  const atlas=read("components/v8/IntelligenceAtlas.tsx");
+  const subpage=read("app/[locale]/ecosystem/page.tsx");
+  const css=read("app/v8-living.css");
+  assert.match(atlas,/view, setView/);
+  assert.match(atlas,/Constellation/);
+  assert.match(atlas,/Directory/);
+  assert.match(atlas,/aria-pressed/);
+  assert.match(atlas,/v81-atlas-map-/);
+  assert.match(subpage,/IntelligenceAtlas/);
+  assert.match(css,/\.v81-atlas-map-galaxy/);
+  assert.match(css,/\.v81-atlas-map-directory/);
+  assert.match(read("app/globals.css"),/v8-living\.css/);
 });

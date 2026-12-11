@@ -3,8 +3,8 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 export async function generateMetadata({ params }: PageParams) {
   const { locale } = await params;
   return pageMetadata(locale, "/products", {
-    en: { title: "Products · OneAI Labs", description: "Explore TheOne, OneAI Construction, OneVideo Studio and OneAI Core." },
-    zh: { title: "产品 · OneAI Labs", description: "探索 TheOne、OneAI Construction、OneVideo Studio 和 OneAI Core。" }
+    en: { title: "Products · OneAI Labs", description: "Explore TheOne, OneAI Construction, OneVideo Studio, OneAI Core and OneHack." },
+    zh: { title: "产品 · OneAI Labs", description: "探索 TheOne、OneAI Construction、OneVideo Studio、OneAI Core 和 OneHack。" }
   });
 }
 export default async function ProductsPage({ params }: PageParams) {

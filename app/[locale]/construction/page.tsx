@@ -143,7 +143,7 @@ export default async function ConstructionPage({ params }: PageParams) {
   const t = content[locale];
 
   return (
-    <>
+    <div className="oa-construction-page">
       <PageHero
         eyebrow={t.hero.eyebrow}
         title={t.hero.title}
@@ -271,6 +271,6 @@ export default async function ConstructionPage({ params }: PageParams) {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

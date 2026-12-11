@@ -367,3 +367,14 @@ test("Official OneAI Labs brand V2 uses approved image, correct spelling and man
   assert.match(css,/oneai-brand-motto/);
   assert.match(read("app/globals.css"),/brand-identity\.css/);
 });
+
+test("Logo visibility fix replaces dark tile with transparent approved symbol",()=>{
+ const navbar=read("components/layout/Navbar.tsx");
+ const footer=read("components/layout/Footer.tsx");
+ const css=read("app/brand-identity.css");
+ assert.match(navbar,/oneai-official-symbol-transparent.webp/);
+ assert.match(footer,/oneai-official-symbol-transparent.webp/);
+ assert.match(css,/background:transparent/);
+ assert.match(css,/box-shadow:none/);
+ assert.match(css,/width:58px;height:58px/);
+});

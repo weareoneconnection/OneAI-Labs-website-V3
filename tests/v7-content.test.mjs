@@ -323,3 +323,23 @@ test("V8.4 ecosystem completion includes OneClaw, OneMission, OneAI Bot and Trad
   assert.match(sitemap,/"\/oneai-bot"/);
   assert.match(bot,/Independent product development|独立产品研发中/);
 });
+
+test("V8.4 final release has a separate OneClaw page and correct metadata", () => {
+  const registry=read("data/ecosystem.ts");
+  const nav=read("data/nav.ts");
+  const sitemap=read("app/sitemap.ts");
+  const claw=read("app/[locale]/oneclaw/page.tsx");
+  const home=read("components/v8/LivingEcosystem.tsx");
+  const products=read("app/[locale]/products/page.tsx");
+  assert.match(registry,/id:"oneclaw", name:"OneClaw", category:"platform", group:"execution", href:"\/oneclaw"/);
+  assert.match(nav,/label: \{ en: "OneClaw", zh: "OneClaw" \}, href: "\/oneclaw"/);
+  assert.match(sitemap,/"\/oneclaw"/);
+  assert.match(claw,/pageMetadata\(locale,"\/oneclaw"/);
+  assert.match(claw,/Action needs authority/);
+  assert.match(claw,/行动必须有授权/);
+  assert.match(claw,/href=\{localePath\(locale,"\/agent-os"\)\}/);
+  assert.match(home,/String\(i\+1\)\.padStart\(2,"0"\)/);
+  assert.doesNotMatch(home,/<small>0\{i\+1\}<\/small>/);
+  assert.match(products,/OneAI Trading OS/);
+  assert.match(products,/AI Recycle OS is an R&D project/);
+});

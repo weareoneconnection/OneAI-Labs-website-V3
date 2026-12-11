@@ -1,0 +1,60 @@
+name: V8.4 Final Release Audit
+
+on:
+  push:
+    branches: [fix/v8-4-final-release-audit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:content
+      - run: npm run build
+      - name: External product destination diagnostic
+        run: node scripts/final-link-audit.mjs
+      - name: Install Chinese/Japanese/Korean fonts for truthful screenshot QA
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          fc-match -f "%{family}\\n" "sans:lang=zh-cn"
+      - name: Install browser test driver
+        run: npm install --no-save --package-lock=false playwright-core
+      - name: End-to-end bilingual routes, product selection and geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$CHROME_PATH" ]; then
+            echo "::error::Chrome missing on runner"
+            exit 1
+          fi
+          npm run start -- -p 3000 >/tmp/oneai-final-audit.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
+          node scripts/final-browser-audit.mjs
+      - name: Upload review package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-release-audit-${{ github.sha }}
+          path: release-audit/
+          retention-days: 30
+          if-no-files-found: warn

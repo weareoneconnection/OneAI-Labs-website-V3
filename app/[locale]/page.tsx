@@ -1,17 +1,8 @@
-import { FlagshipHero } from "@/components/v6/FlagshipHero";
-import { EditorialDestinations } from "@/components/v6/EditorialDestinations";
+import { DigitalFlagship } from "@/components/v7/DigitalFlagship";
 import type { PageParams } from "@/lib/seo";
 
-/**
- * V6: intentionally restrained. The architecture is the homepage experience;
- * product inventory, evidence, demos, pricing and R&D live on deep pages.
- */
+/** V7 digital flagship: six editorial scenes, bilingual, with truthful maturity labels. */
 export default async function HomePage({ params }: PageParams) {
   const { locale } = await params;
-  return (
-    <>
-      <FlagshipHero locale={locale} />
-      <EditorialDestinations locale={locale} />
-    </>
-  );
+  return <DigitalFlagship locale={locale} />;
 }

@@ -1,0 +1,54 @@
+name: V7.2 Visual Capture (Review Only)
+
+on:
+  push:
+    branches: [feat/v7-2-living-intelligence-identity]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Capture desktop and mobile review frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$CHROME" ]; then
+            echo "::error::Chrome/Chromium missing on runner; visual capture cannot be verified."
+            exit 1
+          fi
+          mkdir -p visual-capture
+          npm run start -- -p 3000 > /tmp/v72-visual-next.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/ > /dev/null
+          for entry in "home:/" "home-zh:/zh" "platform:/platform" "research:/research" "products:/products"; do
+            name="${entry%%:*}"
+            path="${entry#*:}"
+            "$CHROME" --headless --no-sandbox --disable-gpu --hide-scrollbars --disable-dev-shm-usage --virtual-time-budget=1800 --window-size=1440,1000 --screenshot="visual-capture/${name}-desktop.png" "http://127.0.0.1:3000${path}"
+            "$CHROME" --headless --no-sandbox --disable-gpu --hide-scrollbars --disable-dev-shm-usage --virtual-time-budget=1800 --window-size=375,812 --screenshot="visual-capture/${name}-mobile.png" "http://127.0.0.1:3000${path}"
+          done
+          test "$(find visual-capture -name '*.png' | wc -l)" -eq 10
+      - name: Upload screenshots for human QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: v72-visual-capture-${{ github.sha }}
+          path: visual-capture/*.png
+          retention-days: 14
+          if-no-files-found: error

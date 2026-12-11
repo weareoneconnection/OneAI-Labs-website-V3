@@ -108,3 +108,43 @@ test("V7.1 global footer links to both connected-world websites", () => {
   assert.match(footer, /连接更广阔的世界/);
   assert.match(style, /@media\(max-width:680px\)/);
 });
+
+test("V7.2 living identity shares one vector grammar across the site", () => {
+  const identity = read("components/v7/LivingIntelligenceField.tsx");
+  const home = read("components/v7/DigitalFlagship.tsx");
+  const deep = read("components/v7/EditorialPages.tsx");
+  const stylesheet = read("app/v7-living.css");
+  assert.match(identity, /useId/);
+  assert.match(identity, /viewBox="0 0 700 700"/);
+  assert.match(identity, /variant = "pearl"/);
+  assert.match(home, /LivingIntelligenceField variant="pearl"/);
+  assert.match(home, /LivingIntelligenceField variant="nocturne"/);
+  assert.match(deep, /LivingIntelligenceField/);
+  assert.match(stylesheet, /prefers-reduced-motion:reduce/);
+  assert.match(read("app/globals.css"), /v7-living\.css/);
+});
+test("V7.2 chapter navigation preserves regular anchors and accessibility", () => {
+  const nav = read("components/v7/SceneNavigator.tsx");
+  const home = read("components/v7/DigitalFlagship.tsx");
+  for(const id of ["arrival", "intelligence", "ecosystem", "experience", "research", "future"]) {
+    assert.ok(home.includes('id="' + id + '"'), id);
+    assert.ok(nav.includes('id: "' + id + '"'), id);
+  }
+  assert.match(nav, /IntersectionObserver/);
+  assert.match(nav, /aria-current/);
+  assert.match(nav, /href={`#\$\{scene.id\}`}/);
+  assert.match(nav, /Homepage chapters/);
+  assert.match(read("app/v7-living.css"), /\.v72-scene-index/);
+});
+
+test("V7.2 social metadata and icon match the living identity", () => {
+  const og = read("app/opengraph-image.tsx");
+  const icon = read("app/icon.tsx");
+  const metadata = read("app/[locale]/layout.tsx");
+  assert.match(og, /Beyond Intelligence\. Into Possibility/);
+  assert.match(og, /#F2EEE8/);
+  assert.doesNotMatch(og, /From Intelligence to Verified Outcomes/);
+  assert.match(icon, /#F2EEE8/);
+  assert.match(metadata, /Beyond Intelligence\. Into Possibility/);
+  assert.match(metadata, /超越智能，探索无限可能/);
+});

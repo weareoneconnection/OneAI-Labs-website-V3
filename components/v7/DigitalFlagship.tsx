@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { site } from "@/lib/constants";
 import { WorkflowWalkthrough } from "@/components/v7/WorkflowWalkthrough";
+import { LivingIntelligenceField } from "@/components/v7/LivingIntelligenceField";
+import { SceneNavigator } from "@/components/v7/SceneNavigator";
 import { localePath, type Locale } from "@/lib/i18n";
 
 type TextSet = {
@@ -67,39 +69,12 @@ const ecosystem = [
   { name: "OneGPU", type: "research", path: "/research", x: "81%", y: "82%" }
 ] as const;
 
-function SpectrumArtifact() {
-  return (
-    <div className="v7-artifact" aria-hidden="true">
-      <div className="v7-artifact-light" />
-      <div className="v7-artifact-orbit v7-artifact-orbit-a" />
-      <div className="v7-artifact-orbit v7-artifact-orbit-b" />
-      <div className="v7-artifact-orbit v7-artifact-orbit-c" />
-      <div className="v7-artifact-core" />
-      <div className="v7-artifact-highlight" />
-      <span className="v7-artifact-grain" />
-    </div>
-  );
-}
-
-function FieldVisual() {
-  return (
-    <div className="v7-field-visual" aria-hidden="true">
-      <div className="v7-field-ring v7-field-ring-a" />
-      <div className="v7-field-ring v7-field-ring-b" />
-      <div className="v7-field-ring v7-field-ring-c" />
-      <div className="v7-field-nucleus" />
-      <span className="v7-field-satellite v7-field-satellite-a" />
-      <span className="v7-field-satellite v7-field-satellite-b" />
-      <span className="v7-field-satellite v7-field-satellite-c" />
-    </div>
-  );
-}
-
 export function DigitalFlagship({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
     <div className={"v7-home" + (locale === "zh" ? " v7-zh" : "")}>
-      <section className="v7-arrival" aria-labelledby="v7-title">
+      <SceneNavigator locale={locale} />
+      <section id="arrival" className="v7-arrival" aria-labelledby="v7-title">
         <div className="v7-arrival-grid" aria-hidden="true" />
         <div className="v7-arrival-copy">
           <p className="v7-kicker"><span className="v7-kicker-rule" />{t.eyebrow}</p>
@@ -107,7 +82,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
           <p className="v7-arrival-subtitle">{t.subtitle}</p>
           <Link className="v7-pill v7-pill-dark" href="#intelligence">{t.enter}<ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
-        <SpectrumArtifact />
+        <LivingIntelligenceField variant="pearl" />
         <div className="v7-arrival-bottom"><span>{t.worlds}</span><a href="#intelligence">{t.discover}<ArrowDown size={15} aria-hidden="true" /></a></div>
       </section>
 
@@ -118,11 +93,11 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
           <p>{t.fieldBody}</p>
           <Link href={localePath(locale, "/platform")} className="v7-text-link">{t.architecture}<ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
-        <FieldVisual />
+        <LivingIntelligenceField variant="nocturne" />
         <span className="v7-field-index" aria-hidden="true">ONE / INTELLIGENCE / SYSTEMS</span>
       </section>
 
-      <section className="v7-ecosystem" aria-labelledby="v7-map-title">
+      <section id="ecosystem" className="v7-ecosystem" aria-labelledby="v7-map-title">
         <div className="v7-editorial-head">
           <p className="v7-label">{t.mapLabel}</p>
           <h2 id="v7-map-title">{t.mapTitle}</h2>
@@ -149,7 +124,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <Link href={localePath(locale, "/platform")} className="v7-text-link v7-map-cta">{t.viewTechnology}<ArrowRight size={19} aria-hidden="true" /></Link>
       </section>
 
-      <section className="v7-experience" aria-labelledby="v7-experience-title">
+      <section id="experience" className="v7-experience" aria-labelledby="v7-experience-title">
         <div className="v7-experience-head">
           <p className="v7-label">{t.experienceLabel}</p>
           <h2 id="v7-experience-title">{t.experienceTitle}</h2>
@@ -159,21 +134,17 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <WorkflowWalkthrough locale={locale} />
       </section>
 
-      <section className="v7-research" aria-labelledby="v7-research-title">
+      <section id="research" className="v7-research" aria-labelledby="v7-research-title">
         <div className="v7-research-copy">
           <p className="v7-label">{t.researchLabel}</p>
           <h2 id="v7-research-title">{t.researchTitle}</h2>
           <p>{t.researchBody}</p>
           <Link className="v7-text-link" href={localePath(locale, "/research")}>{t.researchAction}<ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
-        <div className="v7-research-visual" aria-hidden="true">
-          <div className="v7-research-arc v7-research-arc-one" />
-          <div className="v7-research-arc v7-research-arc-two" />
-          <span>RESEARCH<br/>IS A<br/><em>FRONTIER.</em></span>
-        </div>
+        <div className="v7-research-visual" aria-hidden="true"><LivingIntelligenceField variant="research" /><span>RESEARCH<br/>IS A<br/><em>FRONTIER.</em></span></div>
       </section>
 
-      <section className="v7-ending" aria-labelledby="v7-ending-title">
+      <section id="future" className="v7-ending" aria-labelledby="v7-ending-title">
         <p className="v7-label">{t.closingLabel}</p>
         <h2 id="v7-ending-title">{t.closingTitle}<br/><em>{t.closingAccent}</em></h2>
         <p>{t.closingBody}</p>

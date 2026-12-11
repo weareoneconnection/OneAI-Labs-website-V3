@@ -1,10 +1,10 @@
-name: V7 Digital Flagship Quality
+name: V7.2 Living Intelligence Quality
 
 on:
   push:
-    branches: [feat/v7-digital-flagship, main]
+    branches: [feat/v7-2-living-intelligence-identity, main]
   pull_request:
-    branches: [main]
+    branches: [main, feat/v7-1-connected-universe]
   workflow_dispatch:
 
 permissions:

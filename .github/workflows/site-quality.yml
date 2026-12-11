@@ -43,7 +43,7 @@ jobs:
             if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 1
           done
-          for path in / /zh /platform /zh/platform /research /zh/research /research/onemind /zh/research/onemind /research/onegpu /zh/research/onegpu /research/onehack /zh/research/onehack /ecosystem /zh/ecosystem /products /zh/products /onehack /zh/onehack /ai-recycle /zh/ai-recycle /trust /zh/trust /evidence /zh/evidence /developers /zh/developers /company /zh/company /sitemap.xml /robots.txt; do
+          for path in / /zh /platform /zh/platform /research /zh/research /research/onemind /zh/research/onemind /research/onegpu /zh/research/onegpu /research/onehack /zh/research/onehack /ecosystem /zh/ecosystem /products /zh/products /onehack /zh/onehack /oneai-bot /zh/oneai-bot /trading /zh/trading /mission /zh/mission /agent-os /zh/agent-os /ai-recycle /zh/ai-recycle /trust /zh/trust /evidence /zh/evidence /developers /zh/developers /company /zh/company /sitemap.xml /robots.txt; do
             curl -fsSL --max-redirs 5 --output /dev/null "http://127.0.0.1:3000$path"
             echo "PASS $path"
           done

@@ -76,7 +76,7 @@ export function LivingEcosystem({locale}:{locale:Locale}){
           aria-pressed={entry.id===selected} onClick={()=>setSelected(entry.id)}
           onMouseEnter={()=>setSelected(entry.id)}>
           <span className="v81-living-node-dot" aria-hidden="true"/>
-          <span>{entry.name}</span><small>0{i+1}</small>
+          <span>{entry.name}</span><small>{String(i+1).padStart(2,"0")}</small>
         </button>)}
       </div>
     </div>

@@ -32,8 +32,8 @@ export function generateStaticParams() {
 }
 
 const rootDescription: Record<Locale, string> = {
-  en: "ONEAI LABS SDN. BHD. develops intelligence infrastructure for governed AI work, connecting models, cognitive control, durable execution, consent, trusted memory and independently verifiable evidence.",
-  zh: "ONEAI LABS SDN. BHD. 构建面向真实工作的智能基础设施，连接模型、认知治理、持久执行、授权与可信记忆及独立验证证据。"
+  en: "OneAI Labs explores what comes after AI: research, intelligent systems, cognition, trusted execution and real-world technology. Beyond intelligence. Into possibility.",
+  zh: "OneAI Labs 探索智能的新边界，以认知研究、可信执行、计算技术与真实产品，推动智能走向更广阔的可能。"
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   return {
     title: {
-      default: locale === "zh" ? "OneAI Labs | 面向真实世界的智能基础设施" : "OneAI Labs | Intelligence Infrastructure for Real Work",
+      default: locale === "zh" ? "OneAI Labs | 超越智能，探索无限可能" : "OneAI Labs | Beyond Intelligence. Into Possibility.",
       template: "%s | OneAI Labs"
     },
     description: rootDescription[locale],
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     openGraph: {
       title: "OneAI Labs",
-      description: locale === "zh" ? "面向真实世界的智能基础设施" : "Intelligence Infrastructure for Real Work",
+      description: locale === "zh" ? "超越智能，探索无限可能" : "Beyond Intelligence. Into Possibility.",
       url: locale === "zh" ? `${site.url}/zh` : site.url,
       siteName: "OneAI Labs",
       type: "website",

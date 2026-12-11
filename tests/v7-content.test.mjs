@@ -123,3 +123,21 @@ test("V7.3 OneHack is discoverable, bilingual, and bounded to authorized securit
   assert.match(sitemap, /"\/onehack"/);
   assert.match(read("app/globals.css"), /v7-onehack\.css/);
 });
+
+test("V7.4 AI Recycle OS is accessible in product catalog, navigation and sitemap", () => {
+  const page = read("app/[locale]/ai-recycle/page.tsx");
+  const catalog = read("components/v7/EditorialPages.tsx");
+  const nav = read("data/nav.ts");
+  const sitemap = read("app/sitemap.ts");
+  assert.match(page, /pageMetadata\(locale, "\/ai-recycle"/);
+  assert.match(page, /AI Recycle OS/);
+  assert.match(page, /数字资产再生/);
+  assert.match(page, /R&D \/ REFERENCE PLATFORM/);
+  assert.match(page, /静态检查不等于功能正确性验证/);
+  assert.match(page, /OneForge、OneClaw/);
+  assert.match(page, /github\.com\/weareoneconnection\/airecycle/);
+  assert.match(catalog, /AI Recycle OS/);
+  assert.match(nav, /"\/ai-recycle"/);
+  assert.match(sitemap, /"\/ai-recycle"/);
+  assert.match(read("app/globals.css"), /v7-ai-recycle\.css/);
+});

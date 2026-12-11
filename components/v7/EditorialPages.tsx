@@ -20,7 +20,8 @@ const labels = {
       { title: "OneAI Construction", tag: "APPLIED INTELLIGENCE", description: "Domain-focused AI for construction and infrastructure workflows.", href: "/construction" },
       { title: "OneVideo Studio", tag: "CREATIVE SYSTEMS", description: "Explore AI-assisted video production and creative workflows.", href: "/video" },
       { title: "OneAI Core", tag: "DEVELOPER PLATFORM", description: "Model access, routing and platform services for builders.", href: "/core" },
-      { title: "OneHack", tag: "SECURITY RESEARCH / AUTHORIZED TESTING", description: "Security analysis and controlled assessment workflows, subject to explicit authorization and verification.", href: "/onehack" }
+      { title: "OneHack", tag: "SECURITY RESEARCH / AUTHORIZED TESTING", description: "Security analysis and controlled assessment workflows, subject to explicit authorization and verification.", href: "/onehack" },
+      { title: "AI Recycle OS", tag: "DIGITAL ASSET LIFECYCLE / R&D", description: "A reference platform for deterministic code regeneration, recoverable tasks and auditable asset provenance.", href: "/ai-recycle" }
     ]
   },
   zh: {
@@ -39,7 +40,8 @@ const labels = {
       { title: "OneAI Construction", tag: "行业应用", description: "服务工程建设与基础设施工作流程的专业 AI。", href: "/construction" },
       { title: "OneVideo Studio", tag: "创意系统", description: "探索 AI 辅助视频制作与创意生产流程。", href: "/video" },
       { title: "OneAI Core", tag: "开发者平台", description: "面向开发者的模型访问、路由与平台服务。", href: "/core" },
-      { title: "OneHack", tag: "安全研究 / 授权测试", description: "探索安全分析、受控评估与证据验证流程，所有实际测试均以明确授权为前提。", href: "/onehack" }
+      { title: "OneHack", tag: "安全研究 / 授权测试", description: "探索安全分析、受控评估与证据验证流程，所有实际测试均以明确授权为前提。", href: "/onehack" },
+      { title: "AI Recycle OS", tag: "数字资产生命周期 / 研发", description: "数字资产再生参考平台，支持确定性代码清理、可恢复任务及可审计资产溯源。", href: "/ai-recycle" }
     ]
   }
 } as const;

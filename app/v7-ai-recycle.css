@@ -1,0 +1,30 @@
+/* V7.4 AI Recycle OS — Pearl Future / regenerative lifecycle identity. */
+.v74-recycle{background:#F0ECE6;color:#252938;overflow:hidden}
+.v74-recycle-hero{min-height:710px;position:relative;isolation:isolate;display:flex;align-items:center;padding:clamp(6rem,10vw,12rem) clamp(1.4rem,8vw,9rem);background:radial-gradient(ellipse at 86% 36%,#9D9FB560,transparent 54%),#E8E5E0}
+.v74-recycle-hero-inner{position:relative;z-index:2;max-width:1030px}
+.v74-recycle-hero h1{font-size:clamp(3.7rem,8.2vw,9rem);line-height:1.05;letter-spacing:-.078em;font-weight:500;margin:2.4rem 0}
+.v74-recycle-hero h1 span,.v74-recycle-boundaries h2 span{display:block}
+.v74-recycle-lead{max-width:700px;font-size:clamp(1.05rem,1.45vw,1.22rem);line-height:1.85;color:#575C69}
+.v74-recycle-status{display:inline-flex;align-items:center;gap:.65rem;margin-top:2.3rem;border:1px solid #9993AB;color:#545266;border-radius:100px;padding:.55rem 1rem;font-size:.7rem;letter-spacing:.07em}
+.v74-recycle-art{width:min(59vw,810px);aspect-ratio:1;position:absolute;right:-13%;top:3%;pointer-events:none;opacity:.55;filter:blur(.2px)}
+.v74-recycle-art span{position:absolute;border-radius:50%;border:1px solid #847F9A}
+.v74-recycle-art span:nth-child(1){inset:7% 18%;transform:rotate(34deg) scaleY(.47)}
+.v74-recycle-art span:nth-child(2){inset:15% 12%;transform:rotate(-49deg) scaleY(.6)}
+.v74-recycle-art span:nth-child(3){inset:28%;border:0;transform:rotate(-26deg);background:radial-gradient(circle at 27% 27%,#FFF,#CDD5E6 18%,#A3A0C4 35%,#5C6884 57%,#D7CEE3 80%,#38435D);box-shadow:0 28px 90px #78749B70}
+.v74-recycle-features{padding:clamp(5rem,10vw,11rem) clamp(1.4rem,8vw,9rem)}
+.v74-recycle-features h2{font-size:clamp(3.4rem,7vw,8rem);letter-spacing:-.07em;font-weight:500;line-height:1;margin:1.5rem 0 4rem}
+.v74-recycle-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #A49EAF}
+.v74-recycle-feature-grid article{padding:2.2rem clamp(1rem,3vw,3rem) 3rem;border-bottom:1px solid #A49EAF}
+.v74-recycle-feature-grid article:nth-child(odd){border-right:1px solid #A49EAF;padding-left:0}
+.v74-recycle-feature-grid article:nth-child(even){padding-right:0}
+.v74-recycle-feature-header{display:flex;align-items:center;justify-content:space-between;color:#827C9A;font-size:.72rem}
+.v74-recycle-feature-grid h3{font-size:clamp(1.6rem,2.6vw,3.1rem);font-weight:500;letter-spacing:-.045em;margin:3rem 0 1rem}
+.v74-recycle-feature-grid p{line-height:1.8;font-size:.98rem;color:#696B78;max-width:550px}
+.v74-recycle-boundaries{background:#171D2A;color:#F4F0EC;padding:clamp(6rem,10vw,12rem) clamp(1.4rem,8vw,9rem)}
+.v74-recycle-boundaries h2{font-size:clamp(3.2rem,6.3vw,7.4rem);font-weight:500;letter-spacing:-.07em;line-height:1.07;max-width:1150px;margin:2rem 0}
+.v74-recycle-boundaries p:not(.v7-deep-eyebrow){color:#BBC1D2;max-width:780px;line-height:1.85;margin:1.2rem 0;font-size:1.02rem}
+.v74-recycle-actions{margin-top:3rem;display:flex;flex-wrap:wrap;gap:2rem}
+.v74-recycle-actions a{display:inline-flex;gap:.7rem;align-items:center;color:#F3F0EC;border-bottom:1px solid #B8B4C5;padding-bottom:.55rem;font-size:.85rem;font-weight:600}
+.v74-recycle a:focus-visible{outline:3px solid #B6A8F2;outline-offset:5px}
+@media(max-width:800px){.v74-recycle-hero{min-height:640px}.v74-recycle-art{width:83vw;right:-41%;opacity:.28}.v74-recycle-hero h1{font-size:clamp(3.2rem,10vw,6rem)}}
+@media(max-width:600px){.v74-recycle-hero{padding:6rem 1.4rem}.v74-recycle-features{padding:5rem 1.4rem}.v74-recycle-feature-grid{grid-template-columns:1fr}.v74-recycle-feature-grid article:nth-child(odd){border-right:0;padding-left:0}.v74-recycle-feature-grid article:nth-child(even){padding-left:0}.v74-recycle-boundaries{padding:6rem 1.4rem}.v74-recycle-boundaries h2{font-size:clamp(2.9rem,10vw,5rem)}}

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./flagship.css";
+@import "./v6.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

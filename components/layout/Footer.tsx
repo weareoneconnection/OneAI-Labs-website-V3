@@ -5,7 +5,7 @@ import { LogoMark } from "@/components/brand/LogoMark";
 
 const content = {
   en: {
-    blurb: "A governed AI operating platform connecting model access, durable missions, real-world execution, independent verification and shared evidence.",
+    blurb: "Intelligence infrastructure for real-world work: models, governed control, durable execution, trusted memory and evidence.",
     incorporated: "Incorporated",
     openCore: "Open OneAI Core",
     docs: "Core Docs",
@@ -16,7 +16,8 @@ const content = {
       {
         heading: "Platform",
         links: [
-          ["Platform overview", "/platform"],
+          ["Architecture", "/platform"],
+          ["Research", "/research"],
           ["OneAI Core", "/core"],
           ["OneForge", "/forge"],
           ["TheOne", "/theone"],
@@ -60,7 +61,7 @@ const content = {
     ]
   },
   zh: {
-    blurb: "连接模型接入、持久 Mission、真实执行、独立验证与共享证据的受治理 AI 运行平台。",
+    blurb: "连接模型、认知治理、持久执行、可信记忆与可验证结果的智能基础设施。",
     incorporated: "注册于",
     openCore: "打开 OneAI Core",
     docs: "Core 文档",
@@ -71,7 +72,8 @@ const content = {
       {
         heading: "平台",
         links: [
-          ["平台总览", "/platform"],
+          ["核心架构", "/platform"],
+          ["前沿研究", "/research"],
           ["OneAI Core", "/core"],
           ["OneForge", "/forge"],
           ["TheOne", "/theone"],

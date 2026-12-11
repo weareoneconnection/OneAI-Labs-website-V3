@@ -1,4 +1,4 @@
-import { Anvil, Bot, Boxes, Clapperboard, Cpu, Database, Eye, LineChart, Network, ScanSearch, ShieldCheck, Target, Zap, type LucideIcon } from "lucide-react";
+import { Anvil, Bot, Boxes, BrainCircuit, Clapperboard, Cpu, Database, Eye, LineChart, Network, ScanSearch, ShieldCheck, Target, Zap, type LucideIcon } from "lucide-react";
 import { site } from "@/lib/constants";
 import type { Locale } from "@/lib/i18n";
 
@@ -107,8 +107,8 @@ export const products: Record<Locale, Product[]> = {
     },
     {
       name: "OneField",
-      tagline: "Trusted Shared Reality Layer",
-      description: "Tenant-scoped evidence, consent, context and verifier-linked records that give every One system a shared, auditable view of reality.",
+      tagline: "Trusted Memory & Coordination Fabric",
+      description: "Tenant-scoped memory graph, consent, revocable access and verifier-linked references. A read-only OneMind integration protocol has passed CI; live interoperability requires separate validation.",
       href: site.oneFieldUrl,
       poweredBy: "Tenant isolation + consent + context packs + verifier evidence",
       capabilities: ["Evidence", "Context", "Consent", "Reconciliation"],
@@ -153,6 +153,17 @@ export const products: Record<Locale, Product[]> = {
       tier: "flagship",
       role: "applied",
       icon: Clapperboard
+    },
+    {
+      name: "OneMind",
+      tagline: "Trusted Cognition Research",
+      description: "Research in cognitive planning and trusted reasoning, with a read-only OneField knowledge interface foundation and shadow evaluation. Live production integration is not claimed.",
+      href: "/research",
+      poweredBy: "Independent cognitive runtime + gated knowledge interface",
+      stage: "Preview",
+      tier: "labs",
+      role: "labs",
+      icon: BrainCircuit
     },
     {
       name: "OneAI Bot",
@@ -251,8 +262,8 @@ export const products: Record<Locale, Product[]> = {
     },
     {
       name: "OneField",
-      tagline: "可信共享现实层",
-      description: "用租户隔离的证据、授权、上下文与 Verifier 关联记录，为整个 One 系统建立共享且可审计的现实。",
+      tagline: "可信记忆与协作基础设施",
+      description: "具备租户隔离记忆图谱、Consent、可撤销授权与独立验证引用。OneMind 只读集成协议已通过 CI，但真实跨服务联调仍需验证。",
       href: site.oneFieldUrl,
       poweredBy: "租户隔离 + 授权 + 上下文包 + Verifier 证据",
       capabilities: ["证据", "上下文", "授权", "对账"],
@@ -295,6 +306,17 @@ export const products: Record<Locale, Product[]> = {
       tier: "flagship",
       role: "applied",
       icon: Clapperboard
+    },
+    {
+      name: "OneMind",
+      tagline: "可信认知研究",
+      description: "研究认知规划与可信推理，已建立 OneField 只读知识接口和 Shadow 评测基础；尚不宣称完成真实生产集成。",
+      href: "/research",
+      poweredBy: "独立认知运行时 + 受控知识接口",
+      stage: "Preview",
+      tier: "labs",
+      role: "labs",
+      icon: BrainCircuit
     },
     {
       name: "OneAI Bot",

@@ -32,8 +32,8 @@ export function generateStaticParams() {
 }
 
 const rootDescription: Record<Locale, string> = {
-  en: "ONEAI LABS SDN. BHD. builds a governed AI operating platform spanning model access, durable missions, real-world execution, independent verification and shared evidence.",
-  zh: "ONEAI LABS SDN. BHD. 构建受治理 AI 运行平台，覆盖模型接入、持久 Mission、真实执行、独立验证与共享证据。"
+  en: "ONEAI LABS SDN. BHD. develops intelligence infrastructure for governed AI work, connecting models, cognitive control, durable execution, consent, trusted memory and independently verifiable evidence.",
+  zh: "ONEAI LABS SDN. BHD. 构建面向真实工作的智能基础设施，连接模型、认知治理、持久执行、授权与可信记忆及独立验证证据。"
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -43,11 +43,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   return {
     title: {
-      default: locale === "zh" ? "OneAI Labs | 面向真实工作的可治理 AI 运行平台" : "OneAI Labs | Governed AI Operating Platform for Real Work",
+      default: locale === "zh" ? "OneAI Labs | 面向真实世界的智能基础设施" : "OneAI Labs | Intelligence Infrastructure for Real Work",
       template: "%s | OneAI Labs"
     },
     description: rootDescription[locale],
-    keywords: ["OneAI Labs", "Governed AI", "AI SaaS", "AI Agent Systems", "OneAI Core", "OneForge", "TheOne", "OneMission", "OneClaw", "OneField", "AI operating platform", "durable missions", "independent verification", "enterprise AI", "AI agents", "OneVideo Studio", "Construction AI"],
+    keywords: ["OneAI Labs", "Governed AI", "AI SaaS", "AI Agent Systems", "OneAI Core", "OneForge", "TheOne", "OneMission", "OneClaw", "OneField", "OneMind research", "OneGPU research", "AI operating platform", "durable missions", "independent verification", "enterprise AI", "AI agents", "OneVideo Studio", "Construction AI"],
     metadataBase: new URL(site.url),
     verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
       ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     openGraph: {
       title: "OneAI Labs",
-      description: locale === "zh" ? "面向真实工作的可治理 AI 运行平台" : "Governed AI Operating Platform for Real Work",
+      description: locale === "zh" ? "面向真实世界的智能基础设施" : "Intelligence Infrastructure for Real Work",
       url: locale === "zh" ? `${site.url}/zh` : site.url,
       siteName: "OneAI Labs",
       type: "website",
@@ -80,7 +80,7 @@ const organizationSchema = {
   legalName: site.legalName,
   url: site.url,
   email: site.email,
-  description: "Governed AI operating platform for model access, durable missions, real-world execution, independent verification and shared evidence.",
+  description: "Intelligence infrastructure for real-world AI: model access, governed control, durable work, trusted memory and independent verification.",
   foundingDate: "2026-05-18",
   identifier: site.registrationNo,
   address: {

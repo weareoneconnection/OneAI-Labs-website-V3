@@ -40,7 +40,7 @@ export default async function PlatformPage({ params }: PageParams) {
   const t = content[locale];
   return (
     <>
-      <PageHero {...t.hero} />
+      <PageHero {...t.hero} ctaHref={localePath(locale,"/products")} ctaLabel={t.products} />
       <ArchitectureDeepDive locale={locale}/>
       <PlatformStackSection locale={locale}/>
       <div className="site-shell-wide flex flex-wrap gap-7 border-t border-white/10 py-12">

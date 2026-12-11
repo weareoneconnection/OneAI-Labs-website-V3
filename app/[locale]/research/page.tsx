@@ -49,8 +49,8 @@ export default async function ResearchPage({ params }: PageParams) {
   const t = content[locale];
   return (
     <>
-      <PageHero {...t.hero}/>
-      <main className="site-shell-wide py-16 sm:py-24">
+      <PageHero {...t.hero} ctaHref={localePath(locale,"/platform")} ctaLabel={t.cta}/>
+      <section className="site-shell-wide py-16 sm:py-24">
         <div className="flex max-w-3xl flex-col gap-4">
           <p className="v6-eyebrow"><Microscope size={17} aria-hidden="true"/>{t.heading}</p>
           <h2 className="text-2xl font-medium tracking-tight sm:text-4xl">{t.heading}</h2>
@@ -74,7 +74,7 @@ export default async function ResearchPage({ params }: PageParams) {
           <div className="max-w-2xl"><h3 className="text-xl font-medium">{t.noteHeading}</h3><p className="mt-2 text-sm leading-7 text-slate-400">{t.note}</p></div>
           <Link href={localePath(locale,"/platform")} className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-cyan-200 hover:text-white">{t.cta}<ArrowRight size={17} aria-hidden="true"/></Link>
         </div>
-      </main>
+      </section>
     </>
   );
 }

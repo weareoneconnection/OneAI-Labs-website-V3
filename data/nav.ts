@@ -10,7 +10,8 @@ export const navEntries: NavEntry[] = [
     { label: { en: "Architecture", zh: "技术架构" }, href: "/platform", hint: { en: "Boundaries, responsibilities, evidence", zh: "职责边界、体系与证据" } },
     { label: { en: "OneAI Core", zh: "OneAI Core" }, href: "/core" },
     { label: { en: "OneForge", zh: "OneForge" }, href: "/forge" },
-    { label: { en: "Agent systems", zh: "智能体系统" }, href: "/agent-os" },
+    { label: { en: "OneClaw", zh: "OneClaw" }, href: "/agent-os", hint: { en: "Governed agent execution", zh: "受控智能体执行" } },
+    { label: { en: "OneMission", zh: "OneMission" }, href: "/mission", hint: { en: "Mission runtime", zh: "任务运行时" } },
     { label: { en: "OneField", zh: "OneField" }, href: "/field" },
     { label: { en: "Evidence", zh: "证据" }, href: "/evidence" }
   ] },
@@ -25,6 +26,8 @@ export const navEntries: NavEntry[] = [
     { label: { en: "All products", zh: "所有产品" }, href: "/products" },
     { label: { en: "TheOne", zh: "TheOne" }, href: "/theone" },
     { label: { en: "OneAI Construction", zh: "OneAI Construction" }, href: "/construction" },
+    { label: { en: "OneAI Bot", zh: "OneAI Bot" }, href: "/oneai-bot", hint: { en: "Independent agent product", zh: "独立智能体产品" } },
+    { label: { en: "OneAI Trading OS", zh: "OneAI Trading OS" }, href: "/trading", hint: { en: "Market research and risk", zh: "市场研究与风险复核" } },
     { label: { en: "OneVideo Studio", zh: "OneVideo Studio" }, href: "/video" },
     { label: { en: "OneHack", zh: "OneHack" }, href: "/onehack", hint: { en: "Authorized security research", zh: "授权安全研究" } },
     { label: { en: "Enterprise pilot", zh: "企业试点" }, href: "/pilot" },

@@ -1,8 +1,8 @@
-name: V8.3 Living Energy Visual Capture
+name: V8.4 Sculpture Visual Capture
 
 on:
   push:
-    branches: [feat/v8-2-cinematic-living-universe, feat/v8-2-final-visual-polish, feat/v8-3-living-intelligence-field]
+    branches: [feat/v8-2-cinematic-living-universe, feat/v8-2-final-visual-polish, feat/v8-3-living-intelligence-field, feat/v8-4-living-energy-sculpture]
   workflow_dispatch:
 
 permissions:

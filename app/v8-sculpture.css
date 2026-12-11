@@ -1,0 +1,49 @@
+/* V8.4 — Pearl Impact / Living Energy Sculpture. Stronger focal light without a black frame. */
+.v81-ecosystem-home{
+  background:radial-gradient(ellipse 56% 54% at 51% 47%,#C4B9DC85 0%,#DCD3EA55 31%,transparent 77%),linear-gradient(180deg,#F2EEE8 0%,#E9E5ED 53%,#E9E6ED 100%);
+}
+.v81-living-visual{height:clamp(530px,57vw,740px)}
+.v82-ambient-mist{
+  inset:3% 3%;
+  background:radial-gradient(ellipse at 50% 49%,#A698CE9C 0%,#C2ADD88C 19%,#D8CDE471 37%,transparent 73%);
+  filter:blur(22px);
+}
+.v83-energy-canvas{opacity:1;mask-image:radial-gradient(ellipse at center,#000 13%,#000 54%,#000A 73%,transparent 93%)}
+.v81-living-center{
+  width:clamp(188px,24vw,285px);
+  background:radial-gradient(circle at 28% 17%,#FFFFFF 0%,#F2F1FF 12%,#D9DAF1 25%,#A1A3D0 39%,#626C9C 64%,#424F7B 78%,#8A8CB7 97%);
+  box-shadow:0 30px 95px #62558D66,0 0 0 10px #F8F6FF65,0 0 0 29px #B4A4D42B,inset -18px -25px 48px #28375888,inset 12px 14px 30px #FFFFFF64;
+}
+.v81-living-center:after{
+  content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+  background:linear-gradient(124deg,#FFFFFF72 0%,transparent 34%,transparent 54%,#8295D140 87%,transparent 100%);
+  mix-blend-mode:screen;
+}
+.v81-living-center strong{font-size:clamp(1.9rem,3.4vw,3.4rem);text-shadow:0 4px 20px #2E3A7080}
+.v83-energy-skin{inset:-13%;opacity:.83;filter:blur(13px)}
+.v81-living-node{
+  background:linear-gradient(132deg,#FFFFFFF5,#F8F6FFEB 50%,#E9E4F5E8);
+  border:1px solid #A69BCC;box-shadow:0 15px 39px #6F629D38,0 2px 8px #756B9C16;
+  min-height:54px;
+}
+.v81-living-node span:nth-child(2){font-weight:650;color:#373D58}
+.v81-living-node-dot{width:6px;height:6px;background:#8269B6;box-shadow:0 0 0 3px #BCA7E35A}
+.v81-living-node:hover,.v81-living-node.is-selected{
+  border-color:#8068B4;background:#FBF9FF;
+  box-shadow:0 18px 49px #6D53A05C,0 0 30px #BAA5E674;
+}
+.v81-living-node.is-selected{filter:saturate(1.09)}
+.v81-living-center,.v81-living-node{will-change:auto}
+@media(max-width:700px){
+  .v81-living-visual{height:auto}
+  .v81-living-center{width:182px}
+  .v82-ambient-mist{inset:0;filter:blur(18px)}
+  .v81-living-node{background:#FFFDFEF0;min-height:53px;box-shadow:0 8px 20px #7D6F9A31}
+}
+@media(prefers-reduced-motion:reduce){
+ .v83-energy-skin,.v81-living-core,.v81-living-node{animation:none!important;transition:none!important}
+}
+@media(prefers-contrast:more){
+ .v81-living-node{background:#fff;border-color:#554775}
+ .v81-living-top p,.v81-living-info p{color:#282E40}
+}

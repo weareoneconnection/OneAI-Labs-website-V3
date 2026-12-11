@@ -11,16 +11,25 @@ import { LivingEnergyField } from "@/components/v8/LivingEnergyField";
  * All content, maturity boundaries and links come from the shared registry.
  * Nearby nodes express brand membership, NOT verified system integrations.
  */
-const featuredIds = ["oneai-core", "oneforge", "theone", "onevideo", "onehack", "ai-recycle", "onefield", "onemind"] as const;
+const featuredIds = [
+  "onemission", "oneforge", "oneclaw", "oneai-core",
+  "theone", "oneai-bot", "onevideo", "oneai-trading",
+  "onehack", "ai-recycle", "onefield", "onemind"
+] as const;
+// Carefully spaced around the pearl centerpiece; not a literal orbital diagram.
 const position: Record<(typeof featuredIds)[number], {x: string; y: string}> = {
-  "oneai-core": {x:"13%",y:"25%"},
-  "oneforge": {x:"50%",y:"8%"},
-  "theone": {x:"85%",y:"24%"},
-  "onevideo": {x:"91%",y:"57%"},
-  "onehack": {x:"77%",y:"83%"},
-  "ai-recycle": {x:"44%",y:"90%"},
-  "onefield": {x:"11%",y:"77%"},
-  "onemind": {x:"9%",y:"50%"}
+  "onemission": {x:"35%",y:"9%"},
+  "oneforge": {x:"65%",y:"9%"},
+  "oneai-core": {x:"14%",y:"22%"},
+  "oneclaw": {x:"14%",y:"40%"},
+  "onefield": {x:"14%",y:"60%"},
+  "onemind": {x:"14%",y:"80%"},
+  "theone": {x:"86%",y:"22%"},
+  "oneai-bot": {x:"86%",y:"40%"},
+  "onevideo": {x:"86%",y:"60%"},
+  "oneai-trading": {x:"86%",y:"80%"},
+  "onehack": {x:"37%",y:"91%"},
+  "ai-recycle": {x:"63%",y:"91%"}
 };
 const copy={
   en:{
@@ -45,14 +54,16 @@ export function LivingEcosystem({locale}:{locale:Locale}){
   const t=copy[locale];
   const current=nodes.find(x=>x.id===selected);
   const activeIndex=nodes.findIndex(x=>x.id===selected);
+  const spot=selected ? position[selected as keyof typeof position] : null;
+  const activeAngle=spot ? Math.atan2((parseFloat(spot.y)-50)*.82,parseFloat(spot.x)-50) : null;
   return <div className="v81-living" aria-label={t.eyebrow}>
     <div className="v81-living-top">
       <div><span className="v81-living-eyebrow"><Sparkles size={15} aria-hidden="true"/>{t.eyebrow}</span><p>{t.description}</p></div>
-      <span className="v81-living-count">0{nodes.length} <small>SELECTED FRONTIERS</small></span>
+      <span className="v81-living-count">{String(nodes.length).padStart(2,"0")} <small>SELECTED FRONTIERS</small></span>
     </div>
     <div className="v81-living-visual">
       <div className="v82-ambient-mist" aria-hidden="true"/>
-      <LivingEnergyField activeIndex={activeIndex >= 0 ? activeIndex : null} />
+      <LivingEnergyField activeIndex={activeIndex >= 0 ? activeIndex : null} activeAngle={activeAngle} />
       <div className="v81-living-center" aria-label={t.center}>
         <span className="v81-living-core" aria-hidden="true"/>
         <span className="v83-energy-skin" aria-hidden="true"/>
@@ -62,7 +73,7 @@ export function LivingEcosystem({locale}:{locale:Locale}){
         {nodes.map((entry,i)=><button type="button" key={entry.id}
           className={"v81-living-node v81-type-"+entry.category+(entry.id===selected?" is-selected":"")}
           style={{"--node-x":position[entry.id as keyof typeof position].x,"--node-y":position[entry.id as keyof typeof position].y,"--float-delay":`${i * -.65}s`} as CSSProperties}
-          aria-pressed={entry.id===selected} onClick={()=>setSelected(v=>v===entry.id?null:entry.id)}
+          aria-pressed={entry.id===selected} onClick={()=>setSelected(entry.id)}
           onMouseEnter={()=>setSelected(entry.id)}>
           <span className="v81-living-node-dot" aria-hidden="true"/>
           <span>{entry.name}</span><small>0{i+1}</small>

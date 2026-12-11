@@ -6,6 +6,7 @@ export type NavEntry = { label: Record<Locale, string>; href?: string; items?: N
 export const navEntries: NavEntry[] = [
   { label: { en: "Discover", zh: "探索" }, href: "/" },
   { label: { en: "Technology", zh: "技术" }, items: [
+    { label: { en: "Intelligence Atlas", zh: "智能技术图谱" }, href: "/ecosystem" },
     { label: { en: "Architecture", zh: "技术架构" }, href: "/platform", hint: { en: "Boundaries, responsibilities, evidence", zh: "职责边界、体系与证据" } },
     { label: { en: "OneAI Core", zh: "OneAI Core" }, href: "/core" },
     { label: { en: "OneForge", zh: "OneForge" }, href: "/forge" },
@@ -13,7 +14,12 @@ export const navEntries: NavEntry[] = [
     { label: { en: "OneField", zh: "OneField" }, href: "/field" },
     { label: { en: "Evidence", zh: "证据" }, href: "/evidence" }
   ] },
-  { label: { en: "Research", zh: "研究" }, href: "/research" },
+  { label: { en: "Research", zh: "研究" }, items: [
+    { label: { en: "Research frontiers", zh: "研究前沿" }, href: "/research" },
+    { label: { en: "OneMind", zh: "OneMind" }, href: "/research/onemind" },
+    { label: { en: "OneGPU", zh: "OneGPU" }, href: "/research/onegpu" },
+    { label: { en: "OneHack research", zh: "OneHack 研究" }, href: "/research/onehack" }
+  ] },
   { label: { en: "Products", zh: "产品" }, items: [
     { label: { en: "All products", zh: "所有产品" }, href: "/products" },
     { label: { en: "TheOne", zh: "TheOne" }, href: "/theone" },

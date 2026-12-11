@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run test:content && npm run build",
     "dev:turbopack": "next dev",
-    "test:content": "node --test tests/v6-content.test.mjs"
+    "test:content": "node --test tests/v7-content.test.mjs"
   },
   "dependencies": {
     "@next/third-parties": "16.4.3",

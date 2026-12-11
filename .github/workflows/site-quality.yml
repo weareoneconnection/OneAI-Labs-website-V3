@@ -1,8 +1,8 @@
-name: V8.2 Cinematic Living Universe Quality
+name: V8.3 Living Intelligence Field Quality
 
 on:
   push:
-    branches: [feat/v8-2-cinematic-living-universe, main]
+    branches: [feat/v8-3-living-intelligence-field, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
         run: npm run typecheck
       - name: ESLint
         run: npm run lint
-      - name: V8.2 cinematic identity, ecosystem, vision and claims gates
+      - name: V8.3 energy field, accessibility and truthful ecosystem gate
         run: npm run test:content
       - name: Next.js production build
         run: npm run build

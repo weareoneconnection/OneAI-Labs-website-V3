@@ -73,3 +73,25 @@ test("Legacy V6 product maturity and evidence guardrails remain available", () =
   assert.match(read("docs/COMPANY_REFERENCE.md"),/real staging credentials/);
   assert.match(read("app/sitemap.ts"), /"\/research"/);
 });
+
+test("V7 trust/evidence preserve claims while adding editorial access", () => {
+  const trust = read("app/[locale]/trust/page.tsx");
+  const evidence = read("app/[locale]/evidence/page.tsx");
+  assert.match(trust, /v7-trust-page/);
+  assert.match(trust, /SOC 2: not currently certified/);
+  assert.match(trust, /ISO 27001: not currently certified/);
+  assert.match(evidence, /v7-evidence-hero/);
+  assert.match(evidence, /getEvidenceSummary/);
+  assert.match(evidence, /evidence\.live/);
+});
+
+test("V7 conceptual task demo is interactive and clearly not live", () => {
+  const home = read("components/v7/DigitalFlagship.tsx");
+  const demo = read("components/v7/WorkflowWalkthrough.tsx");
+  assert.match(home, /WorkflowWalkthrough/);
+  assert.match(demo, /useState/);
+  assert.match(demo, /aria-current/);
+  assert.match(demo, /SIMULATED \/ NOT LIVE/);
+  assert.match(demo, /No live execution/);
+  assert.match(demo, /不会触发真实任务/);
+});

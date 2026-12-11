@@ -24,6 +24,8 @@ jobs:
           cache: npm
       - name: Clean install
         run: npm ci
+      - name: Production dependency security gate
+        run: npm audit --omit=dev --audit-level=critical
       - name: TypeScript
         run: npm run typecheck
       - name: ESLint
@@ -41,7 +43,7 @@ jobs:
             if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 1
           done
-          for path in / /zh /platform /zh/platform /research /zh/research /products /zh/products /sitemap.xml /robots.txt; do
+          for path in / /zh /platform /zh/platform /research /zh/research /products /zh/products /trust /zh/trust /evidence /zh/evidence /developers /zh/developers /company /zh/company /sitemap.xml /robots.txt; do
             curl -fsSL --max-redirs 5 --output /dev/null "http://127.0.0.1:3000$path"
             echo "PASS $path"
           done

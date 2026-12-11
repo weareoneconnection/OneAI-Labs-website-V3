@@ -1,0 +1,52 @@
+name: Official Logo Visual Release QA
+
+on:
+  push:
+    branches: [feat/final-oneai-logo-brand-release]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  brand-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Prepare Chrome and Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          fc-match -f '%{family}\n' 'sans:lang=zh-cn'
+      - name: Install browser test driver
+        run: npm install --no-save --package-lock=false playwright-core
+      - name: Browser-level brand acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          test -n "$CHROME_PATH"
+          npm run start -- -p 3000 > /tmp/oneai-brand-qa.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
+          node scripts/brand-visual-audit.mjs
+      - name: Preserve screenshots and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-oneai-logo-qa-${{ github.sha }}
+          path: brand-qa/
+          retention-days: 14
+          if-no-files-found: warn

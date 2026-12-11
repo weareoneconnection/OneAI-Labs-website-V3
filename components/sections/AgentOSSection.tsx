@@ -12,7 +12,7 @@ const content = {
     cards: [
       { title: "TheOne", description: "The governed agent kernel: turns a goal into a policy-aware plan and execution contract.", icon: Cpu, href: "/theone" },
       { title: "OneMission", description: "The durable mission runtime: task graphs, assignments, leases, recovery, approvals and verified completion.", icon: ListChecks, href: "/mission" },
-      { title: "OneClaw", description: "The execution layer that turns an approved plan into workflows, reports and API actions.", icon: Zap, href: undefined },
+      { title: "OneClaw", description: "The execution layer that turns an approved plan into workflows, reports and API actions.", icon: Zap, href: "/oneclaw" },
       { title: "OneField", description: "The shared reality layer: tenant-scoped context, consent and verifier-linked evidence across systems.", icon: BadgeCheck, href: "/field" }
     ],
     goDeeper: "Go deeper on TheOne"
@@ -24,7 +24,7 @@ const content = {
     cards: [
       { title: "TheOne", description: "受治理的 Agent 内核：把目标转化为符合策略的计划与执行契约。", icon: Cpu, href: "/theone" },
       { title: "OneMission", description: "持久 Mission 运行时：任务图、分配、租约、恢复、审批与验证后完成。", icon: ListChecks, href: "/mission" },
-      { title: "OneClaw", description: "执行层，把已批准的计划变成工作流、报告和 API 动作。", icon: Zap, href: undefined },
+      { title: "OneClaw", description: "执行层，把已批准的计划变成工作流、报告和 API 动作。", icon: Zap, href: "/oneclaw" },
       { title: "OneField", description: "共享现实层：跨系统的租户化上下文、授权与 Verifier 关联证据。", icon: BadgeCheck, href: "/field" }
     ],
     goDeeper: "深入了解 TheOne"

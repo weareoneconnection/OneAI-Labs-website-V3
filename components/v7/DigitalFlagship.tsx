@@ -3,6 +3,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/constants";
 import { WorkflowWalkthrough } from "@/components/v7/WorkflowWalkthrough";
 import { LivingEcosystem } from "@/components/v8/LivingEcosystem";
+import { CognitiveBloom, HorizonSculpture } from "@/components/v8/CinematicArt";
+import { ConnectedFuture } from "@/components/v8/ConnectedFuture";
 import { localePath, type Locale } from "@/lib/i18n";
 
 type TextSet = {
@@ -19,7 +21,7 @@ const copy: Record<Locale, TextSet> = {
     eyebrow: "ONEAI LABS  /  THE NEXT FRONTIER",
     lineOne: "Beyond", lineTwo: "intelligence.",
     subtitle: "Into possibility. We explore how intelligence becomes knowledge, creation and meaningful action in the real world.",
-    enter: "Discover our world", discover: "Scroll to discover", worlds: "AN EXPLORATION IN SIX ACTS",
+    enter: "Discover our world", discover: "Scroll to discover", worlds: "AN EXPLORATION IN SEVEN SCENES",
     fieldLabel: "01 / A NEW INTELLIGENCE", fieldTitle: "More than a model.", fieldBody: "Intelligence is an evolving field of systems: reasoning, memory, control and action. The value emerges in how they work together.",
     architecture: "Explore our technology", mapLabel: "02 / THE ECOSYSTEM", mapTitle: "Many disciplines. One direction.",
     mapBody: "Explore the independent products, platform capabilities and research frontiers behind OneAI Labs. Connections shown here express a vision, not a claim of production integration.",
@@ -39,7 +41,7 @@ const copy: Record<Locale, TextSet> = {
     eyebrow: "ONEAI LABS  /  智能新边界",
     lineOne: "超越智能。", lineTwo: "探索无限可能。",
     subtitle: "探索如何让智能成为知识、创造力与真实世界中有意义的行动。",
-    enter: "探索 OneAI 世界", discover: "向下探索", worlds: "六幕式品牌探索",
+    enter: "探索 OneAI 世界", discover: "向下探索", worlds: "七幕式品牌探索",
     fieldLabel: "01 / 新一代智能", fieldTitle: "智能，不止于模型。",
     fieldBody: "智能正在成为一个不断演化的系统世界：推理、记忆、治理与行动。真正的价值来自它们如何协同工作。",
     architecture: "探索技术体系", mapLabel: "02 / 技术生态", mapTitle: "多元系统，共同方向。",
@@ -154,7 +156,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
           <Link className="v7-pill v7-pill-light" href={localePath(locale, "/products")}>{t.explore}<ArrowUpRight size={18} aria-hidden="true" /></Link>
           <Link className="v7-text-link" href={localePath(locale, "/contact")}>{t.contact}<ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
-        <div className="v7-ending-signature" aria-hidden="true">ONEAI LABS <span>© 2026</span></div>
+        <HorizonSculpture />
       </section>
     </div>
   );

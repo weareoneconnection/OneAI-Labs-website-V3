@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { site } from "@/lib/constants";
+import { WorkflowWalkthrough } from "@/components/v7/WorkflowWalkthrough";
 import { localePath, type Locale } from "@/lib/i18n";
 
 type TextSet = {
@@ -155,12 +156,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
           <p>{t.experienceBody}</p>
           <a href={site.theOneWebsiteUrl} className="v7-pill v7-pill-light">{t.experienceAction}<ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
-        <div className="v7-experience-composition" aria-hidden="true">
-          <span className="v7-experience-word">TheOne</span>
-          <span className="v7-experience-frame v7-frame-back" />
-          <span className="v7-experience-frame v7-frame-front"><span className="v7-frame-led" /><span className="v7-frame-trace" /><span className="v7-frame-dot" /></span>
-          <span className="v7-experience-caption">INTELLIGENCE / IN MOTION</span>
-        </div>
+        <WorkflowWalkthrough locale={locale} />
       </section>
 
       <section className="v7-research" aria-labelledby="v7-research-title">

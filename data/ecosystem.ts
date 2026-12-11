@@ -32,7 +32,7 @@ export const ecosystemEntries: readonly EcosystemEntry[] = [
   { id:"onemission", name:"OneMission", category:"platform", group:"execution", href:"/mission",
     summary:{en:"Durable task state, orchestration and recovery.",zh:"持久任务状态、编排与恢复。"},
     stage:{en:"Platform capability",zh:"平台能力"},boundary:{en:"End-to-end behavior requires integration evidence.",zh:"端到端能力需提供实际集成证据。"} },
-  { id:"oneclaw", name:"OneClaw", category:"platform", group:"execution", href:"/agent-os",
+  { id:"oneclaw", name:"OneClaw", category:"platform", group:"execution", href:"/oneclaw",
     summary:{en:"Approved tool use and controlled execution surfaces.",zh:"授权工具调用与受控执行界面。"},
     stage:{en:"Execution system",zh:"执行系统"},boundary:{en:"Every external action remains permission-scoped.",zh:"任何外部操作均应遵守明确授权边界。"} },
   { id:"onefield", name:"OneField", category:"platform", group:"execution", href:"/field", evidenceHref:"/evidence",

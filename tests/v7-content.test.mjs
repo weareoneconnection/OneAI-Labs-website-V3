@@ -136,3 +136,15 @@ test("V7.2 chapter navigation preserves regular anchors and accessibility", () =
   assert.match(nav, /Homepage chapters/);
   assert.match(read("app/v7-living.css"), /\.v72-scene-index/);
 });
+
+test("V7.2 social metadata and icon match the living identity", () => {
+  const og = read("app/opengraph-image.tsx");
+  const icon = read("app/icon.tsx");
+  const metadata = read("app/[locale]/layout.tsx");
+  assert.match(og, /Beyond Intelligence\. Into Possibility/);
+  assert.match(og, /#F2EEE8/);
+  assert.doesNotMatch(og, /From Intelligence to Verified Outcomes/);
+  assert.match(icon, /#F2EEE8/);
+  assert.match(metadata, /Beyond Intelligence\. Into Possibility/);
+  assert.match(metadata, /超越智能，探索无限可能/);
+});

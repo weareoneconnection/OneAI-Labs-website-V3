@@ -6,6 +6,7 @@
 - Technology destination replaced with a detailed four-layer responsibility index and explicit boundaries.
 - Research destination rebuilt into three evidence-aware research tracks, with stage and limitations visible beside descriptions.
 - Products destination redesigned with TheOne focus and three further product pathways.
+- Developers redesigned with Pearl Future editorial introduction, API interface index and original developer content.
 - Global premium editorial footer, preserving legal, contact, developer and organization routes.
 - Responsive V7 CSS namespaces, reduced-motion support, and preservation of existing legacy deep product pages.
 - V7 content gates replace old V6-specific landing-page assertions; CI workflow updated.
@@ -26,6 +27,6 @@ A conceptual ecosystem illustration is not a deployed topology. OneMind remains 
 2. Review desktop / tablet / mobile screenshots, keyboard operation and reduced-motion behavior.
 3. Confirm performance and accessibility targets using real browser Lighthouse reports.
 4. Review footer legal details, bilingual marketing copy, actual product availability and verified integration statuses.
-5. Review remaining detail pages (Developers, Company, Trust) and consider V7 treatment before a complete flagship release.
+5. Review remaining detail pages (Company, Trust) and develop a dedicated high-fidelity product demonstration before complete flagship release.
 
 No claim is made that design, performance or production release have passed acceptance until evidence is available.

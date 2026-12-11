@@ -1,8 +1,8 @@
-name: V8 Intelligence Universe Quality
+name: V8.1 Living Ecosystem Quality
 
 on:
   push:
-    branches: [feat/v8-intelligence-universe, main]
+    branches: [feat/v8-1-living-ecosystem, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,13 +30,13 @@ jobs:
         run: npm run typecheck
       - name: ESLint
         run: npm run lint
-      - name: V8 registry, interaction, localization and evidence boundaries
+      - name: V8.1 living ecosystem, atlas and evidence gates
         run: npm run test:content
       - name: Next.js production build
         run: npm run build
       - name: Bilingual route and metadata smoke
         run: |
-          npm run start -- -p 3000 > /tmp/oneai-v7-next.log 2>&1 &
+          npm run start -- -p 3000 > /tmp/oneai-v81-next.log 2>&1 &
           pid=$!
           trap 'kill $pid 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do

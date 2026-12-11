@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Layers3, Network, Orbit, Search, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, Layers3, List, Network, Orbit, Search, ShieldCheck } from "lucide-react";
 import { ecosystemEntries, type EcosystemCategory } from "@/data/ecosystem";
 import { localePath, type Locale } from "@/lib/i18n";
 
@@ -19,14 +19,14 @@ const copy = {
     search:"Find a system",
     open:"Explore system", evidence:"Inspect evidence", boundary:"Validation boundary", stage:"Current positioning",
     disclaimer:"An editorial map of independent systems. Spatial proximity does not imply technical integration or a live production connection.",
-    empty:"No matching systems.", count:"systems", atlas:"Explore the intelligence universe", detail:"System profile"
+    empty:"No matching systems.", count:"systems", atlas:"Explore the intelligence universe", detail:"System profile", galaxy:"Constellation", list:"Directory", view:"Atlas view"
   },
   zh: {
     kicker:"ONEAI / 智能技术图谱",
     search:"搜索系统",
     open:"探索系统", evidence:"查看证据", boundary:"验证边界", stage:"当前定位",
     disclaimer:"这是独立系统的品牌探索图谱。节点靠近或同组不代表已完成技术集成，也不代表已经生产上线。",
-    empty:"没有匹配的系统。", count:"个系统", atlas:"探索智能技术宇宙", detail:"系统详情"
+    empty:"没有匹配的系统。", count:"个系统", atlas:"探索智能技术宇宙", detail:"系统详情", galaxy:"星系视图", list:"目录视图", view:"图谱视图"
   }
 } as const;
 
@@ -35,6 +35,7 @@ export function IntelligenceAtlas({ locale }: { locale: Locale }) {
   const [category, setCategory] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState("theone");
+  const [view, setView] = useState<"galaxy"|"directory">("galaxy");
   const t = copy[locale];
   const visible = useMemo(() => ecosystemEntries.filter(item =>
     (category === "all" || item.category === category) &&
@@ -51,10 +52,11 @@ export function IntelligenceAtlas({ locale }: { locale: Locale }) {
       <div className="v8-atlas-filters" role="group" aria-label={locale === "zh" ? "系统分类" : "System category"}>
         {categories.map(c => <button type="button" key={c.id} aria-pressed={category===c.id} className={category===c.id?"is-active":undefined} onClick={()=>setCategory(c.id)}>{c[locale]}</button>)}
       </div>
-      <label className="v8-atlas-search"><Search size={17} aria-hidden="true"/><span className="sr-only">{t.search}</span><input type="search" placeholder={t.search} value={search} onChange={e=>setSearch(e.target.value)} /></label>
+      <div className="v81-atlas-right-controls"><div className="v81-atlas-view" role="group" aria-label={t.view}><button type="button" aria-pressed={view==="galaxy"} className={view==="galaxy"?"is-active":undefined} onClick={()=>setView("galaxy")}><LayoutGrid size={15} aria-hidden="true"/>{t.galaxy}</button><button type="button" aria-pressed={view==="directory"} className={view==="directory"?"is-active":undefined} onClick={()=>setView("directory")}><List size={15} aria-hidden="true"/>{t.list}</button></div>
+      <label className="v8-atlas-search"><Search size={17} aria-hidden="true"/><span className="sr-only">{t.search}</span><input type="search" placeholder={t.search} value={search} onChange={e=>setSearch(e.target.value)} /></label></div>
     </div>
     <div className="v8-atlas-stage">
-      <div className="v8-atlas-map" role="group" aria-label={t.atlas}>
+      <div className={"v8-atlas-map v81-atlas-map-"+view} role="group" aria-label={t.atlas}>
         <div className="v8-atlas-orbit v8-atlas-orbit-a" aria-hidden="true"/>
         <div className="v8-atlas-orbit v8-atlas-orbit-b" aria-hidden="true"/>
         <div className="v8-atlas-wordmark" aria-hidden="true">ONEAI <span>LABS</span></div>

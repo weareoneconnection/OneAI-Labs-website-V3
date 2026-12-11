@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/constants";
 import { WorkflowWalkthrough } from "@/components/v7/WorkflowWalkthrough";
+import { IntelligenceAtlas } from "@/components/v8/IntelligenceAtlas";
 import { localePath, type Locale } from "@/lib/i18n";
 
 type TextSet = {
@@ -56,16 +57,6 @@ const copy: Record<Locale, TextSet> = {
     statusResearch: "独立研究", statusPlatform: "平台", statusProduct: "产品"
   }
 };
-
-const ecosystem = [
-  { name: "OneAI Core", type: "platform", path: "/core", x: "15%", y: "24%" },
-  { name: "OneForge", type: "platform", path: "/forge", x: "61%", y: "13%" },
-  { name: "TheOne", type: "product", path: "/theone", x: "77%", y: "43%" },
-  { name: "OneMission", type: "platform", path: "/mission", x: "24%", y: "69%" },
-  { name: "OneField", type: "platform", path: "/field", x: "54%", y: "77%" },
-  { name: "OneMind", type: "research", path: "/research", x: "8%", y: "48%" },
-  { name: "OneGPU", type: "research", path: "/research", x: "81%", y: "82%" }
-] as const;
 
 function SpectrumArtifact() {
   return (
@@ -122,31 +113,14 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <span className="v7-field-index" aria-hidden="true">ONE / INTELLIGENCE / SYSTEMS</span>
       </section>
 
-      <section className="v7-ecosystem" aria-labelledby="v7-map-title">
-        <div className="v7-editorial-head">
+      <section className="v8-atlas-home" aria-labelledby="v8-map-title">
+        <div className="v8-atlas-home-header">
           <p className="v7-label">{t.mapLabel}</p>
-          <h2 id="v7-map-title">{t.mapTitle}</h2>
+          <h2 id="v8-map-title">{t.mapTitle}</h2>
           <p>{t.mapBody}</p>
         </div>
-        <div className="v7-ecosystem-stage" aria-label={locale === "zh" ? "OneAI 生态产品和研究项目链接" : "OneAI ecosystem links"}>
-          <div className="v7-ecosystem-guide v7-guide-one" aria-hidden="true" />
-          <div className="v7-ecosystem-guide v7-guide-two" aria-hidden="true" />
-          <span className="v7-map-center" aria-hidden="true">ONEAI <small>LABS</small></span>
-          {ecosystem.map((item, index) => (
-            <Link
-              key={item.name}
-              className={"v7-map-node v7-map-node-" + item.type}
-              style={{ left: item.x, top: item.y, animationDelay: index * 0.18 + "s" }}
-              href={localePath(locale, item.path)}
-            >
-              <span className="v7-node-num">{String(index + 1).padStart(2, "0")}</span>
-              <strong>{item.name}</strong>
-              <span className="v7-node-type">{item.type === "research" ? t.statusResearch : item.type === "platform" ? t.statusPlatform : t.statusProduct}</span>
-              <MoveUpRight size={15} aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-        <Link href={localePath(locale, "/platform")} className="v7-text-link v7-map-cta">{t.viewTechnology}<ArrowRight size={19} aria-hidden="true" /></Link>
+        <IntelligenceAtlas locale={locale} />
+        <Link href={localePath(locale, "/ecosystem")} className="v8-atlas-home-cta">{t.viewTechnology}<ArrowRight size={19} aria-hidden="true"/></Link>
       </section>
 
       <section className="v7-experience" aria-labelledby="v7-experience-title">

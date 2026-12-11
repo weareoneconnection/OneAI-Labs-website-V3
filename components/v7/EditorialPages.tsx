@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { architecturePillars, researchTracks } from "@/data/v6-architecture";
+import { architecturePillars } from "@/data/v6-architecture";
+import { researchEntries, productEntries } from "@/data/ecosystem";
 import { localePath, type Locale } from "@/lib/i18n";
 
 const labels = {
@@ -79,24 +80,32 @@ export function ResearchEditorial({ locale }: { locale: Locale }) {
     <section className="v7-research-index" aria-labelledby="v7-research-index-heading">
       <p className="v7-deep-eyebrow">{t.researchIndex} / 01—03</p>
       <h2 id="v7-research-index-heading">{t.researchIndex}</h2>
-      {researchTracks.map((track,i) => <article className="v7-research-entry" key={track.title}>
+      {researchEntries.map((track,i)=><article className="v7-research-entry" key={track.id}>
         <span className="v7-research-number">0{i+1}</span>
-        <div><h3>{track.title}</h3><p>{track.description[locale]}</p></div>
+        <div><h3><Link className="v8-research-title-link" href={localePath(locale,track.researchHref ?? track.href)}>{track.name}<ArrowUpRight size={20} aria-hidden="true"/></Link></h3><p>{track.summary[locale]}</p></div>
         <div className="v7-research-evidence"><span>{t.researchStatus}</span><strong>{track.stage[locale]}</strong><span>{t.researchBoundary}</span><p>{track.boundary[locale]}</p></div>
       </article>)}
     </section>
-    <section className="v7-process"><p className="v7-deep-eyebrow">{t.researchProcess}</p><div className="v7-process-steps">{t.researchSteps.map((step,i)=><div key={step}><span>0{i+1}</span><strong>{step}</strong></div>)}</div><p>{t.researchFoot}</p><Link href={localePath(locale, "/platform")}>{t.architecture}<ArrowUpRight size={19}/></Link></section>
+    <section className="v7-process"><p className="v7-deep-eyebrow">{t.researchProcess}</p><div className="v7-process-steps">{t.researchSteps.map((step,i)=><div key={step}><span>0{i+1}</span><strong>{step}</strong></div>)}</div><p>{t.researchFoot}</p><Link href={localePath(locale, "/ecosystem")}>{t.architecture}<ArrowUpRight size={19} aria-hidden="true"/></Link></section>
   </div>;
 }
 
 export function ProductsEditorial({ locale }: { locale: Locale }) {
-  const t = labels[locale]; const [featured, ...other] = t.productItems;
+  const t = labels[locale];
+  const featured=productEntries.find(item=>item.featured);
+  const others=productEntries.filter(item=>!item.featured);
   return <div className="v7-deep-page">
     <EditorialIntro eyebrow={t.product} title={t.productTitle} description={t.productIntro} kind="products" />
-    <section className="v7-product-feature">
-      <div><p className="v7-deep-eyebrow">{t.productFeatured} / 01</p><h2>{featured.title}</h2><p>{featured.description}</p><Link href={localePath(locale, featured.href)}>{t.productExplore}<ArrowUpRight size={19}/></Link></div>
+    {featured && <section className="v7-product-feature">
+      <div><p className="v7-deep-eyebrow">{t.productFeatured} / 01</p><h2>{featured.name}</h2><p>{featured.summary[locale]}</p><Link href={localePath(locale,featured.href)}>{t.productExplore}<ArrowUpRight size={19} aria-hidden="true"/></Link></div>
       <div className="v7-product-sculpture" aria-hidden="true"><div className="v7-product-sculpture-inner"/><span>INTELLIGENCE / IN PRACTICE</span></div>
+    </section>}
+    <section className="v7-product-index"><p className="v7-deep-eyebrow">{t.productMore}</p><h2>{t.productMore}</h2>
+      {others.map((item,i)=><Link className="v7-product-row" key={item.id} href={localePath(locale,item.href)}>
+        <span>0{i+2}</span>
+        <div><small>{item.stage[locale]}</small><strong>{item.name}</strong><p>{item.summary[locale]}</p></div><ArrowUpRight size={24} aria-hidden="true"/>
+      </Link>)}
+      <p className="v7-product-disclaimer">{t.productNote}</p>
     </section>
-    <section className="v7-product-index"><p className="v7-deep-eyebrow">{t.productMore}</p><h2>{t.productMore}</h2>{other.map((item,i)=><Link className="v7-product-row" key={item.title} href={localePath(locale, item.href)}><span>0{i+2}</span><div><small>{item.tag}</small><strong>{item.title}</strong><p>{item.description}</p></div><ArrowUpRight size={24}/></Link>)}<p className="v7-product-disclaimer">{t.productNote}</p></section>
   </div>;
 }

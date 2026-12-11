@@ -1,0 +1,68 @@
+import type { Locale } from "@/lib/i18n";
+
+/** Editorial taxonomy, never a live integration or production-topology registry.
+ * A stage is an editorial evidence boundary, not a certification or deploy signal.
+ */
+export type EcosystemCategory = "platform" | "product" | "research";
+export type Localized = Record<Locale, string>;
+export type EcosystemEntry = {
+  id: string;
+  name: string;
+  category: EcosystemCategory;
+  group: "core" | "execution" | "applied" | "frontier";
+  href: string;
+  summary: Localized;
+  stage: Localized;
+  boundary: Localized;
+  evidenceHref?: string;
+  researchHref?: string;
+  featured?: boolean;
+};
+
+export const ecosystemEntries: readonly EcosystemEntry[] = [
+  { id:"oneai-core", name:"OneAI Core", category:"platform", group:"core", href:"/core",
+    summary:{en:"Model access, routing and platform services.",zh:"模型接入、路由与平台服务。"},
+    stage:{en:"Platform capability",zh:"平台能力"}, boundary:{en:"Production scope and model availability require current verification.",zh:"生产范围和模型可用性需核查实际部署。"} },
+  { id:"oneforge", name:"OneForge", category:"platform", group:"core", href:"/forge", evidenceHref:"/evidence",
+    summary:{en:"Capability evaluation, release policies and control-plane research.",zh:"能力评测、发布治理与控制平面研究。"},
+    stage:{en:"Platform development",zh:"平台研发"}, boundary:{en:"Metrics and live integration must be sourced from current deployments.",zh:"指标及真实集成应以当前部署证据为准。"} },
+  { id:"theone", name:"TheOne", category:"product", group:"core", href:"/theone", featured:true,
+    summary:{en:"An intelligence workspace for goals, coordination and governed action.",zh:"面向目标、协同与授权行动的智能工作空间。"},
+    stage:{en:"Product",zh:"产品"},boundary:{en:"Features and external action permissions vary by deployment.",zh:"实际功能与外部操作权限以部署版本为准。"} },
+  { id:"onemission", name:"OneMission", category:"platform", group:"execution", href:"/mission",
+    summary:{en:"Durable task state, orchestration and recovery.",zh:"持久任务状态、编排与恢复。"},
+    stage:{en:"Platform capability",zh:"平台能力"},boundary:{en:"End-to-end behavior requires integration evidence.",zh:"端到端能力需提供实际集成证据。"} },
+  { id:"oneclaw", name:"OneClaw", category:"platform", group:"execution", href:"/agent-os",
+    summary:{en:"Approved tool use and controlled execution surfaces.",zh:"授权工具调用与受控执行界面。"},
+    stage:{en:"Execution system",zh:"执行系统"},boundary:{en:"Every external action remains permission-scoped.",zh:"任何外部操作均应遵守明确授权边界。"} },
+  { id:"onefield", name:"OneField", category:"platform", group:"execution", href:"/field", evidenceHref:"/evidence",
+    summary:{en:"Scoped context, trusted memory interfaces and evidence references.",zh:"受限上下文、可信记忆接口及证据引用。"},
+    stage:{en:"Integration foundation",zh:"集成基础"},boundary:{en:"Stored context is not automatically independently verified truth.",zh:"持久记忆并不自动代表独立验证的事实。"} },
+  { id:"onevideo", name:"OneVideo Studio", category:"product", group:"applied", href:"/video",
+    summary:{en:"AI-assisted cinematic production and creative workflows.",zh:"AI 辅助影视制作与创意工作流。"},
+    stage:{en:"Product development",zh:"产品研发"},boundary:{en:"Available generation and export workflows must be checked per release.",zh:"生成与导出功能以实际产品版本为准。"} },
+  { id:"construction", name:"OneAI Construction", category:"product", group:"applied", href:"/construction",
+    summary:{en:"Domain-specific construction and infrastructure intelligence.",zh:"工程与基础设施领域的专业智能应用。"},
+    stage:{en:"Applied product",zh:"行业产品"},boundary:{en:"Industry results and pilot outcomes require sourced proof.",zh:"行业案例和试点结果须有可靠证据。"} },
+  { id:"onehack", name:"OneHack", category:"product", group:"applied", href:"/onehack", researchHref:"/research/onehack",
+    summary:{en:"Independent security research and authorized assessment workflows.",zh:"独立安全研究与授权评估流程。"},
+    stage:{en:"R&D / controlled assessment",zh:"研发 / 受控评估"},boundary:{en:"No unauthorized testing or unverified exploit claims.",zh:"不得宣称未经验证的利用能力或无授权测试。"} },
+  { id:"ai-recycle", name:"AI Recycle OS", category:"product", group:"applied", href:"/ai-recycle",
+    summary:{en:"Digital asset lifecycle, deterministic regeneration and provenance.",zh:"数字资产生命周期、确定性再生与溯源。"},
+    stage:{en:"R&D / reference platform",zh:"研发 / 参考平台"},boundary:{en:"Static cleanup is not autonomous AI repair or a live asset marketplace.",zh:"静态清理不等于自主 AI 修复或上线的资产交易市场。"} },
+  { id:"onemind", name:"OneMind", category:"research", group:"frontier", href:"/research/onemind", researchHref:"/research/onemind",
+    summary:{en:"Cognitive execution, causality and trusted memory research.",zh:"认知执行、因果推理与可信记忆研究。"},
+    stage:{en:"Research / integration foundation",zh:"研究 / 集成基础"},boundary:{en:"Independent cognitive-benefit and live cross-service consent validation are pending.",zh:"独立认知收益和跨服务 Consent 实测仍需验证。"} },
+  { id:"onegpu", name:"OneGPU", category:"research", group:"frontier", href:"/research/onegpu", researchHref:"/research/onegpu",
+    summary:{en:"Independent software-chip, ISA, compiler and compute research.",zh:"独立软件芯片、ISA、编译器与计算研究。"},
+    stage:{en:"Independent R&D",zh:"独立研发"},boundary:{en:"Not integrated into TheOne or OneForge; hardware results remain unverified.",zh:"当前未接入 TheOne 或 OneForge，硬件成果仍待验证。"} }
+] as const;
+
+export const researchEntries = ecosystemEntries.filter((entry) => entry.category === "research" || entry.id === "onehack");
+export const productEntries = ecosystemEntries.filter((entry) => entry.category === "product");
+export const getEcosystemEntry = (id: string): EcosystemEntry | undefined => ecosystemEntries.find((entry) => entry.id === id);
+
+/** Relationships remain deliberately empty until a sourced integration registry is approved.
+ * Visual grouping NEVER implies integration.
+ */
+export const verifiedIntegrationEdges: readonly { from: string; to: string; evidenceHref: string }[] = [];

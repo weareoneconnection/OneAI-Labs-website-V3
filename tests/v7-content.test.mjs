@@ -18,14 +18,14 @@ test("V7 routes render bilingual flagship and three editorial pages", () => {
 
 test("V7 homepage has semantic headings, accessible link destinations and maturity disclosure", () => {
   const home = read("components/v7/DigitalFlagship.tsx");
-  for(const section of ["v7-arrival", "v7-field", "v7-ecosystem", "v7-experience", "v7-research", "v7-ending"]) {
+  for(const section of ["v7-arrival", "v7-field", "v8-atlas-home", "v7-experience", "v7-research", "v7-ending"]) {
     assert.match(home, new RegExp(section));
   }
   assert.match(home, /aria-labelledby/);
   assert.match(home, /production integration/);
   assert.match(home, /生产集成/);
-  assert.match(home, /OneGPU/);
-  assert.match(home, /OneMind/);
+  assert.match(read("data/ecosystem.ts"), /OneGPU/);
+  assert.match(read("data/ecosystem.ts"), /OneMind/);
   assert.match(home, /localePath\(locale/);
 });
 
@@ -35,7 +35,7 @@ test("Architecture and research sources retain truthful status boundaries", () =
   for(const id of ["intelligence", "governance", "execution", "trust"]) assert.match(source,new RegExp('id: "' + id + '"'));
   assert.match(source, /OneGPU remains separate from TheOne and OneForge/);
   assert.match(deep, /architecturePillars/);
-  assert.match(deep, /researchTracks/);
+  assert.match(deep, /researchEntries/);
   assert.match(deep, /boundary\[locale\]/);
   assert.match(deep, /OneAI Construction/);
 });
@@ -140,4 +140,41 @@ test("V7.4 AI Recycle OS is accessible in product catalog, navigation and sitema
   assert.match(nav, /"\/ai-recycle"/);
   assert.match(sitemap, /"\/ai-recycle"/);
   assert.match(read("app/globals.css"), /v7-ai-recycle\.css/);
+});
+
+test("V8 is a single-source registry with explicit independent research boundaries", () => {
+  const data=read("data/ecosystem.ts");
+  const main=read("components/v7/DigitalFlagship.tsx");
+  const deep=read("components/v7/EditorialPages.tsx");
+  assert.match(data, /verifiedIntegrationEdges/);
+  assert.match(data, /verifiedIntegrationEdges:[^=]+ = \[\]/);
+  for (const name of ["OneAI Core","OneForge","TheOne","OneMission","OneClaw","OneField","OneVideo Studio","OneHack","AI Recycle OS","OneMind","OneGPU"]) assert.ok(data.includes(name), name);
+  assert.match(data, /Not integrated into TheOne or OneForge/);
+  assert.match(data, /Static cleanup is not autonomous AI repair/);
+  assert.match(main, /IntelligenceAtlas/);
+  assert.match(deep, /researchEntries/);
+  assert.match(deep, /productEntries/);
+});
+test("V8 Atlas supports search, category filtering and per-node evidence boundaries", () => {
+  const atlas=read("components/v8/IntelligenceAtlas.tsx");
+  assert.match(atlas, /useState/);
+  assert.match(atlas, /type="search"/);
+  assert.match(atlas, /aria-pressed/);
+  assert.match(atlas, /active\.boundary\[locale\]/);
+  assert.match(atlas, /category === "all"/);
+  assert.match(atlas, /does not imply technical integration/);
+  assert.match(read("app/[locale]/ecosystem/page.tsx"), /IntelligenceAtlas/);
+});
+test("V8 research dossiers have independent bilingual routes and bounded factual claims", () => {
+  const path="app/[locale]/research/[project]/page.tsx";
+  const page=read(path);
+  for(const id of ["onemind","onegpu","onehack"]) assert.ok(page.includes(id));
+  assert.match(page,/generateStaticParams/);
+  assert.match(page,/独立认知收益/);
+  assert.match(read("data/ecosystem.ts"),/未接入 TheOne/);
+  assert.match(page,/授权范围/);
+  assert.match(read("app/sitemap.ts"), /"\/research\/onemind"/);
+  assert.match(read("app/sitemap.ts"), /"\/research\/onegpu"/);
+  assert.match(read("app/sitemap.ts"), /"\/research\/onehack"/);
+  assert.match(read("data/nav.ts"), /"\/ecosystem"/);
 });

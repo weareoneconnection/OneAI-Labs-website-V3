@@ -37,3 +37,19 @@
 .v7-connected-links a:focus-visible{outline:3px solid #c5b7ff;outline-offset:-3px}
 @media(max-width:680px){.v7-connected-heading{display:block}.v7-connected-heading h2{margin-top:1rem}.v7-connected-links{grid-template-columns:1fr}.v7-connected-links>a{padding:1.8rem 0}.v7-connected-links>a:first-child{border-right:0;border-bottom:1px solid #ffffff30}}
 @media(prefers-reduced-motion:reduce){.v7-connected-links>a{transition:none}}
+
+/* V7.3: network links are quiet footer destinations, not a second hero. */
+.v73-network-footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:clamp(2rem,7vw,8rem);align-items:start;border-top:1px solid #ffffff25;padding:clamp(2.4rem,4vw,4rem) clamp(1.4rem,8vw,9rem);background:#10151e}
+.v73-network-label p{margin:0;color:#9999AF;letter-spacing:.17em;font-size:.64rem;font-weight:600}
+.v73-network-label h2{font-size:clamp(1.3rem,2vw,2.2rem);letter-spacing:-.045em;line-height:1.16;font-weight:500;margin:1rem 0 0;max-width:380px}
+.v73-network-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 2.4rem}
+.v73-network-links a{display:flex;align-items:start;justify-content:space-between;gap:1rem;border-bottom:1px solid #ffffff36;padding:0 0 1.2rem;color:#F0EEF4;text-decoration:none;transition:border-color .2s,transform .25s}
+.v73-network-links a:hover{border-color:#C8BDDD;transform:translateY(-2px)}
+.v73-network-links a span{min-width:0;display:flex;flex-direction:column;gap:.45rem}
+.v73-network-links strong{font-size:clamp(.95rem,1.3vw,1.2rem);letter-spacing:-.025em;font-weight:570;line-height:1.3}
+.v73-network-links small{font-size:.75rem;color:#A8AFBE;line-height:1.55}
+.v73-network-links svg{flex-shrink:0;color:#C8C3D6}
+.v73-network-links a:focus-visible{outline:3px solid #D1B6FF;outline-offset:5px}
+@media(max-width:800px){.v73-network-footer{grid-template-columns:1fr;gap:1.6rem}.v73-network-links{gap:1.5rem}}
+@media(max-width:550px){.v73-network-footer{padding:2.7rem 1.4rem}.v73-network-links{grid-template-columns:1fr;gap:1.2rem}.v73-network-links a{padding:0 0 1rem}}
+@media(prefers-reduced-motion:reduce){.v73-network-links a{transition:none}}

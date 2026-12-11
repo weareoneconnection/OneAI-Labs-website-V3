@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Activity, ArrowUpRight, Ban, CheckCircle2, Database, RotateCcw, ScrollText, ShieldCheck, XCircle } from "lucide-react";
 
-import { PageHero } from "@/components/sections/PageHero";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { site } from "@/lib/constants";
 import { getEvidenceSummary } from "@/lib/evidence";
@@ -158,13 +157,13 @@ export default async function EvidencePage({ params }: PageParams) {
 
   return (
     <>
-      <PageHero
-        eyebrow={t.hero.eyebrow}
-        title={t.hero.title}
-        description={t.hero.description}
-        ctaHref={site.forgeUrl}
-        ctaLabel={t.hero.ctaLabel}
-      />
+      <header className="v7-evidence-hero">
+        <p className="v7-deep-eyebrow">{t.hero.eyebrow} / ONEAI LABS</p>
+        <h1>{t.hero.title}</h1>
+        <p>{t.hero.description}</p>
+        <a href={site.forgeUrl}>{t.hero.ctaLabel}<ArrowUpRight size={19} aria-hidden="true" /></a>
+        <span className="v7-evidence-hero-foot">EVIDENCE / TRANSPARENCY / GOVERNANCE</span>
+      </header>
 
       <section className="border-b border-white/10 bg-white/[0.025]">
         <div className="site-shell-wide section-y">

@@ -24,8 +24,8 @@ test("V7 homepage has semantic headings, accessible link destinations and maturi
   assert.match(home, /aria-labelledby/);
   assert.match(home, /production integration/);
   assert.match(home, /生产集成/);
-  assert.match(home, /OneGPU/);
-  assert.match(home, /OneMind/);
+  assert.match(read("data/ecosystem.ts"), /OneGPU/);
+  assert.match(read("data/ecosystem.ts"), /OneMind/);
   assert.match(home, /localePath\(locale/);
 });
 
@@ -171,7 +171,7 @@ test("V8 research dossiers have independent bilingual routes and bounded factual
   for(const id of ["onemind","onegpu","onehack"]) assert.ok(page.includes(id));
   assert.match(page,/generateStaticParams/);
   assert.match(page,/独立认知收益/);
-  assert.match(page,/未接入 TheOne/);
+  assert.match(read("data/ecosystem.ts"),/未接入 TheOne/);
   assert.match(page,/授权范围/);
   assert.match(read("app/sitemap.ts"), /"\/research\/onemind"/);
   assert.match(read("app/sitemap.ts"), /"\/research\/onegpu"/);

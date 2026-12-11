@@ -1,0 +1,56 @@
+/* V8.3 — Living Intelligence Field. The field belongs to the Pearl Future page,
+   not to a framed widget or a literal orbital/technical topology diagram. */
+.v81-ecosystem-home{
+  background:radial-gradient(ellipse at 48% 54%,#E5E0EC75,transparent 52%),linear-gradient(180deg,#F2EEE8 0%,#EBE8E7 54%,#E9E6EC 100%);
+}
+.v81-living-visual{overflow:visible;isolation:isolate}
+.v83-energy-canvas{
+  position:absolute;inset:-6% -8%;width:116%;height:112%;pointer-events:none;
+  opacity:.92;z-index:1;mask-image:radial-gradient(ellipse at center,#000 20%,#0009 63%,transparent 85%);
+}
+.v82-ambient-mist{background:radial-gradient(ellipse at 50% 49%,#C1B7D35B 0%,#DBD1E63D 31%,transparent 71%);filter:blur(24px)}
+.v81-living-center{
+  z-index:3;overflow:visible;background:radial-gradient(circle at 29% 20%,#FFFFFF 0%,#F4F1FF 13%,#DCD9F1 29%,#999CBF 47%,#656B92 67%,#B1B4D7 81%,#505878 100%);
+  box-shadow:0 18px 90px #7D729F45,0 0 0 13px #FFFFFF20,inset -17px -19px 48px #41496957;
+}
+.v83-energy-skin{
+  position:absolute;inset:-8%;border-radius:50%;pointer-events:none;z-index:-1;
+  background:conic-gradient(from 25deg,transparent 0 36deg,#D9D6F0A0 76deg,transparent 131deg,#F8E7FF90 172deg,transparent 218deg,#ACB4DC77 282deg,transparent 335deg);
+  opacity:.65;filter:blur(15px);animation:v83-core-aurora 15s linear infinite;
+}
+.v81-living-core{
+  background:radial-gradient(circle at 24% 16%,#FFFFFF88,transparent 37%),radial-gradient(circle at 72% 74%,#C9C1F277,transparent 47%);
+  animation:v83-core-breathe 14s ease-in-out infinite alternate;
+}
+.v81-living-node{
+  z-index:4;min-height:49px;border-color:#AAA6C99C;
+  box-shadow:0 14px 42px #71698A26,0 2px 8px #7C729A16;
+  transform:translate(-50%,-50%) perspective(900px) rotateY(var(--v83-tilt,0deg));
+}
+.v81-living-node.is-selected{
+  background:#FCFAFFE8;box-shadow:0 16px 55px #8C7AB84D,0 0 25px #B9A9E45F;border-color:#8B7AAC;
+}
+.v81-living-node.is-selected .v81-living-node-dot{
+  box-shadow:0 0 0 3px #B9B0DC55,0 0 16px #846CB9;
+}
+.v81-living-info{transition:opacity .25s ease}
+@keyframes v83-core-aurora{to{transform:rotate(360deg)}}
+@keyframes v83-core-breathe{to{opacity:.86;transform:scale(1.055)}}
+/* The canvas and non-essential ambient effects are removed from small devices;
+   mobile retains the optical center and full keyboard/touch product controls. */
+@media(max-width:700px){
+  .v83-energy-canvas{display:none}
+  .v83-energy-skin{animation:none}
+  .v81-living-node{transform:none}
+  .v81-living-center{overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){
+  .v83-energy-canvas{display:none!important}
+  .v83-energy-skin,.v81-living-core{animation:none!important}
+  .v81-living-info{transition:none!important}
+}
+@media(prefers-contrast:more){
+  .v81-living-node{background:#fff;border-color:#59516B}
+  .v81-living-info p,.v81-living-top p{color:#33394C}
+  .v83-energy-canvas{opacity:.35}
+}

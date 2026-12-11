@@ -278,7 +278,7 @@ test("V8.4 stronger sculpture retains accessible, lightweight truthful ecosystem
   const registry=read("data/ecosystem.ts");
   const home=read("components/v8/LivingEcosystem.tsx");
   assert.match(field, /Five visible, unclosed currents/);
-  assert.match(field, /Concentrated luminous glints/);
+  assert.match(field, /Sparse glints concentrate light/);
   assert.match(field, /IntersectionObserver/);
   assert.match(field, /cancelAnimationFrame/);
   assert.match(field, /prefers-reduced-motion: reduce/);

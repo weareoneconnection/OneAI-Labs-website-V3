@@ -69,6 +69,34 @@ try {
     if(consoleErrors.length)report.errors.push(...consoleErrors.map(x=>`page error ${locale}/${width}: ${x}`));
     await page.close();
   }
+
+  // Product/detail pages: visual smoke at actual desktop and mobile widths,
+  // including localized headings, runtime errors, and any horizontal overflow.
+  report.productViews=[];
+  for(const [locale,width,height] of [["en",1440,900],["zh",390,844]]) {
+    const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:"reduce"});
+    let pageErrors=[];
+    page.on("pageerror",error=>pageErrors.push(error.message));
+    for(const [name,path] of systems) {
+      const target=origin+(locale==="zh"?"/zh":"")+path;
+      pageErrors=[];
+      const response=await page.goto(target,{waitUntil:"domcontentloaded",timeout:25000});
+      await page.evaluate(async()=>{await document.fonts.ready});
+      const h1=page.locator("h1").first();
+      const heading=await h1.textContent().catch(()=>"");
+      const horizontalOverflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+      if((response?.status()??500)>=400)report.errors.push(`product view HTTP ${name} ${locale}`);
+      if(!heading?.trim())report.errors.push(`product view missing heading ${name} ${locale}`);
+      if(horizontalOverflow>3)report.errors.push(`product view overflow ${name} ${locale}: ${horizontalOverflow}px`);
+      if(pageErrors.length)report.errors.push(...pageErrors.map(error=>`product view ${name} ${locale}: ${error}`));
+      const anchors=await page.locator("a[href]").evaluateAll(els=>els.map(e=>({text:(e.textContent||"").trim().slice(0,90),href:e.getAttribute("href")})).filter(x=>x.href&&(/^https?:\/\//.test(x.href)||x.href.startsWith("/"))).slice(0,35));
+      const safe=name.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+      const screenshot=`release-audit/screenshots/detail-${locale}-${safe}.png`;
+      await page.screenshot({path:screenshot,animations:"disabled",fullPage:false,timeout:25000});
+      report.productViews.push({name,locale,width,heading:heading?.trim(),horizontalOverflow,anchors,screenshot});
+    }
+    await page.close();
+  }
 } finally {
   await browser.close();
 }

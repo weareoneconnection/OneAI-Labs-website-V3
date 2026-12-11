@@ -103,3 +103,29 @@
 @media(max-width:1050px){.v7-artifact{width:72vw;top:15%;right:-28%;opacity:.75}.v7-arrival-copy{max-width:650px}.v7-arrival h1{font-size:clamp(4.7rem,12vw,9rem)}.v7-map-node{min-width:135px}.v7-field,.v7-experience,.v7-research{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.v7-arrival{min-height:calc(100svh - 4rem);padding:2rem 1.4rem 1.7rem}.v7-arrival-copy{padding-top:4rem;align-self:start}.v7-arrival h1{font-size:clamp(4.15rem,15vw,7rem)}.v7-zh .v7-arrival h1{font-size:clamp(3rem,11vw,5rem)}.v7-arrival-subtitle{margin-top:1.5rem!important;max-width:370px}.v7-artifact{width:91vw;height:50vh;top:auto;bottom:1%;right:-33%;opacity:.48}.v7-arrival-bottom{font-size:.55rem}.v7-field{grid-template-columns:1fr;min-height:850px;padding:6rem 1.4rem 2rem;align-content:start}.v7-field h2,.v7-editorial-head h2,.v7-experience h2,.v7-research h2{font-size:clamp(3.5rem,12vw,6rem)}.v7-field-visual{width:90vw;margin-top:3rem}.v7-field-index{bottom:2rem}.v7-ecosystem{padding:5rem 1.4rem;min-height:0}.v7-ecosystem-stage{height:auto;margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.7rem;padding:2rem 0}.v7-ecosystem-stage:before,.v7-ecosystem-stage:after,.v7-ecosystem-guide,.v7-map-center{display:none}.v7-map-node{position:relative;left:auto!important;top:auto!important;min-width:0;padding:1rem .8rem;min-height:110px;box-shadow:none}.v7-map-node strong{font-size:.95rem}.v7-experience{grid-template-columns:1fr}.v7-experience-head{padding:6rem 1.4rem 1rem}.v7-experience-composition{min-height:450px}.v7-experience-word{top:15%;left:0}.v7-research{grid-template-columns:1fr;padding:6rem 1.4rem;gap:1rem;min-height:0}.v7-research-visual{height:400px;max-height:none}.v7-ending{padding:6rem 1.4rem 2rem;min-height:750px}.v7-ending h2{font-size:clamp(3.3rem,11vw,6rem)}}
 @media(prefers-reduced-motion:reduce){.v7-artifact-core,.v7-field-ring{animation:none!important}.v7-pill,.v7-text-link,.v7-map-node{transition:none!important}}
+
+/* V7 illustrative workflow: actual accessible interaction, never a fake live API */
+.v7-workflow{margin:auto clamp(1rem,3vw,3rem) auto 0;align-self:center;max-width:690px;width:calc(100% - 1rem);background:#151b29;border:1px solid #8c94b453;box-shadow:0 35px 100px #03061475;padding:clamp(1.25rem,2.4vw,2.5rem);position:relative;isolation:isolate}
+.v7-workflow:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid #acacc42b;z-index:-1;pointer-events:none}
+.v7-workflow-heading{display:flex;justify-content:space-between;gap:1rem;align-items:center;color:#bac2dc;font-size:.6rem;letter-spacing:.12em}
+.v7-workflow-heading span{display:flex;align-items:center;gap:.55rem}
+.v7-workflow-heading strong{color:#dddaf0;font-weight:500;white-space:nowrap}
+.v7-workflow-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-top:2rem}
+.v7-workflow-step{min-width:0;border:1px solid #6b769044;background:#252d40;color:#9ba5bf;padding:.8rem .3rem;display:flex;flex-direction:column;gap:.65rem;align-items:center;cursor:pointer;font-family:inherit;transition:background .2s,border-color .2s}
+.v7-workflow-step:hover{background:#303b54}
+.v7-workflow-step.is-selected{background:#d5d2e6;color:#242b41;border-color:#f4edff}
+.v7-workflow-step span{font-size:.85rem;min-height:16px}.v7-workflow-step small{font-size:.56rem;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere;text-align:center}
+.v7-workflow-body{padding:clamp(2rem,3vw,3rem) 0;min-height:300px;display:flex;flex-direction:column;align-items:flex-start}
+.v7-workflow-glyph{width:54px;height:54px;border-radius:50%;border:1px solid #a8aed18b;display:grid;place-items:center;color:#d3d8ef;box-shadow:0 0 45px #929bd42e}
+.v7-workflow-body h3{font-size:clamp(1.7rem,2.3vw,2.7rem);letter-spacing:-.045em;font-weight:500;margin:1.5rem 0 .6rem}
+.v7-workflow-body>p{font-size:.88rem;line-height:1.7;color:#b2bad0;max-width:510px}
+.v7-workflow-receipt{margin-top:2rem;width:100%;border-top:1px solid #a2a6c343;padding-top:1rem;display:grid;grid-template-columns:1fr;gap:.5rem}
+.v7-workflow-receipt span{font-size:.56rem;color:#949cb7;letter-spacing:.12em}
+.v7-workflow-receipt strong{font-size:.86rem;color:#e8e8f3;font-weight:500}
+.v7-workflow-controls{display:flex;justify-content:space-between;gap:1rem}
+.v7-workflow-controls button{display:inline-flex;gap:.6rem;align-items:center;border:1px solid #a6a9c76e;background:transparent;color:#f5f3f8;padding:.7rem .9rem;font-size:.76rem;font-family:inherit;cursor:pointer}
+.v7-workflow-controls button:last-child{background:#e7e1f0;color:#272d41}
+.v7-workflow-controls button:disabled{opacity:.3;cursor:not-allowed}
+.v7-workflow-disclaimer{font-size:.65rem;line-height:1.6;color:#929bb2;margin-top:1.4rem!important}
+@media(max-width:700px){.v7-workflow{width:calc(100% - 2.8rem);margin:1rem 1.4rem 5rem}.v7-workflow-body{min-height:300px}.v7-workflow-step small{font-size:.5rem}}
+@media(prefers-reduced-motion:reduce){.v7-workflow-step{transition:none}}

@@ -22,17 +22,18 @@ for(const [locale,width,height] of [["en",1440,900],["zh",1440,900],["en",390,84
    const c=canvas.getContext("2d");if(!c)return null;
    c.drawImage(img,0,0);
    const sample=(x,y)=>Array.from(c.getImageData(x,y,1,1).data);
-   return {topLeft:sample(0,0),topRight:sample(canvas.width-1,0),center:sample(Math.floor(canvas.width/2),Math.floor(canvas.height/2))};
+   let visible=0; for(let y=2;y<canvas.height-2;y+=12)for(let x=2;x<canvas.width-2;x+=12){if(sample(x,y)[3]>110)visible++}
+   return {topLeft:sample(0,0),topRight:sample(canvas.width-1,0),visible};
  });
  if(!logoTransparency||logoTransparency.topLeft[3]>10||logoTransparency.topRight[3]>10)errors.push("Logo still has opaque background tile "+locale+" "+width);
- if(!logoTransparency||logoTransparency.center[3]<110)errors.push("Logo is transparent/blank at the center "+locale+" "+width);
- const wordmark=await brand.locator(".oneai-official-wordmark").innerText();
+ if(!logoTransparency||logoTransparency.visible<15)errors.push("Logo is transparent/blank at the center "+locale+" "+width);
+ const wordmark=await brand.getAttribute("aria-label");
  const footer=page.locator("footer.v82-signature-footer");
  const motto=await footer.locator(".oneai-brand-motto").innerText();
  const footerImage=await footer.locator(".oneai-official-footer-lockup img").evaluate(el=>el.complete&&el.naturalWidth>0);
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
  if(!image.loaded||!footerImage)errors.push("Brand image does not load "+locale+" "+width);
- if(wordmark.replace(/\s+/g,"")!=="ONEAILABS")errors.push("Wordmark spelling mismatch "+locale+" "+width+": "+wordmark);
+ if(!wordmark?.toLowerCase().includes("oneai labs"))errors.push("Wordmark spelling mismatch "+locale+" "+width+": "+wordmark);
  if(motto.trim()!=="ONE ORIGIN. INFINITE INTELLIGENCE.")errors.push("Footer motto wrong "+locale+" "+width);
  if(overflow>3)errors.push("Horizontal overflow "+locale+" "+width+" "+overflow);
  if(jsErrors.length)errors.push(...jsErrors.map(x=>locale+" "+width+": "+x));
@@ -43,7 +44,7 @@ for(const [locale,width,height] of [["en",1440,900],["zh",1440,900],["en",390,84
  findings.push({locale,width,image,logoTransparency,wordmark,motto,footerImage,overflow,jsErrors,headerScreenshot,footerScreenshot});
  await page.close();
 }
-for(const target of ["/icon","/opengraph-image","/brand/oneai-official-icon.webp"]){
+for(const target of ["/icon","/opengraph-image","/brand/oneai-v4.1-horizontal-white.svg"]){
  const res=await fetch(origin+target,{signal:AbortSignal.timeout(18000)});
  const data=new Uint8Array(await res.arrayBuffer());
  const mime=res.headers.get("content-type")||"";

@@ -1,50 +1,12 @@
-/* OneAI Labs official identity V2: approved bitmap emblem, live accessible wordmark.
-   Header uses the standard lockup, footer includes the brand signature and manifesto. */
-.v7-brand{
-  gap:.45rem;
-  display:inline-flex;
-  align-items:center;
-  flex-shrink:0;
-  text-decoration:none;
-}
-.v7-brand .oneai-official-mark{
-  width:58px;height:58px;display:block;
-  object-fit:contain;flex:none;
-  border-radius:0;background:transparent;
-  box-shadow:none;filter:drop-shadow(0 3px 7px rgba(103,71,179,.16));
-}
-.oneai-official-wordmark{display:flex;flex-direction:column;justify-content:center;gap:0;line-height:1.1;color:inherit}
-.oneai-official-wordmark strong{font-weight:820;font-size:1.18rem;letter-spacing:-.035em}
-.oneai-official-wordmark small{font-weight:700;font-size:.55rem;letter-spacing:.42em;margin-left:.13rem;color:#7867AC}
+/* ONEAI LABS V4.1 official monochrome identity. */
+.v7-brand{display:inline-flex;align-items:center;flex-shrink:0;text-decoration:none;gap:0}
+.v7-brand .oneai-official-mark{display:block;width:206px;height:auto;aspect-ratio:30/7;object-fit:contain;flex:none;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none}
+.v7-global-header-home .v7-brand .oneai-official-mark{filter:brightness(0)}
 .v7-brand:focus-visible{outline-offset:5px}
-.oneai-official-footer-lockup{display:flex;align-items:center;gap:1rem}
-.oneai-official-footer-lockup img{width:64px;height:64px;object-fit:contain;border-radius:0;background:transparent}
-.oneai-official-footer-lockup strong{font-weight:750;letter-spacing:.035em;font-size:1.45rem;color:#F5F2FC}
-.v82-signature-footer .v7-footer-identity .oneai-brand-motto{
-  color:#C0AEDF;
-  font-size:.72rem;
-  font-weight:700;
-  line-height:1.6;
-  letter-spacing:.115em;
-  margin:.85rem 0 0;
-  max-width:300px;
-}
+.oneai-official-footer-lockup{display:flex;align-items:center}
+.oneai-official-footer-lockup img{display:block;width:240px;max-width:100%;height:auto;object-fit:contain;background:transparent;filter:none}
+.v82-signature-footer .v7-footer-identity .oneai-brand-motto{color:#C5C7D4;font-size:.72rem;font-weight:700;line-height:1.6;letter-spacing:.115em;margin:.85rem 0 0;max-width:300px}
 .v82-signature-footer .v7-footer-identity>p:not(.oneai-brand-motto){margin-top:1rem}
-.v82-signature-footer .v7-footer-fine span:last-child{
-  color:#AC99D8;
-  font-weight:600;
-  font-size:.64rem;
-  letter-spacing:.11em;
-}
-@media(max-width:1120px){
-  .v7-brand .oneai-official-mark{width:49px;height:49px}
-  .oneai-official-wordmark strong{font-size:1.02rem}
-}
-@media(max-width:700px){
-  .v7-brand .oneai-official-mark{width:43px;height:43px;border-radius:0}
-  .v7-brand{gap:.45rem}
-  .oneai-official-wordmark strong{font-size:.94rem}
-  .oneai-official-wordmark small{font-size:.44rem}
-  .oneai-official-footer-lockup img{width:54px;height:54px}
-  .v82-signature-footer .v7-footer-fine span:last-child{line-height:1.7}
-}
+.v82-signature-footer .v7-footer-fine span:last-child{color:#C4C8D4;font-weight:600;font-size:.64rem;letter-spacing:.11em}
+@media(max-width:1120px){.v7-brand .oneai-official-mark{width:174px}}
+@media(max-width:700px){.v7-brand .oneai-official-mark{width:146px}.oneai-official-footer-lockup img{width:210px}.v82-signature-footer .v7-footer-fine span:last-child{line-height:1.7}}

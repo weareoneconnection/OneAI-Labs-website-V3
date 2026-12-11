@@ -50,7 +50,7 @@ export function Navbar({ locale }: { locale: Locale }) {
     <header className={"v7-global-header" + (isHome ? " v7-global-header-home" : "")}>
       <div className="v7-header-inner">
         <Link href={localePath(locale, "/")} className="v7-brand" aria-label="OneAI Labs home">
-          <img src="/brand/oneai-official-symbol-transparent.webp" className="v7-brand-mark oneai-official-mark" width={60} height={60} alt="" /><span className="oneai-official-wordmark"><strong>ONEAI</strong><small>LABS</small></span>
+          <img src="/brand/oneai-v4.1-horizontal-white.svg" className="v7-brand-mark oneai-official-mark" width={240} height={56} alt="" />
         </Link>
         <nav className="v7-desktop-navigation" aria-label={locale === "zh" ? "主导航" : "Main navigation"}>
           {navEntries.map(entry => <NavigationEntry entry={entry} locale={locale} key={entry.label.en} />)}

@@ -2,7 +2,7 @@ name: Official Logo Visual Release QA
 
 on:
   push:
-    branches: [feat/final-oneai-logo-brand-release]
+    branches: [feat/final-oneai-logo-brand-release, fix/brand-logo-visibility]
   workflow_dispatch:
 
 permissions:

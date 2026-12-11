@@ -9,6 +9,7 @@
 @import "./v7-trust.css";
 @import "./v8.css";
 @import "./v8-research.css";
+@import "./v8-living.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

@@ -19,7 +19,7 @@ export function LivingEnergyField({ activeIndex, activeAngle }: { activeIndex: n
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const compact = window.matchMedia("(max-width: 700px)");
+    const compact = window.matchMedia("(max-width: 1020px)");
     let width = 1, height = 1, visible = true, reduced = motion.matches;
     let raf = 0, previous = 0, elapsed = 0;
     const pi2 = Math.PI * 2;

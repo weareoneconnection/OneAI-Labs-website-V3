@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CircleDot, Orbit } from "lucide-react";
+import { ArrowUpRight, CircleDot, Sparkles } from "lucide-react";
 import { ecosystemEntries, type EcosystemEntry } from "@/data/ecosystem";
 import { localePath, type Locale } from "@/lib/i18n";
 
@@ -12,14 +12,14 @@ import { localePath, type Locale } from "@/lib/i18n";
  */
 const featuredIds = ["oneai-core", "oneforge", "theone", "onevideo", "onehack", "ai-recycle", "onefield", "onemind"] as const;
 const position: Record<(typeof featuredIds)[number], {x: string; y: string}> = {
-  "oneai-core": {x:"16%",y:"20%"},
-  "oneforge": {x:"50%",y:"9%"},
-  "theone": {x:"83%",y:"20%"},
-  "onevideo": {x:"91%",y:"49%"},
-  "onehack": {x:"76%",y:"80%"},
-  "ai-recycle": {x:"44%",y:"91%"},
-  "onefield": {x:"12%",y:"76%"},
-  "onemind": {x:"8%",y:"46%"}
+  "oneai-core": {x:"13%",y:"25%"},
+  "oneforge": {x:"50%",y:"8%"},
+  "theone": {x:"85%",y:"24%"},
+  "onevideo": {x:"91%",y:"57%"},
+  "onehack": {x:"77%",y:"83%"},
+  "ai-recycle": {x:"44%",y:"90%"},
+  "onefield": {x:"11%",y:"77%"},
+  "onemind": {x:"9%",y:"50%"}
 };
 const copy={
   en:{
@@ -45,7 +45,7 @@ export function LivingEcosystem({locale}:{locale:Locale}){
   const current=nodes.find(x=>x.id===selected);
   return <div className="v81-living" aria-label={t.eyebrow}>
     <div className="v81-living-top">
-      <div><span className="v81-living-eyebrow"><Orbit size={15} aria-hidden="true"/>{t.eyebrow}</span><p>{t.description}</p></div>
+      <div><span className="v81-living-eyebrow"><Sparkles size={15} aria-hidden="true"/>{t.eyebrow}</span><p>{t.description}</p></div>
       <span className="v81-living-count">0{nodes.length} <small>SELECTED FRONTIERS</small></span>
     </div>
     <div className="v81-living-visual">
@@ -59,7 +59,7 @@ export function LivingEcosystem({locale}:{locale:Locale}){
       <div className="v81-living-nodes" role="group" aria-label={t.select}>
         {nodes.map((entry,i)=><button type="button" key={entry.id}
           className={"v81-living-node v81-type-"+entry.category+(entry.id===selected?" is-selected":"")}
-          style={{"--node-x":position[entry.id as keyof typeof position].x,"--node-y":position[entry.id as keyof typeof position].y} as CSSProperties}
+          style={{"--node-x":position[entry.id as keyof typeof position].x,"--node-y":position[entry.id as keyof typeof position].y,"--float-delay":`${i * -.65}s`} as CSSProperties}
           aria-pressed={entry.id===selected} onClick={()=>setSelected(v=>v===entry.id?null:entry.id)}>
           <span className="v81-living-node-dot" aria-hidden="true"/>
           <span>{entry.name}</span><small>0{i+1}</small>

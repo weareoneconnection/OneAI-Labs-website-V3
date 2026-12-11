@@ -14,6 +14,7 @@ const routes = [
   "/forge",
   "/agent-os",
   "/theone",
+  "/oneai-bot",
   "/studio",
   "/video",
   "/products",

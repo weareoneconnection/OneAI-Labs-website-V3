@@ -31,3 +31,14 @@ A conceptual ecosystem illustration is not a deployed topology. OneMind remains 
 5. Review remaining detailed product, Trust and legal pages; build an approved high-fidelity product demonstration before complete flagship release.
 
 No claim is made that design, performance or production release have passed acceptance until evidence is available.
+
+## Phase three: trust and interactive walkthrough
+- Trust Center replaced its generic V6 card grid with an accessible bilingual trust-index publication. Existing explicit SOC 2 / ISO 27001 non-certification disclosures remain.
+- Evidence now opens with a V7 editorial hero without removing `getEvidenceSummary`, live/snapshot disclosure, historic rejection evidence, or underlying evidence sections.
+- Homepage TheOne area now features `WorkflowWalkthrough`: a four-stage, keyboard-operated illustrative walkthrough (intent, authority, execution, verification). The UI **never** executes a model, tool, or external action and explicitly communicates this in both languages.
+- Added V7 content tests asserting trust claims, evidence fetching, and simulated-demo semantics.
+
+### Additional release checks
+- Validate step buttons and `aria-live` announcements in real browsers and with assistive technology.
+- Check all visual compositions at 320, 375, 768, 1024, and 1440px; look for overflow, focus visibility and contrast.
+- Verify the latest commit's full CI and inspect third-party dependency vulnerability findings before release.

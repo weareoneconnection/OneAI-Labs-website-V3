@@ -1,8 +1,8 @@
-name: V8.1 Living Ecosystem Quality
+name: V8.2 Cinematic Living Universe Quality
 
 on:
   push:
-    branches: [feat/v8-1-living-ecosystem, main]
+    branches: [feat/v8-2-cinematic-living-universe, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
         run: npm run typecheck
       - name: ESLint
         run: npm run lint
-      - name: V8.1 living ecosystem, atlas and evidence gates
+      - name: V8.2 cinematic identity, ecosystem, vision and claims gates
         run: npm run test:content
       - name: Next.js production build
         run: npm run build

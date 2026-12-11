@@ -137,7 +137,7 @@ test("V7.4 AI Recycle OS is accessible in product catalog, navigation and sitema
   assert.match(page, /静态检查不等于功能正确性验证/);
   assert.match(page, /OneForge、OneClaw/);
   assert.match(page, /github\.com\/weareoneconnection\/airecycle/);
-  assert.match(catalog, /AI Recycle OS/);
+  assert.match(read("data/ecosystem.ts"), /AI Recycle OS/);
   assert.match(nav, /"\/ai-recycle"/);
   assert.match(sitemap, /"\/ai-recycle"/);
   assert.match(read("app/globals.css"), /v7-ai-recycle\.css/);
@@ -255,4 +255,20 @@ test("V8.3 has a viewport-gated responsive energy field without invented integra
   assert.match(style, /prefers-reduced-motion:reduce/);
   assert.match(style, /max-width:700px/);
   assert.match(read("app/globals.css"), /v8-energy\.css/);
+});
+
+test("AI Recycle OS is an in-development research project and not cataloged as a released product", () => {
+  const registry=read("data/ecosystem.ts");
+  const nav=read("data/nav.ts");
+  const page=read("app/[locale]/ai-recycle/page.tsx");
+  const research=read("components/v7/EditorialPages.tsx");
+  assert.match(registry, /id:"ai-recycle", name:"AI Recycle OS", category:"research", group:"frontier"/);
+  assert.match(registry, /In research & development \/ reference platform/);
+  assert.match(registry, /研发中 \/ 参考平台/);
+  assert.match(registry, /export const researchEntries/);
+  assert.match(registry, /export const productEntries/);
+  assert.match(page, /IN RESEARCH & DEVELOPMENT/);
+  assert.match(page, /正在研发 \/ 参考平台/);
+  assert.match(nav, /Research & development/);
+  assert.match(research, /researchEntries\.map/);
 });

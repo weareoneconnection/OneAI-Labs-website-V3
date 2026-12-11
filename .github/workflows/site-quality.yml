@@ -2,7 +2,7 @@ name: V7 Digital Flagship Quality
 
 on:
   push:
-    branches: [feat/v7-digital-flagship, main]
+    branches: [feat/v7-3-ecosystem-architecture-onehack, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -43,7 +43,7 @@ jobs:
             if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 1
           done
-          for path in / /zh /platform /zh/platform /research /zh/research /products /zh/products /trust /zh/trust /evidence /zh/evidence /developers /zh/developers /company /zh/company /sitemap.xml /robots.txt; do
+          for path in / /zh /platform /zh/platform /research /zh/research /products /zh/products /onehack /zh/onehack /trust /zh/trust /evidence /zh/evidence /developers /zh/developers /company /zh/company /sitemap.xml /robots.txt; do
             curl -fsSL --max-redirs 5 --output /dev/null "http://127.0.0.1:3000$path"
             echo "PASS $path"
           done

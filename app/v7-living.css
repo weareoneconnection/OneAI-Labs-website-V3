@@ -116,3 +116,16 @@ html[lang^="zh"] .v7-deep-eyebrow{letter-spacing:.08em}
   .v7-nav-popover{animation:none!important}
   .v7-home *, .v7-deep-page *, .v7-footer *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Six-act reading index: visually restrained, accessible and responsive. */
+.v72-scene-index{position:fixed;z-index:35;right:clamp(.65rem,1.6vw,2rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;color:#D5D0E5;filter:drop-shadow(0 1px 4px #0006)}
+.v72-scene-index-heading{font-size:.52rem;letter-spacing:.18em;color:#9090A8;padding:.4rem .55rem}
+.v72-scene-index a{display:flex;align-items:center;gap:.65rem;color:#A09BAF;text-decoration:none;min-height:29px;padding:.3rem .55rem;border-right:2px solid #8F89A24F;background:#111723D9;transition:color .25s,border-color .25s,background-color .25s}
+.v72-scene-index a span{font-size:.56rem;letter-spacing:.06em}
+.v72-scene-index a small{font-size:.62rem;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .3s,opacity .3s}
+.v72-scene-index a:hover small,.v72-scene-index a:focus-visible small,.v72-scene-index a.is-current small{max-width:90px;opacity:1}
+.v72-scene-index a.is-current{border-color:#DFD4FF;color:#F5F0FF;background:#2A2E43}
+.v72-scene-index a:focus-visible{outline:3px solid #C8BBFF;outline-offset:3px}
+.v7-home section[id]{scroll-margin-top:72px}
+@media(max-width:1100px){.v72-scene-index{display:none}}
+@media(prefers-reduced-motion:reduce){.v72-scene-index a,.v72-scene-index a small{transition:none}}

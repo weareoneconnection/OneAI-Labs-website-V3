@@ -2,7 +2,7 @@ name: V8.2 Cinematic Visual Capture
 
 on:
   push:
-    branches: [feat/v8-2-cinematic-living-universe]
+    branches: [feat/v8-2-cinematic-living-universe, feat/v8-2-final-visual-polish]
   workflow_dispatch:
 
 permissions:

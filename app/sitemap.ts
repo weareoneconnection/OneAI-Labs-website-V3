@@ -13,6 +13,7 @@ const routes = [
   "/studio",
   "/video",
   "/products",
+  "/onehack",
   "/evidence",
   "/trust",
   "/industries",

@@ -2,6 +2,7 @@
 @import "./flagship.css";
 @import "./v6.css";
 @import "./v7.css";
+@import "./v7-deep.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

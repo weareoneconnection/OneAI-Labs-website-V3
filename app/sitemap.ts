@@ -34,7 +34,7 @@ const routes = [
 
 // Only stamp routes whose source copy was actually reviewed and changed.
 // Never pretend every historical page was refreshed in the current release.
-const UPDATED_ROUTES = new Set(["/", "/platform", "/research"]);
+const UPDATED_ROUTES = new Set(["/", "/platform", "/research", "/field", "/theone"]);
 const V6_COPY_DATE = new Date("2026-12-12T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {

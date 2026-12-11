@@ -10,10 +10,7 @@ const content = {
     explore: "Explore", platform: "Technology", research: "Research", products: "Products", developers: "Developers",
     company: "Company", about: "About", trust: "Trust & evidence", careers: "Careers", contact: "Contact",
     connect: "A conversation can change what comes next.", action: "Get in touch",
-    legal: "Legal", privacy: "Privacy", terms: "Terms", rights: "All rights reserved.",
-    networkEyebrow: "BEYOND THE LAB", networkTitle: "Part of a wider connected world.",
-    waocLabel: "WAOC", waocText: "Explore the wider connection ecosystem.",
-    manifestoLabel: "We Are One Connection", manifestoText: "Explore the manifesto and the philosophy of connection."
+    legal: "Legal", privacy: "Privacy", terms: "Terms", rights: "All rights reserved."
   },
   zh: {
     statement: "探索人工智能之后的世界。",
@@ -21,10 +18,7 @@ const content = {
     explore: "探索", platform: "技术", research: "研究", products: "产品", developers: "开发者",
     company: "公司", about: "关于我们", trust: "可信与证据", careers: "加入我们", contact: "联系",
     connect: "每一次交流，都可能成为下一段旅程的起点。", action: "联系我们",
-    legal: "法律", privacy: "隐私", terms: "条款", rights: "保留所有权利。",
-    networkEyebrow: "超越实验室", networkTitle: "连接更广阔的世界。",
-    waocLabel: "WAOC", waocText: "探索更广泛的连接生态。",
-    manifestoLabel: "We Are One Connection", manifestoText: "探索连接宣言与共同的理念。"
+    legal: "法律", privacy: "隐私", terms: "条款", rights: "保留所有权利。"
   }
 } as const;
 

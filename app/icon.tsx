@@ -1,42 +1,15 @@
-import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-export const size = { width: 32, height: 32 };
-export const contentType = "image/png";
+// Exact approved OneAI Labs emblem. Replaces the obsolete blue "1A" placeholder.
+// Icon route is a WebP image (128px), not a procedurally recreated logo.
+export const size = { width: 128, height: 128 };
+export const contentType = "image/webp";
+export const dynamic = "force-static";
 
 export default function Icon() {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: "50%",
-          background: "linear-gradient(135deg, #2563EB 0%, #00D6F5 100%)"
-        }}
-      >
-        <div
-          style={{
-            width: 26,
-            height: 26,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            borderRadius: "50%",
-            background: "#050816",
-            color: "#ffffff",
-            fontSize: 13,
-            fontWeight: 900,
-            fontStyle: "italic",
-            letterSpacing: -1
-          }}
-        >
-          1A
-        </div>
-      </div>
-    ),
-    size
-  );
+  const bytes = readFileSync(join(process.cwd(), "public", "brand", "oneai-official-icon.webp"));
+  return new Response(bytes, {
+    headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=86400" }
+  });
 }

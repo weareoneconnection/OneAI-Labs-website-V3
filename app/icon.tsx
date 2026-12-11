@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Exact approved OneAI Labs emblem. Replaces the obsolete blue "1A" placeholder.
+// Exact approved OneAI Labs emblem. Retires the previous placeholder mark.
 // Icon route is a WebP image (128px), not a procedurally recreated logo.
 export const size = { width: 128, height: 128 };
 export const contentType = "image/webp";

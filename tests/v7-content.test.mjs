@@ -283,11 +283,11 @@ test("V8.4 stronger sculpture retains accessible, lightweight truthful ecosystem
   assert.match(field, /cancelAnimationFrame/);
   assert.match(field, /prefers-reduced-motion: reduce/);
   assert.match(field, /aria-hidden="true"/);
-  assert.match(css, /\\.v81-living-center/);
-  assert.match(css, /\\.v81-living-node/);
+  assert.match(css, /\.v81-living-center/);
+  assert.match(css, /\.v81-living-node/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /max-width:700px/);
-  assert.match(read("app/globals.css"), /v8-sculpture\\.css/);
+  assert.match(read("app/globals.css"), /v8-sculpture\.css/);
   assert.match(home, /ecosystemEntries/);
   assert.match(registry, /id:"ai-recycle", name:"AI Recycle OS", category:"research"/);
   assert.match(registry, /verifiedIntegrationEdges/);

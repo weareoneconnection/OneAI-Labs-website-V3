@@ -1,0 +1,30 @@
+/* V8.4 Catalog Completion — twelve nodes around the same pearl sculpture.
+   Desktop retains a balanced 3D constellation; smaller devices switch to a readable grid. */
+.v81-living-visual{width:min(100%,1100px);height:clamp(730px,70vw,860px)}
+.v81-living-node{min-width:150px;max-width:216px;padding:.75rem .85rem;gap:.55rem}
+.v81-living-node span:nth-child(2){font-size:clamp(.76rem,.91vw,.88rem);white-space:normal;overflow-wrap:normal;text-wrap:balance}
+.v81-living-node small{flex-shrink:0}
+.v81-living-center{max-width:285px}
+@media(max-width:1020px){
+  .v81-living-visual{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;gap:2rem;margin:2rem auto 0}
+  .v83-energy-canvas{display:none!important}
+  .v82-ambient-mist{inset:0}
+  .v81-living-center{position:relative;left:auto;top:auto;transform:none;width:190px}
+  .v81-living-nodes{position:relative;inset:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:.75rem}
+  .v81-living-node{position:relative;top:auto;left:auto;transform:none;translate:none;animation:none;max-width:none;min-width:0;min-height:58px;justify-content:flex-start;text-align:left;border-radius:16px}
+  .v81-living-node:hover{transform:none}
+  .v81-living-node span:nth-child(2){font-size:.84rem}
+  .v81-living-bottom{margin-top:1.8rem}
+}
+@media(max-width:700px){
+  .v81-living-center{width:182px}
+  .v81-living-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v81-living-node{min-height:56px;padding:.65rem}
+  .v81-living-node span:nth-child(2){font-size:.8rem}
+}
+@media(max-width:350px){
+  .v81-living-nodes{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .v81-living-node{animation:none!important}
+}

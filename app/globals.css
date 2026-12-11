@@ -7,6 +7,8 @@
 @import "./v7-onehack.css";
 @import "./v7-ai-recycle.css";
 @import "./v7-trust.css";
+@import "./v8.css";
+@import "./v8-research.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

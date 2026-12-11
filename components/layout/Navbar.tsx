@@ -40,7 +40,6 @@ export function Navbar({ locale }: { locale: Locale }) {
   const basePath = pathname.replace(/^\/(?:en|zh)(?=\/|$)/, "") || "/";
   const isHome = basePath === "/";
   const switchTarget = locale === "zh" ? basePath : localePath("zh", basePath);
-  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
@@ -59,14 +58,14 @@ export function Navbar({ locale }: { locale: Locale }) {
         </nav>
         <div className="v7-header-actions">
           <Link className="v7-language" href={switchTarget} aria-label={locale === "zh" ? "Switch to English" : "切换到中文"}>{locale === "zh" ? "EN" : "中文"}</Link>
-          <Link className="v7-contact-link" href={localePath(locale, "/contact")}>{locale === "zh" ? "联系我们" : "Get in touch"}<ArrowUpRight size={15} aria-hidden="true"/></Link>
+          <Link className="v7-contact-link" href={localePath(locale, "/contact")} onClick={() => setOpen(false)}>{locale === "zh" ? "联系我们" : "Get in touch"}<ArrowUpRight size={15} aria-hidden="true"/></Link>
           <button type="button" className="v7-menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="v7-mobile-nav" onClick={() => setOpen(v => !v)}>{open ? <X size={22}/> : <Menu size={22}/>}</button>
         </div>
       </div>
       {open && <nav id="v7-mobile-nav" className="v7-mobile-nav" aria-label={locale === "zh" ? "移动导航" : "Mobile navigation"}>
         {navEntries.map(entry => <div className="v7-mobile-group" key={entry.label.en}>
-          {entry.href ? <Link href={localePath(locale, entry.href)}>{entry.label[locale]}<ArrowUpRight size={17}/></Link> : <p>{entry.label[locale]}</p>}
-          {entry.items?.map(item => <Link className="v7-mobile-child" key={item.href} href={localePath(locale, item.href)}>{item.label[locale]}</Link>)}
+          {entry.href ? <Link href={localePath(locale, entry.href)} onClick={() => setOpen(false)}>{entry.label[locale]}<ArrowUpRight size={17}/></Link> : <p>{entry.label[locale]}</p>}
+          {entry.items?.map(item => <Link className="v7-mobile-child" key={item.href} href={localePath(locale, item.href)} onClick={() => setOpen(false)}>{item.label[locale]}</Link>)}
         </div>)}
         <Link className="v7-mobile-contact" href={localePath(locale, "/contact")}>{locale === "zh" ? "开始交流" : "Start a conversation"}<ArrowUpRight size={18}/></Link>
       </nav>}

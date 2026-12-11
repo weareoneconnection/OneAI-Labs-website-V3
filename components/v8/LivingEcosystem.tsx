@@ -49,9 +49,7 @@ export function LivingEcosystem({locale}:{locale:Locale}){
       <span className="v81-living-count">0{nodes.length} <small>SELECTED FRONTIERS</small></span>
     </div>
     <div className="v81-living-visual">
-      <div className="v81-living-orbit v81-living-orbit-a" aria-hidden="true"/>
-      <div className="v81-living-orbit v81-living-orbit-b" aria-hidden="true"/>
-      <div className="v81-living-orbit v81-living-orbit-c" aria-hidden="true"/>
+      <div className="v82-ambient-mist" aria-hidden="true"/>
       <div className="v81-living-center" aria-label={t.center}>
         <span className="v81-living-core" aria-hidden="true"/>
         <strong>OneAI</strong><small>LABS</small>

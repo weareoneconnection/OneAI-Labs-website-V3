@@ -105,3 +105,11 @@
 .v7-developer-terminal>small{display:block;color:#a9b0c5;line-height:1.7;margin-top:1.7rem}
 .v7-developer-body{background:#0a1020;color:#fff}
 @media(max-width:850px){.v7-developer-hero{grid-template-columns:1fr;gap:3rem}.v7-developer-terminal{transform:none}.v7-developer-hero h1{font-size:clamp(3.5rem,12vw,6rem)}}
+
+/* Company: distinct warm-to-dark editorial opening with retained factual detail sections */
+.v7-company-hero{min-height:650px;background:#d9d4df;color:#252a39;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(6rem,11vw,13rem) clamp(1.4rem,8vw,9rem);position:relative;overflow:hidden;isolation:isolate}
+.v7-company-hero:after{content:"";position:absolute;width:55vw;aspect-ratio:1;border-radius:50%;right:-24%;top:-28%;z-index:-1;background:radial-gradient(circle at 30% 30%,#fff9,#a3a0c8 28%,#474e76 54%,transparent 80%);opacity:.45}
+.v7-company-hero h1{font-weight:500;max-width:1180px;font-size:clamp(3.8rem,7.7vw,9rem);line-height:1.03;letter-spacing:-.08em;margin:2rem 0}
+.v7-company-hero>p:not(.v7-deep-eyebrow){max-width:570px;color:#535a69;line-height:1.8;font-size:1.12rem}
+.v7-company-hero>a{display:inline-flex;gap:1rem;align-items:center;border-bottom:1px solid #343847;padding-bottom:.5rem;font-size:.88rem;font-weight:600;margin-top:2rem}
+@media(max-width:700px){.v7-company-hero{min-height:630px;padding:6rem 1.4rem}.v7-company-hero h1{font-size:clamp(3.2rem,11vw,5.4rem)}}

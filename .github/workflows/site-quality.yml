@@ -1,8 +1,8 @@
-name: V6 Website Quality
+name: V7 Digital Flagship Quality
 
 on:
   push:
-    branches: [feat/v6-flagship-architecture-experience, main]
+    branches: [feat/v7-digital-flagship, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -28,13 +28,13 @@ jobs:
         run: npm run typecheck
       - name: ESLint
         run: npm run lint
-      - name: V6 content, localization and architecture boundaries
+      - name: V7 content, localization and research boundaries
         run: npm run test:content
       - name: Next.js production build
         run: npm run build
       - name: Bilingual route and metadata smoke
         run: |
-          npm run start -- -p 3000 > /tmp/oneai-v6-next.log 2>&1 &
+          npm run start -- -p 3000 > /tmp/oneai-v7-next.log 2>&1 &
           pid=$!
           trap 'kill $pid 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do

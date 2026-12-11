@@ -95,3 +95,16 @@ test("V7 conceptual task demo is interactive and clearly not live", () => {
   assert.match(demo, /No live execution/);
   assert.match(demo, /不会触发真实任务/);
 });
+
+test("V7.1 global footer links to both connected-world websites", () => {
+  const footer = read("components/layout/Footer.tsx");
+  const style = read("app/v7-footer.css");
+  for (const href of ["https://www.waoc.io/", "https://www.weareoneconnection.org/"]) {
+    assert.ok(footer.includes(href), href);
+  }
+  assert.match(footer, /v7-connected-world/);
+  assert.match(footer, /noopener noreferrer/);
+  assert.match(footer, /networkTitle/);
+  assert.match(footer, /连接更广阔的世界/);
+  assert.match(style, /@media\(max-width:680px\)/);
+});

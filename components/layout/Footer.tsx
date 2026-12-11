@@ -44,21 +44,21 @@ export function Footer({ locale }: { locale: Locale }) {
       <nav aria-label={t.company}><h3>{t.company}</h3>{link(t.about,"/company")}{link(t.trust,"/trust")}{link(t.careers,"/careers")}{link(t.contact,"/contact")}</nav>
       <nav aria-label={t.legal}><h3>{t.legal}</h3>{link(t.privacy,"/privacy")}{link(t.terms,"/terms")}<a href={site.docsUrl}>Core Docs</a></nav>
     </div>
-    <section className="v7-connected-world" aria-labelledby="v7-connected-title">
-      <div className="v7-connected-heading">
-        <p>{t.networkEyebrow}</p>
-        <h2 id="v7-connected-title">{t.networkTitle}</h2>
+    <section className="v73-network-footer" aria-labelledby="v73-network-title">
+      <div className="v73-network-label">
+        <p>{locale === "zh" ? "连接生态 / 理念" : "ECOSYSTEM / PHILOSOPHY"}</p>
+        <h2 id="v73-network-title">{locale === "zh" ? "智能之外，连接世界。" : "Intelligence, in connection."}</h2>
       </div>
-      <div className="v7-connected-links">
-        <a href="https://www.waoc.io/" target="_blank" rel="noopener noreferrer" aria-label="WAOC (opens in a new tab)">
-          <span><small>01 / CONNECTION ECOSYSTEM</small><strong>{t.waocLabel}</strong><em>{t.waocText}</em></span>
-          <ArrowUpRight size={25} aria-hidden="true" />
+      <nav className="v73-network-links" aria-label={locale === "zh" ? "关联网站" : "Related destinations"}>
+        <a href="https://www.waoc.io/" target="_blank" rel="noopener noreferrer">
+          <span><strong>WAOC</strong><small>{locale === "zh" ? "连接与协调网络" : "The connection network"}</small></span>
+          <ArrowUpRight size={19} aria-hidden="true" />
         </a>
-        <a href="https://www.weareoneconnection.org/" target="_blank" rel="noopener noreferrer" aria-label="We Are One Connection (opens in a new tab)">
-          <span><small>02 / THE MANIFESTO</small><strong>{t.manifestoLabel}</strong><em>{t.manifestoText}</em></span>
-          <ArrowUpRight size={25} aria-hidden="true" />
+        <a href="https://www.weareoneconnection.org/" target="_blank" rel="noopener noreferrer">
+          <span><strong>We Are One Connection</strong><small>{locale === "zh" ? "理念与连接宣言" : "The manifesto of connection"}</small></span>
+          <ArrowUpRight size={19} aria-hidden="true" />
         </a>
-      </div>
+      </nav>
     </section>
     <div className="v7-footer-fine"><span>© {new Date().getFullYear()} OneAI Labs. {t.rights}</span><a href={`mailto:${site.email}`}>{site.email}</a><span>INTELLIGENCE / RESEARCH / REALITY</span></div>
   </footer>;

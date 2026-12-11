@@ -113,3 +113,20 @@
 .v7-company-hero>p:not(.v7-deep-eyebrow){max-width:570px;color:#535a69;line-height:1.8;font-size:1.12rem}
 .v7-company-hero>a{display:inline-flex;gap:1rem;align-items:center;border-bottom:1px solid #343847;padding-bottom:.5rem;font-size:.88rem;font-weight:600;margin-top:2rem}
 @media(max-width:700px){.v7-company-hero{min-height:630px;padding:6rem 1.4rem}.v7-company-hero h1{font-size:clamp(3.2rem,11vw,5.4rem)}}
+
+/* V7 production refinement: focus, long labels, tablet menus and touch */
+.v7-global-header :is(a,button):focus-visible,
+.v7-deep-page :is(a,button):focus-visible,
+.v7-footer :is(a,button):focus-visible {
+  outline:3px solid #bfa5ff;outline-offset:4px;
+}
+.v7-global-header-home :is(a,button):focus-visible{outline-color:#545087}
+.v7-nav-popover{max-height:min(75vh,650px);overflow-y:auto;overscroll-behavior:contain}
+.v7-nav-group:last-child .v7-nav-popover{left:auto;right:-1rem;transform:none}
+.v7-nav-group:nth-last-child(2) .v7-nav-popover{left:auto;right:-1rem;transform:none}
+.v7-mobile-child{min-height:40px;display:flex;align-items:center}
+.v7-mobile-nav a:focus-visible{background:#dfd9eb;color:#1f2431}
+.v7-deep-copy h1,.v7-deep-index-header h2,.v7-research-index h2,.v7-product-index h2{overflow-wrap:break-word}
+@media (pointer:coarse){.v7-nav-popover-item{min-height:44px}.v7-language{padding:.7rem}}
+@media (max-width:1100px) and (min-width:951px){.v7-header-inner{padding-inline:1.4rem}.v7-desktop-navigation{gap:.75rem}.v7-header-actions{gap:.7rem}}
+@media (prefers-reduced-motion:reduce){.v7-global-header *, .v7-deep-page *, .v7-footer *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

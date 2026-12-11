@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/constants";
 import { WorkflowWalkthrough } from "@/components/v7/WorkflowWalkthrough";
-import { IntelligenceAtlas } from "@/components/v8/IntelligenceAtlas";
+import { LivingEcosystem } from "@/components/v8/LivingEcosystem";
 import { localePath, type Locale } from "@/lib/i18n";
 
 type TextSet = {
@@ -113,14 +113,13 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <span className="v7-field-index" aria-hidden="true">ONE / INTELLIGENCE / SYSTEMS</span>
       </section>
 
-      <section className="v8-atlas-home" aria-labelledby="v8-map-title">
-        <div className="v8-atlas-home-header">
+      <section className="v81-ecosystem-home" aria-labelledby="v81-ecosystem-title">
+        <div className="v81-ecosystem-home-head">
           <p className="v7-label">{t.mapLabel}</p>
-          <h2 id="v8-map-title">{t.mapTitle}</h2>
+          <h2 id="v81-ecosystem-title">{t.mapTitle}</h2>
           <p>{t.mapBody}</p>
         </div>
-        <IntelligenceAtlas locale={locale} />
-        <Link href={localePath(locale, "/ecosystem")} className="v8-atlas-home-cta">{t.viewTechnology}<ArrowRight size={19} aria-hidden="true"/></Link>
+        <LivingEcosystem locale={locale} />
       </section>
 
       <section className="v7-experience" aria-labelledby="v7-experience-title">

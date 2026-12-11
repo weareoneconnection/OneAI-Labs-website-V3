@@ -13,6 +13,7 @@ const routes = [
   "/core",
   "/forge",
   "/agent-os",
+  "/oneclaw",
   "/theone",
   "/oneai-bot",
   "/studio",

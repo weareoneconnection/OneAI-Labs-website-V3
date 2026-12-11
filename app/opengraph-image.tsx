@@ -9,8 +9,8 @@ export const contentType = "image/png";
 // Official approved emblem is embedded from the repository's brand asset at
 // render time; don't redraw or substitute the old 1A glyph.
 export default function OpengraphImage() {
-  const emblem = "data:image/webp;base64," + readFileSync(
-    join(process.cwd(), "public", "brand", "oneai-official-icon.webp")
+  const emblem = "data:image/svg+xml;base64," + readFileSync(
+    join(process.cwd(), "public", "brand", "oneai-v4.1-symbol-white.svg")
   ).toString("base64");
 
   return new ImageResponse(

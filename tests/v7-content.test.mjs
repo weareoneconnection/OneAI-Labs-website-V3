@@ -344,37 +344,19 @@ test("V8.4 final release has a separate OneClaw page and correct metadata", () =
   assert.match(products,/AI Recycle OS is an R&D project/);
 });
 
-test("Official OneAI Labs brand V2 uses approved image, correct spelling and manifesto", () => {
-  const emblem = readFileSync(new URL("../public/brand/oneai-official-icon.webp",import.meta.url));
-  assert.ok(emblem.byteLength > 500,"official brand bitmap is committed");
-  assert.equal(emblem.subarray(0,4).toString("ascii"),"RIFF");
-  assert.equal(emblem.subarray(8,12).toString("ascii"),"WEBP");
-  const nav=read("components/layout/Navbar.tsx");
-  const footer=read("components/layout/Footer.tsx");
-  const icon=read("app/icon.tsx");
-  const og=read("app/opengraph-image.tsx");
-  const css=read("app/brand-identity.css");
-  assert.match(nav,/oneai-official-symbol-transparent.webp/);
-  assert.match(nav,/<strong>ONEAI<\/strong>/);
-  assert.doesNotMatch(nav,/<LogoMark/);
-  assert.match(footer,/ONE ORIGIN\. INFINITE INTELLIGENCE\./);
-  assert.match(footer,/oneai-official-footer-lockup/);
-  assert.match(icon,/oneai-official-icon.webp/);
-  assert.doesNotMatch(icon,/1A/);
-  assert.match(og,/oneai-official-icon.webp/);
-  assert.match(og,/ONE ORIGIN\./);
-  assert.match(og,/INFINITE INTELLIGENCE\./);
-  assert.match(css,/oneai-brand-motto/);
-  assert.match(read("app/globals.css"),/brand-identity\.css/);
-});
-
-test("Logo visibility fix replaces dark tile with transparent approved symbol",()=>{
- const navbar=read("components/layout/Navbar.tsx");
- const footer=read("components/layout/Footer.tsx");
- const css=read("app/brand-identity.css");
- assert.match(navbar,/oneai-official-symbol-transparent.webp/);
- assert.match(footer,/oneai-official-symbol-transparent.webp/);
- assert.match(css,/background:transparent/);
- assert.match(css,/box-shadow:none/);
- assert.match(css,/width:58px;height:58px/);
+test("V4.1 official monochrome identity uses approved SVG marks",()=>{
+ const white=read("public/brand/oneai-v4.1-horizontal-white.svg");
+ const black=read("public/brand/oneai-v4.1-horizontal-black.svg");
+ const symbol=read("public/brand/oneai-v4.1-symbol-white.svg");
+ const nav=read("components/layout/Navbar.tsx"), footer=read("components/layout/Footer.tsx");
+ const icon=read("app/icon.tsx"), og=read("app/opengraph-image.tsx"), css=read("app/brand-identity.css");
+ assert.match(white,/fill="#FFFFFF"/);assert.match(black,/fill="#000000"/);assert.match(symbol,/<svg/);
+ assert.match(nav,/oneai-v4\.1-horizontal-white\.svg/);
+ assert.match(footer,/oneai-v4\.1-horizontal-white\.svg/);
+ assert.match(footer,/ONE ORIGIN\. INFINITE INTELLIGENCE\./);
+ assert.match(icon,/oneai-v4\.1-symbol-white\.svg/);
+ assert.match(og,/oneai-v4\.1-symbol-white\.svg/);
+ assert.match(css,/filter:brightness\(0\)/);
+ assert.doesNotMatch(nav,/oneai-official-symbol-transparent\.webp/);
+ assert.doesNotMatch(footer,/oneai-official-symbol-transparent\.webp/);
 });

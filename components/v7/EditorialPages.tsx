@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { architecturePillars, researchTracks } from "@/data/v6-architecture";
 import { localePath, type Locale } from "@/lib/i18n";
+import { LivingIntelligenceField } from "@/components/v7/LivingIntelligenceField";
 
 const labels = {
   en: {
@@ -44,9 +45,9 @@ const labels = {
 
 function EditorialIntro({ eyebrow, title, description, kind }: { eyebrow: string; title: string; description: string; kind: string }) {
   return <header className={"v7-deep-intro v7-deep-intro-" + kind}>
-    <div className="v7-deep-orb" aria-hidden="true" />
+    <div className="v72-deep-artwork"><LivingIntelligenceField variant={kind === "technology" ? "nocturne" : "research"}/></div>
     <div className="v7-deep-copy"><p className="v7-deep-eyebrow">{eyebrow}</p><h1>{title.split("\n").map((line, i) => <span key={i}>{line}</span>)}</h1><p className="v7-deep-description">{description}</p></div>
-    <div className="v7-deep-bottom"><span>ONEAI LABS / DIGITAL FLAGSHIP</span><span>V7.0</span></div>
+    <div className="v7-deep-bottom"><span>ONEAI LABS / DIGITAL FLAGSHIP</span><span>V7.2</span></div>
   </header>;
 }
 

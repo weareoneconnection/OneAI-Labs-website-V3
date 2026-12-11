@@ -2,7 +2,7 @@ name: V8.3 Living Intelligence Field Quality
 
 on:
   push:
-    branches: [feat/v8-3-living-intelligence-field, main]
+    branches: [feat/v8-3-living-intelligence-field, feat/v8-3-ai-recycle-research, main]
   pull_request:
     branches: [main]
   workflow_dispatch:

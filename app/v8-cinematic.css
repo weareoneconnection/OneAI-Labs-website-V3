@@ -1,0 +1,133 @@
+/* V8.2 — Cinematic Living Universe
+   Explicitly scoped to preserve the accepted V7 arrival and deep product pages.
+   Sculptural objects are original lightweight SVG/CSS, not heavyweight WebGL.
+*/
+
+/* 02 / The ecosystem has no bounding black rectangle and no literal orbital lines. */
+.v81-ecosystem-home{background:linear-gradient(175deg,#F2EEE8 0%,#EDEAE7 56%,#E8E6EB 100%);color:#262A3A;overflow:hidden}
+.v81-ecosystem-home-head{margin-bottom:1.2rem}
+.v81-living{border:0;background:transparent;box-shadow:none;padding:0;overflow:visible;color:#373D51;isolation:isolate}
+.v81-living-top{padding:1rem 0 0;border-top:1px solid #7C7B9850}
+.v81-living-eyebrow{color:#706B8B}
+.v81-living-top p{color:#676C7D;max-width:600px}
+.v81-living-count{color:#827B9D}
+.v81-living-visual{height:clamp(490px,55vw,710px);width:min(100%,1100px);background:none;perspective:1100px}
+.v81-living-orbit{display:none!important}
+.v82-ambient-mist{position:absolute;inset:7% 4%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 51% 47%,#B4A8D265 0%,#C5B6D93A 26%,#DAD4E52A 44%,transparent 73%);filter:blur(16px)}
+.v81-living-center{width:clamp(165px,21vw,260px);background:radial-gradient(circle at 30% 21%,#FFF 0%,#EBEDF8 13%,#C3C6DF 29%,#9797BD 43%,#6C7199 63%,#BDB9D2 78%,#585F7D 100%);border:1px solid #FCF9FF;box-shadow:0 16px 84px #7B759D42,0 0 0 18px #FFFFFF24,inset -11px -15px 48px #4B537A5E}
+.v81-living-center:before{display:none}
+.v81-living-center strong{color:#FFFFFF;text-shadow:0 2px 12px #4D5277A0;font-weight:650}
+.v81-living-center small{color:#FAF7FF}
+.v81-living-core{background:radial-gradient(circle at 30% 20%,#FFFFFF77,transparent 42%);animation:v82-breathe 13s ease-in-out infinite alternate}
+.v81-living-node{background:#FFFFFFCD;color:#43465C;border:1px solid #ADA8C99C;box-shadow:0 15px 50px #67658622,0 1px 7px #7D769D12;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);min-height:46px;border-radius:18px;animation:v82-float 8s ease-in-out var(--float-delay,0s) infinite alternate;transform:translate(-50%,-50%);transition:background .35s ease,box-shadow .35s ease,border-color .35s ease}
+.v81-living-node span:nth-child(2){color:#3F4359}
+.v81-living-node small{color:#8A87A2}
+.v81-living-node-dot{background:#8986B5;box-shadow:0 0 10px #C6B9EB65}
+.v81-type-research .v81-living-node-dot{background:#9B77AE}
+.v81-type-product .v81-living-node-dot{background:#788EB2}
+.v81-living-node:hover,.v81-living-node.is-selected{background:#FBF8FF;border-color:#837BA9;box-shadow:0 18px 55px #79719F44,0 0 28px #C3BAE460}
+.v81-living-node:focus-visible{outline:3px solid #61539C;outline-offset:5px}
+.v81-living-bottom{border-top:1px solid #8C889D53;margin-top:-.2rem;min-height:160px}
+.v81-living-info-category{color:#75738B}
+.v81-living-info strong{color:#30374A}
+.v81-living-info p{color:#626B7D}
+.v81-living-info small{color:#72788B}
+.v81-living-info>a,.v81-living-all{color:#474362;border-color:#81769C}
+.v81-living-all:hover{color:#6C54A7}
+.v81-living-all:focus-visible,.v81-living-info>a:focus-visible{outline-color:#68568F}
+@keyframes v82-float{from{translate:0 4px}to{translate:0 -8px}}
+@keyframes v82-breathe{from{opacity:.68;scale:1}to{opacity:1;scale:1.04}}
+
+/* 04 / Research changes pace: lilac, intellectual structure, controlled metallic bloom. */
+.v7-research{background:linear-gradient(125deg,#E9E5EE,#DCD8E7 62%,#CFCDE1);min-height:750px;position:relative;overflow:hidden}
+.v7-research-copy{position:relative;z-index:2}
+.v7-research-copy .v7-label{color:#766B91}
+.v7-research-copy h2{color:#292E42}
+.v7-research-copy p:not(.v7-label){color:#5D6275}
+.v7-research-copy .v7-text-link{color:#4B4567;border-color:#847BA8}
+.v82-bloom-art{height:min(49vw,610px);min-height:430px;position:relative;display:flex;align-items:center;justify-content:center;overflow:visible;filter:drop-shadow(0 20px 50px #9B93BC3A)}
+.v82-bloom-art svg{width:100%;height:100%;overflow:visible}
+.v82-bloom-art>span{position:absolute;bottom:2%;right:4%;font-size:.6rem;letter-spacing:.17em;color:#807C9E}
+.v82-bloom-filaments{transform-origin:325px 315px;animation:v82-bloom-rotate 100s linear infinite}
+.v82-bloom-petals{transform-origin:325px 315px;animation:v82-bloom-counter 125s linear infinite}
+@keyframes v82-bloom-rotate{to{transform:rotate(360deg)}}
+@keyframes v82-bloom-counter{to{transform:rotate(-360deg)}}
+
+/* 05 / The future is warm and open, never another long dark screen. */
+.v7-ending{background:linear-gradient(125deg,#F5EAE0 0%,#E9DCD2 48%,#DCCBC9 100%);color:#3B3448;min-height:750px;position:relative;isolation:isolate;overflow:hidden;padding-bottom:clamp(6rem,9vw,10rem)}
+.v7-ending>.v7-label,.v7-ending>h2,.v7-ending>p,.v7-ending-actions{position:relative;z-index:3}
+.v7-ending .v7-label{color:#7E6B79}
+.v7-ending h2{max-width:930px;letter-spacing:-.075em;color:#423A47;margin-top:2rem}
+.v7-ending h2 em{color:#9C7F91}
+.v7-ending>p:not(.v7-label){color:#645865;max-width:470px}
+.v7-ending .v7-pill-light{background:#3D3A52;color:#FCF8F4;border-color:#3D3A52}
+.v7-ending .v7-text-link{color:#4B4559}
+.v82-horizon-art{position:absolute;z-index:1;right:-9%;bottom:-15%;width:min(76vw,1100px);height:min(68vw,760px);opacity:.86;pointer-events:none}
+.v82-horizon-art svg{width:100%;height:100%;filter:drop-shadow(0 15px 70px #9E87954A)}
+.v82-horizon-art>span{position:absolute;bottom:15%;right:15%;font-size:.57rem;letter-spacing:.16em;color:#897E90}
+.v82-horizon-sheet{animation:v82-horizon-breathe 17s ease-in-out infinite alternate;transform-origin:center}
+.v82-horizon-lines{animation:v82-horizon-breathe 20s ease-in-out -5s infinite alternate;transform-origin:center}
+@keyframes v82-horizon-breathe{to{transform:translateY(-14px) scale(1.015)}}
+
+/* 06 / Separate blue-silver future vision before the concise corporate signature. */
+.v82-future-vision{background:linear-gradient(145deg,#DCE7ED 0%,#C7D7E1 54%,#BFCEDB 100%);color:#263747;position:relative;isolation:isolate;overflow:hidden;padding:clamp(6rem,10vw,11rem) clamp(1.4rem,8vw,9rem) clamp(4rem,6vw,7rem)}
+.v82-future-copy{position:relative;z-index:3;max-width:1100px}
+.v82-future-copy .v7-label{font-size:.66rem;letter-spacing:.18em;color:#61758B}
+.v82-future-copy h2{font-size:clamp(3.4rem,7vw,8.4rem);line-height:1.05;letter-spacing:-.08em;font-weight:500;max-width:1120px;margin:2.2rem 0}
+.v82-future-copy h2 em{font-style:normal;color:#68809A}
+.v82-future-copy>p:last-child{font-size:1.1rem;max-width:660px;line-height:1.8;color:#526579}
+.v82-ribbon-art{width:min(72vw,920px);height:auto;aspect-ratio:780/570;position:relative;margin:-3rem -5% -3rem auto;opacity:.85;filter:drop-shadow(0 40px 50px #637D9B42);pointer-events:none}
+.v82-ribbon-art svg{width:100%;height:100%;display:block}
+.v82-ribbon-art span{position:absolute;right:10%;bottom:4%;font-size:.55rem;letter-spacing:.18em;color:#657B96}
+.v82-ribbon-strands{transform-origin:390px 280px;animation:v82-ribbon-drift 15s ease-in-out infinite alternate}
+@keyframes v82-ribbon-drift{to{transform:translateY(-14px) rotate(1.5deg)}}
+.v82-future-links{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,5rem);margin-top:1rem;border-top:1px solid #67849E73}
+.v82-future-links a{display:flex;flex-direction:column;gap:.65rem;padding:2rem 0 1.3rem;color:#2A3C4E;text-decoration:none;border-bottom:1px solid #67849E73;transition:padding .3s ease}
+.v82-future-links a:hover{padding-left:.5rem}
+.v82-future-links small{font-size:.64rem;letter-spacing:.16em;color:#657B93}
+.v82-future-links strong{font-size:clamp(1.6rem,2.7vw,3rem);line-height:1.16;letter-spacing:-.05em;font-weight:550}
+.v82-future-links a>span:not(.v82-future-action){font-size:.85rem;color:#576E84}
+.v82-future-action{display:inline-flex;align-items:center;gap:.7rem;font-size:.8rem;font-weight:650;color:#39526C;margin-top:1rem}
+.v82-future-links a:focus-visible{outline:3px solid #385D82;outline-offset:5px}
+.v82-future-note{font-size:.7rem;line-height:1.6;color:#627A8E;max-width:720px;margin-top:2.2rem}
+
+/* Footer: reduce to an actual corporate signature rather than another full hero. */
+.v82-signature-footer{background:#111824;color:#F2F0EB}
+.v82-signature-footer .v7-footer-bottom{padding-top:clamp(3.5rem,5vw,5rem);padding-bottom:clamp(3.5rem,5vw,5rem)}
+.v82-signature-footer .v7-footer-identity p{margin-top:.8rem}
+.v82-footer-contact{display:inline-flex;align-items:center;gap:.6rem;color:#DCD7EB;font-size:.83rem;border-bottom:1px solid #8F95B4;padding-bottom:.5rem;margin-top:1.5rem}
+.v82-signature-footer .v7-footer-fine{background:#0E1420}
+
+/* Real mobile layout, not squeezed 3D desktop positions. */
+@media(max-width:980px){
+  .v7-ending h2{max-width:750px}
+  .v82-horizon-art{right:-20%;bottom:-5%;opacity:.52}
+  .v82-future-copy h2{max-width:850px}
+}
+@media(max-width:700px){
+  .v81-living-visual{height:auto;min-height:0;margin-top:1.5rem}
+  .v81-living-center{width:170px}
+  .v81-living-nodes{gap:.75rem}
+  .v81-living-node{animation:none;transform:none;background:#FFFFFFDD;box-shadow:0 6px 20px #867F9B20}
+  .v81-living-node:hover{transform:none}
+  .v81-living-bottom{margin-top:1.5rem}
+  .v7-research{gap:1rem;padding:5.5rem 1.4rem 4rem}
+  .v82-bloom-art{height:min(90vw,480px);min-height:280px}
+  .v7-ending{min-height:0;padding:6rem 1.4rem 3rem}
+  .v7-ending h2{font-size:clamp(3.2rem,11vw,6rem)}
+  .v82-horizon-art{position:relative;width:120%;height:auto;aspect-ratio:880/630;bottom:auto;right:auto;margin:1rem -20% -3.5rem auto;opacity:.8}
+  .v82-future-vision{padding:5.5rem 1.4rem 4rem}
+  .v82-future-copy h2{font-size:clamp(3.1rem,10vw,5.8rem)}
+  .v82-ribbon-art{width:113%;margin:1rem -18% 0 auto}
+  .v82-future-links{grid-template-columns:1fr;gap:0}
+  .v82-future-links a{padding:1.7rem 0}
+}
+@media(max-width:390px){
+  .v81-living-nodes{grid-template-columns:1fr}
+  .v82-future-copy h2{font-size:clamp(2.75rem,10vw,4rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .v81-living-node,.v81-living-core,.v82-bloom-filaments,.v82-bloom-petals,
+  .v82-horizon-sheet,.v82-horizon-lines,.v82-ribbon-strands{animation:none!important;transition:none!important}
+  .v82-future-links a{transition:none}
+}

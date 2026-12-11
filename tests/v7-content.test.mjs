@@ -271,3 +271,24 @@ test("AI Recycle OS is an in-development research project and not cataloged as a
   assert.match(nav, /Research & development/);
   assert.match(research, /researchEntries\.map/);
 });
+
+test("V8.4 stronger sculpture retains accessible, lightweight truthful ecosystem", () => {
+  const field=read("components/v8/LivingEnergyField.tsx");
+  const css=read("app/v8-sculpture.css");
+  const registry=read("data/ecosystem.ts");
+  const home=read("components/v8/LivingEcosystem.tsx");
+  assert.match(field, /Five visible, unclosed currents/);
+  assert.match(field, /Concentrated luminous glints/);
+  assert.match(field, /IntersectionObserver/);
+  assert.match(field, /cancelAnimationFrame/);
+  assert.match(field, /prefers-reduced-motion: reduce/);
+  assert.match(field, /aria-hidden="true"/);
+  assert.match(css, /\\.v81-living-center/);
+  assert.match(css, /\\.v81-living-node/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /max-width:700px/);
+  assert.match(read("app/globals.css"), /v8-sculpture\\.css/);
+  assert.match(home, /ecosystemEntries/);
+  assert.match(registry, /id:"ai-recycle", name:"AI Recycle OS", category:"research"/);
+  assert.match(registry, /verifiedIntegrationEdges/);
+});

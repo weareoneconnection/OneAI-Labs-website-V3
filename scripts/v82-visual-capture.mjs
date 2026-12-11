@@ -30,6 +30,7 @@ for (const [label,width,height] of [["desktop",1440,900],["mobile",390,844]]) {
     const element = page.locator(selector);
     await element.waitFor({ state: "visible" });
     await element.screenshot({ path: `visual-review-v82/${name}-${label}.png`, animations: "disabled", timeout: 30000 });
+    if (name === "arrival") await page.addStyleTag({content: ".v7-global-header { visibility: hidden !important; }"});
     const dims = await element.evaluate(el => ({ scrollWidth:el.scrollWidth, clientWidth:el.clientWidth }));
     console.log(label, name, dims);
   }

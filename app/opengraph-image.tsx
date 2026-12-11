@@ -33,8 +33,8 @@ export default function OpengraphImage() {
         </div>
       </div>
       <div style={{display:"flex",flexDirection:"column",maxWidth:1030}}>
-        <div style={{fontSize:66,fontWeight:620,letterSpacing:-2,lineHeight:1.08}}>
-          ONE ORIGIN.<br/>INFINITE INTELLIGENCE.
+        <div style={{display:"flex",flexDirection:"column",fontSize:66,fontWeight:620,letterSpacing:-2,lineHeight:1.08}}>
+          <span>ONE ORIGIN.</span><span>INFINITE INTELLIGENCE.</span>
         </div>
         <div style={{fontSize:23,lineHeight:1.55,color:"#C4C1D4",marginTop:30}}>
           Research. Technology. Products. Building what comes after AI.

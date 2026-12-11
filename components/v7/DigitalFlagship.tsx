@@ -141,11 +141,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
           <p>{t.researchBody}</p>
           <Link className="v7-text-link" href={localePath(locale, "/research")}>{t.researchAction}<ArrowUpRight size={19} aria-hidden="true" /></Link>
         </div>
-        <div className="v7-research-visual" aria-hidden="true">
-          <div className="v7-research-arc v7-research-arc-one" />
-          <div className="v7-research-arc v7-research-arc-two" />
-          <span>RESEARCH<br/>IS A<br/><em>FRONTIER.</em></span>
-        </div>
+        <CognitiveBloom />
       </section>
 
       <section className="v7-ending" aria-labelledby="v7-ending-title">
@@ -158,6 +154,8 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         </div>
         <HorizonSculpture />
       </section>
+
+      <ConnectedFuture locale={locale} />
     </div>
   );
 }

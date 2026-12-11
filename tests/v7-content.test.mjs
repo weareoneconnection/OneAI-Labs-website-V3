@@ -292,3 +292,34 @@ test("V8.4 stronger sculpture retains accessible, lightweight truthful ecosystem
   assert.match(registry, /id:"ai-recycle", name:"AI Recycle OS", category:"research"/);
   assert.match(registry, /verifiedIntegrationEdges/);
 });
+
+test("V8.4 ecosystem completion includes OneClaw, OneMission, OneAI Bot and Trading OS", () => {
+  const living=read("components/v8/LivingEcosystem.tsx");
+  const registry=read("data/ecosystem.ts");
+  const nav=read("data/nav.ts");
+  const field=read("components/v8/LivingEnergyField.tsx");
+  const style=read("app/v8-ecosystem-complete.css");
+  const sitemap=read("app/sitemap.ts");
+  const bot=read("app/[locale]/oneai-bot/page.tsx");
+  const featuredMatch=living.match(/const featuredIds = \[([\s\S]*?)\] as const;/);
+  assert.ok(featuredMatch, "feature lineup exists");
+  const items=[...featuredMatch[1].matchAll(/"([^"]+)"/g)].map(x=>x[1]);
+  assert.equal(items.length,12);
+  assert.equal(new Set(items).size,12);
+  for (const id of ["oneclaw","onemission","oneai-bot","oneai-trading"]) assert.ok(items.includes(id), id);
+  for (const label of ["OneClaw","OneMission","OneAI Bot","OneAI Trading OS"]) assert.ok(registry.includes('name:"'+label+'"'),label);
+  assert.match(registry,/id:"ai-recycle", name:"AI Recycle OS", category:"research"/);
+  assert.match(living,/String\(nodes\.length\)\.padStart\(2,"0"\)/);
+  assert.match(living,/activeAngle/);
+  assert.match(field,/angleRef\.current/);
+  assert.doesNotMatch(field,/const directions = \[/);
+  assert.match(field,/max-width: 1020px/);
+  assert.match(style,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(style,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(read("app/globals.css"),/v8-ecosystem-complete\.css/);
+  assert.match(nav,/href: "\/oneai-bot"/);
+  assert.match(nav,/href: "\/trading"/);
+  assert.match(nav,/href: "\/mission"/);
+  assert.match(sitemap,/"\/oneai-bot"/);
+  assert.match(bot,/Independent product development|独立产品研发中/);
+});

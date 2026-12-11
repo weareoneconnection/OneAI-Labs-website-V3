@@ -19,7 +19,8 @@ const labels = {
       { title: "TheOne", tag: "AI PRODUCT EXPERIENCE", description: "An intelligence workspace built around user goals, orchestration and governed action.", href: "/theone" },
       { title: "OneAI Construction", tag: "APPLIED INTELLIGENCE", description: "Domain-focused AI for construction and infrastructure workflows.", href: "/construction" },
       { title: "OneVideo Studio", tag: "CREATIVE SYSTEMS", description: "Explore AI-assisted video production and creative workflows.", href: "/video" },
-      { title: "OneAI Core", tag: "DEVELOPER PLATFORM", description: "Model access, routing and platform services for builders.", href: "/core" }
+      { title: "OneAI Core", tag: "DEVELOPER PLATFORM", description: "Model access, routing and platform services for builders.", href: "/core" },
+      { title: "OneHack", tag: "SECURITY RESEARCH / AUTHORIZED TESTING", description: "Security analysis and controlled assessment workflows, subject to explicit authorization and verification.", href: "/onehack" }
     ]
   },
   zh: {
@@ -37,7 +38,8 @@ const labels = {
       { title: "TheOne", tag: "AI 产品体验", description: "围绕用户目标、任务协调和受治理行动的智能工作空间。", href: "/theone" },
       { title: "OneAI Construction", tag: "行业应用", description: "服务工程建设与基础设施工作流程的专业 AI。", href: "/construction" },
       { title: "OneVideo Studio", tag: "创意系统", description: "探索 AI 辅助视频制作与创意生产流程。", href: "/video" },
-      { title: "OneAI Core", tag: "开发者平台", description: "面向开发者的模型访问、路由与平台服务。", href: "/core" }
+      { title: "OneAI Core", tag: "开发者平台", description: "面向开发者的模型访问、路由与平台服务。", href: "/core" },
+      { title: "OneHack", tag: "安全研究 / 授权测试", description: "探索安全分析、受控评估与证据验证流程，所有实际测试均以明确授权为前提。", href: "/onehack" }
     ]
   }
 } as const;

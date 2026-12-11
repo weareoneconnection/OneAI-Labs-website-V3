@@ -26,6 +26,7 @@ export const site = {
   theOneWebsiteUrl,
   theOneAppUrl: `${theOneWebsiteUrl}/os`,
   theOneDownloadUrl: `${theOneWebsiteUrl}/download`,
+  oneHackUrl: "https://onehack-production-4c279731.up.railway.app/",
   oneMissionUrl: process.env.NEXT_PUBLIC_ONE_MISSION_URL || "https://onemission-agent-production.up.railway.app/",
   oneClawUrl: process.env.NEXT_PUBLIC_ONE_CLAW_URL || "https://oneclaw-production.up.railway.app/",
   oneFieldUrl: "https://www.waoc.network/",

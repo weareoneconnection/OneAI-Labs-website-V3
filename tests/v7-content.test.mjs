@@ -102,9 +102,24 @@ test("V7.1 global footer links to both connected-world websites", () => {
   for (const href of ["https://www.waoc.io/", "https://www.weareoneconnection.org/"]) {
     assert.ok(footer.includes(href), href);
   }
-  assert.match(footer, /v7-connected-world/);
+  assert.match(footer, /v73-network-footer/);
   assert.match(footer, /noopener noreferrer/);
-  assert.match(footer, /networkTitle/);
-  assert.match(footer, /连接更广阔的世界/);
-  assert.match(style, /@media\(max-width:680px\)/);
+  assert.match(footer, /Intelligence, in connection/);
+  assert.match(footer, /智能之外，连接世界/);
+  assert.match(style, /@media\(max-width:550px\)/);
+});
+
+test("V7.3 OneHack is discoverable, bilingual, and bounded to authorized security", () => {
+  const page=read("app/[locale]/onehack/page.tsx");
+  const products=read("components/v7/EditorialPages.tsx");
+  const nav=read("data/nav.ts");
+  const sitemap=read("app/sitemap.ts");
+  assert.match(page, /authorized assessment/i);
+  assert.match(page, /授权边界/);
+  assert.match(page, /Research principles/);
+  assert.match(page, /pageMetadata/);
+  assert.match(products, /OneHack/);
+  assert.match(nav, /"\/onehack"/);
+  assert.match(sitemap, /"\/onehack"/);
+  assert.match(read("app/globals.css"), /v7-onehack\.css/);
 });

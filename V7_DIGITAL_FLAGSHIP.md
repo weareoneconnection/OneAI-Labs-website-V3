@@ -42,3 +42,13 @@ No claim is made that design, performance or production release have passed acce
 - Validate step buttons and `aria-live` announcements in real browsers and with assistive technology.
 - Check all visual compositions at 320, 375, 768, 1024, and 1440px; look for overflow, focus visibility and contrast.
 - Verify the latest commit's full CI and inspect third-party dependency vulnerability findings before release.
+
+## Final hardening pass
+- Confirmed the prior V7 head `0c5d2345` passed the complete GitHub Actions verification job: clean install, TypeScript, ESLint, V7 content checks, Next production build, and bilingual route smoke.
+- Expanded route smoke coverage to Trust, Evidence, Developers, Company, and Chinese equivalents.
+- Introduced a **production dependency gate** using `npm audit --omit=dev --audit-level=high`. This blocks High/Critical alerts in production dependencies. Existing reported development-dependency issues require separate risk review.
+- Hardened navigation focus visibility, edge-aligned desktop menus, touch targets, and reduced-motion behavior.
+- Retained the accessibility and responsive testing requirement: CI route status alone is not browser visual approval.
+
+## Release decision
+**Hold / Draft** until the newest CI commit passes and a real production-like preview has been visually assessed at narrow and wide viewports. Do not equate successful compilation, route smoke, or source assertions with a complete performance, accessibility or visual quality certification. Do not deploy to production or merge without final review.

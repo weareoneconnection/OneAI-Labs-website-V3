@@ -3,8 +3,8 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 export async function generateMetadata({ params }: PageParams) {
   const { locale } = await params;
   return pageMetadata(locale, "/products", {
-    en: { title: "Products · OneAI Labs", description: "Explore TheOne, OneAI Construction, OneVideo Studio, OneAI Core, OneHack and AI Recycle OS." },
-    zh: { title: "产品 · OneAI Labs", description: "探索 TheOne、OneAI Construction、OneVideo Studio、OneAI Core、OneHack 和 AI Recycle OS。" }
+    en: { title: "Products · OneAI Labs", description: "Explore TheOne, OneAI Bot, OneAI Trading OS, OneVideo Studio, OneAI Construction and OneHack. AI Recycle OS is an R&D project." },
+    zh: { title: "产品 · OneAI Labs", description: "探索 TheOne、OneAI Bot、OneAI Trading OS、OneVideo Studio、OneAI Construction 与 OneHack。AI Recycle OS 属于研发项目。" }
   });
 }
 export default async function ProductsPage({ params }: PageParams) {

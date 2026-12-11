@@ -25,6 +25,7 @@ for(const [locale,width,height] of [["en",1440,900],["zh",1440,900],["en",390,84
    return {topLeft:sample(0,0),topRight:sample(canvas.width-1,0),center:sample(Math.floor(canvas.width/2),Math.floor(canvas.height/2))};
  });
  if(!logoTransparency||logoTransparency.topLeft[3]>10||logoTransparency.topRight[3]>10)errors.push("Logo still has opaque background tile "+locale+" "+width);
+ if(!logoTransparency||logoTransparency.center[3]<110)errors.push("Logo is transparent/blank at the center "+locale+" "+width);
  const wordmark=await brand.locator(".oneai-official-wordmark").innerText();
  const footer=page.locator("footer.v82-signature-footer");
  const motto=await footer.locator(".oneai-brand-motto").innerText();

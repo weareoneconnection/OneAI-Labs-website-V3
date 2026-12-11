@@ -12,6 +12,7 @@
 @import "./v8-living.css";
 @import "./v8-cinematic.css";
 @import "./v8-energy.css";
+@import "./v8-sculpture.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, GitBranch, RotateCcw, ScrollText, ShieldCheck } from "lucide-react";
-import { PageHero } from "@/components/sections/PageHero";
 import { CompanyProfileSection } from "@/components/sections/CompanyProfileSection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { site } from "@/lib/constants";
@@ -136,13 +135,12 @@ export default async function CompanyPage({ params }: PageParams) {
 
   return (
     <>
-      <PageHero
-        eyebrow={t.hero.eyebrow}
-        title={t.hero.title}
-        description={t.hero.description}
-        ctaHref={`mailto:${site.email}`}
-        ctaLabel={t.hero.ctaLabel}
-      />
+      <header className="v7-company-hero">
+        <p className="v7-deep-eyebrow">{t.hero.eyebrow} / ONEAI LABS</p>
+        <h1>{t.hero.title}</h1>
+        <p>{t.hero.description}</p>
+        <a href={`mailto:${site.email}`}>{t.hero.ctaLabel}<ArrowUpRight size={18} aria-hidden="true" /></a>
+      </header>
 
       <section className="site-shell-wide section-y">
         <div className="max-w-3xl">

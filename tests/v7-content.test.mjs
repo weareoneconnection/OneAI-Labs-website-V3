@@ -235,3 +235,24 @@ test("V8.2 restores pearl floating system and introduces three distinct cinemati
   assert.match(styles, /prefers-reduced-motion:reduce/);
   assert.match(read("app/globals.css"), /v8-cinematic\.css/);
 });
+
+test("V8.3 has a viewport-gated responsive energy field without invented integrations", () => {
+  const living = read("components/v8/LivingEcosystem.tsx");
+  const field = read("components/v8/LivingEnergyField.tsx");
+  const style = read("app/v8-energy.css");
+  assert.match(living, /LivingEnergyField/);
+  assert.match(living, /ecosystemEntries/);
+  assert.match(living, /activeIndex/);
+  assert.match(living, /aria-pressed/);
+  assert.match(field, /requestAnimationFrame/);
+  assert.match(field, /IntersectionObserver/);
+  assert.match(field, /ResizeObserver/);
+  assert.match(field, /prefers-reduced-motion: reduce/);
+  assert.match(field, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)/);
+  assert.match(field, /cancelAnimationFrame/);
+  assert.match(field, /aria-hidden="true"/);
+  assert.match(field, /not a real service-connection line/);
+  assert.match(style, /prefers-reduced-motion:reduce/);
+  assert.match(style, /max-width:700px/);
+  assert.match(read("app/globals.css"), /v8-energy\.css/);
+});

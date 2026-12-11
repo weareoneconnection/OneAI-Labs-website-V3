@@ -354,7 +354,7 @@ test("Official OneAI Labs brand V2 uses approved image, correct spelling and man
   const icon=read("app/icon.tsx");
   const og=read("app/opengraph-image.tsx");
   const css=read("app/brand-identity.css");
-  assert.match(nav,/oneai-official-icon.webp/);
+  assert.match(nav,/oneai-official-symbol-transparent.webp/);
   assert.match(nav,/<strong>ONEAI<\/strong>/);
   assert.doesNotMatch(nav,/<LogoMark/);
   assert.match(footer,/ONE ORIGIN\. INFINITE INTELLIGENCE\./);

@@ -23,7 +23,8 @@ export function Footer({locale}:{locale:Locale}) {
   return <footer className="v7-footer v82-signature-footer">
     <div className="v7-footer-bottom">
       <div className="v7-footer-identity">
-        <strong>OneAI Labs</strong>
+        <div className="oneai-official-footer-lockup"><img src="/brand/oneai-official-icon.webp" alt="" width={64} height={64} /><strong>ONEAI LABS</strong></div>
+        <p className="oneai-brand-motto">ONE ORIGIN. INFINITE INTELLIGENCE.</p>
         <p>{t.intro}</p>
         <p>{site.legalName}<br/>{site.registrationNo}</p>
         <Link className="v82-footer-contact" href={localePath(locale,"/contact")}>{t.action}<ArrowUpRight size={16} aria-hidden="true"/></Link>
@@ -35,7 +36,7 @@ export function Footer({locale}:{locale:Locale}) {
     <div className="v7-footer-fine">
       <span>© {new Date().getFullYear()} OneAI Labs. {t.rights}</span>
       <a href={`mailto:${site.email}`}>{site.email}</a>
-      <span>INTELLIGENCE / RESEARCH / REALITY</span>
+      <span>ONE ORIGIN. INFINITE INTELLIGENCE.</span>
     </div>
   </footer>;
 }

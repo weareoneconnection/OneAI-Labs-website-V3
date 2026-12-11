@@ -25,7 +25,7 @@ jobs:
       - name: Clean install
         run: npm ci
       - name: Production dependency security gate
-        run: npm audit --omit=dev --audit-level=critical
+        run: npm audit --omit=dev --audit-level=high
       - name: TypeScript
         run: npm run typecheck
       - name: ESLint

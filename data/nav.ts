@@ -25,6 +25,8 @@ export const navEntries: NavEntry[] = [
     { label: { en: "All products", zh: "所有产品" }, href: "/products" },
     { label: { en: "TheOne", zh: "TheOne" }, href: "/theone" },
     { label: { en: "OneAI Construction", zh: "OneAI Construction" }, href: "/construction" },
+    { label: { en: "OneAI Bot", zh: "OneAI Bot" }, href: "/oneai-bot", hint: { en: "Independent agent product", zh: "独立智能体产品" } },
+    { label: { en: "OneAI Trading OS", zh: "OneAI Trading OS" }, href: "/trading", hint: { en: "Market research and risk", zh: "市场研究与风险复核" } },
     { label: { en: "OneVideo Studio", zh: "OneVideo Studio" }, href: "/video" },
     { label: { en: "OneHack", zh: "OneHack" }, href: "/onehack", hint: { en: "Authorized security research", zh: "授权安全研究" } },
     { label: { en: "Enterprise pilot", zh: "企业试点" }, href: "/pilot" },

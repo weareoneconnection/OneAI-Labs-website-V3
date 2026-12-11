@@ -10,6 +10,7 @@
 @import "./v8.css";
 @import "./v8-research.css";
 @import "./v8-living.css";
+@import "./v8-cinematic.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

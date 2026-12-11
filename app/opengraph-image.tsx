@@ -1,129 +1,49 @@
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-export const alt = "OneAI Labs — Governed AI Operating Platform for Real Work";
+export const alt = "ONEAI LABS — ONE ORIGIN. INFINITE INTELLIGENCE.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// Official approved emblem is embedded from the repository's brand asset at
+// render time; don't redraw or substitute the old 1A glyph.
 export default function OpengraphImage() {
+  const emblem = "data:image/webp;base64," + readFileSync(
+    join(process.cwd(), "public", "brand", "oneai-official-icon.webp")
+  ).toString("base64");
+
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#050816",
-          padding: 80,
-          position: "relative"
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            top: -160,
-            left: -120,
-            width: 620,
-            height: 620,
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(37,99,235,0.45) 0%, rgba(5,8,22,0) 70%)"
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: -200,
-            right: -140,
-            width: 640,
-            height: 640,
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(245,184,65,0.34) 0%, rgba(5,8,22,0) 70%)"
-          }}
-        />
-
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 72,
-              height: 72,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: "50%",
-              background: "linear-gradient(135deg, #2563EB 0%, #00D6F5 100%)"
-            }}
-          >
-            <div
-              style={{
-                width: 60,
-                height: 60,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: "50%",
-                background: "#050816",
-                color: "#ffffff",
-                fontSize: 28,
-                fontWeight: 900,
-                fontStyle: "italic",
-                letterSpacing: -2
-              }}
-            >
-              1A
-            </div>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ color: "#ffffff", fontSize: 30, fontWeight: 700 }}>OneAI Labs</div>
-            <div
-              style={{
-                color: "#94A3B8",
-                fontSize: 16,
-                letterSpacing: 2,
-                marginTop: 4
-              }}
-            >
-              One Intelligence · Infinite Possibilities
-            </div>
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              color: "#ffffff",
-              fontSize: 68,
-              fontWeight: 700,
-              lineHeight: 1.15,
-              maxWidth: 900
-            }}
-          >
-            From Intelligence to Verified Outcomes
-          </div>
-          <div style={{ color: "#94A3B8", fontSize: 28, marginTop: 24, maxWidth: 860 }}>
-            Governed agents, durable missions, real-world execution and independent verification.
-          </div>
-        </div>
-
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          {["OneAI Core", "OneForge", "TheOne", "OneMission", "OneField"].map((item) => (
-            <div
-              key={item}
-              style={{
-                display: "flex",
-                border: "1px solid rgba(255,255,255,0.14)",
-                borderRadius: 999,
-                padding: "10px 22px",
-                color: "#CBD5E1",
-                fontSize: 20
-              }}
-            >
-              {item}
-            </div>
-          ))}
+    <div style={{
+      display: "flex", flexDirection: "column", justifyContent: "space-between",
+      position: "relative", width: "100%", height: "100%", padding: 76,
+      color: "#F6F3FC",
+      background: "linear-gradient(135deg, #0B0F2E 0%, #181934 64%, #23244B 100%)"
+    }}>
+      <div style={{
+        display: "flex", position: "absolute", width: 640, height: 640,
+        top: -270, right: -180, borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(116,86,211,0.3), rgba(116,86,211,0))"
+      }}/>
+      <div style={{display:"flex",alignItems:"center",gap:22}}>
+        <img src={emblem} width={104} height={104} alt=""/>
+        <div style={{display:"flex",flexDirection:"column",justifyContent:"center"}}>
+          <div style={{fontWeight:800,fontSize:42,letterSpacing:-2}}>ONEAI</div>
+          <div style={{fontWeight:650,fontSize:20,letterSpacing:14,color:"#B4A5E8",marginLeft:4}}>LABS</div>
         </div>
       </div>
-    ),
+      <div style={{display:"flex",flexDirection:"column",maxWidth:1030}}>
+        <div style={{fontSize:66,fontWeight:620,letterSpacing:-2,lineHeight:1.08}}>
+          ONE ORIGIN.<br/>INFINITE INTELLIGENCE.
+        </div>
+        <div style={{fontSize:23,lineHeight:1.55,color:"#C4C1D4",marginTop:30}}>
+          Research. Technology. Products. Building what comes after AI.
+        </div>
+      </div>
+      <div style={{display:"flex",justifyContent:"space-between",width:"100%",fontSize:17,letterSpacing:3,color:"#AFA8C8"}}>
+        <div>ONEAI LABS</div><div>ONEAILABS.AI</div>
+      </div>
+    </div>,
     size
   );
 }

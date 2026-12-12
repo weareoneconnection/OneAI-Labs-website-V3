@@ -40,7 +40,9 @@ export function V9ActionAndAtlas({locale}:{locale:Locale}){
   const rail=useRef<HTMLDivElement>(null);
   const drag=useRef<{id:number;x:number;left:number;moved:boolean}|null>(null);
   const suppressClick=useRef(false);
-  const entries=ecosystemEntries.filter(entry=>filter==="all"||entry.category===filter);
+  const order=["oneai-core","oneforge","theone","onemind","onegpu","onefield"];
+  const rank=(id:string)=>order.includes(id)?order.indexOf(id):order.length;
+  const entries=ecosystemEntries.filter(entry=>filter==="all"||entry.category===filter).sort((a,b)=>rank(a.id)-rank(b.id));
   const tabs: {id:Filter;name:string}[]=[{id:"all",name:t.all},{id:"product",name:t.product},{id:"platform",name:t.platform},{id:"research",name:t.research}];
   const updatePosition=useCallback(()=>{
     const el=rail.current;if(!el)return;
@@ -62,7 +64,7 @@ export function V9ActionAndAtlas({locale}:{locale:Locale}){
   function move(direction:number){
     const el=rail.current;if(!el)return;
     const child=el.children[0] as HTMLElement|undefined;
-    const step=(child?.getBoundingClientRect().width??300)+16;
+    const step=(child?.getBoundingClientRect().width??300)+14;
     el.scrollBy({left:direction*step,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
   }
   function keyNavigate(e:KeyboardEvent<HTMLDivElement>){
@@ -109,15 +111,15 @@ export function V9ActionAndAtlas({locale}:{locale:Locale}){
         </div>
         <div className="v9-rail-arrows"><button type="button" disabled={position.atStart} aria-label={zh?"向左浏览":"Previous project"} onClick={()=>move(-1)}><ArrowLeft size={21}/></button><button type="button" disabled={position.atEnd} aria-label={zh?"向右浏览":"Next project"} onClick={()=>move(1)}><ArrowRight size={21}/></button></div>
       </div>
-      <div className="v9-project-grid v9-card-rail" ref={rail} tabIndex={0} role="region" aria-label={zh?"横向项目目录":"Scrollable project catalog"} onScroll={updatePosition} onKeyDown={keyNavigate} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onPointerLeave={e=>{if(drag.current&&!drag.current.moved)pointerEnd(e);}} onClickCapture={e=>{if(suppressClick.current){e.preventDefault();e.stopPropagation();suppressClick.current=false;}}}>
+      <div className="v9-project-grid v9-card-rail" ref={rail} tabIndex={0} role="region" aria-label={zh?"横向项目目录":"Scrollable project catalog"} onScroll={updatePosition} onKeyDown={keyNavigate} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onPointerLeave={e=>{if(drag.current&&!drag.current.moved)pointerEnd(e);}} onClickCapture={e=>{if(suppressClick.current){suppressClick.current=false;if(!(e.target as Element).closest("a,summary,button")){e.preventDefault();e.stopPropagation();}}}}>
         {entries.map(entry=>{const Icon=entry.category==="product"?Layers:entry.category==="platform"?Network:FlaskConical;return <article className="v9-rail-card" data-project={entry.id} data-category={entry.category} key={entry.id}>
-          <div className="v9-rail-art" aria-hidden="true"><i/><i/><i/></div>
+          <div className="v9-rail-art" aria-hidden="true"><i/><i/><i/><i/></div>
           <div className="v9-rail-card-content"><span className="v9-rail-tag"><Icon size={15} aria-hidden="true"/>{entry.category==="product"?t.product:entry.category==="platform"?t.platform:t.research}</span>
           <h3>{entry.name}</h3><p>{entry.summary[locale]}</p>
-          <div className="v9-rail-card-bottom"><span className="v9-rail-stage">{entry.stage[locale]}</span><div className="v9-rail-card-actions"><Link href={localePath(locale,entry.href)}>{t.view}<ArrowUpRight size={15} aria-hidden="true"/></Link><details className="v9-rail-details"><summary aria-label={(zh?"查看验证边界：":"Validation boundary: ")+entry.name}>•••</summary><div><strong>{t.boundary}</strong><p>{entry.boundary[locale]}</p></div></details></div></div></div>
+          <div className="v9-rail-card-bottom"><div className="v9-rail-card-actions"><Link href={localePath(locale,entry.href)}>{t.view}<ArrowUpRight size={15} aria-hidden="true"/></Link><details className="v9-rail-details"><summary aria-label={(zh?"查看验证边界：":"Validation boundary: ")+entry.name}>•••</summary><div><strong>{entry.stage[locale]}</strong><p><strong>{t.boundary}: </strong>{entry.boundary[locale]}</p></div></details></div></div></div>
         </article>;})}
       </div>
-      <div className="v9-rail-footer"><span className="v9-rail-count" aria-live="polite">{String(position.index+1).padStart(2,"0")} / {String(entries.length).padStart(2,"0")}</span><div className="v9-rail-progress" role="progressbar" aria-label={zh?"浏览进度":"Browse progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(position.progress*100)}><span style={{width:`${Math.max(8,position.progress*100)}%`}}/></div><span className="v9-rail-hint"><Hand size={17} aria-hidden="true"/>{zh?"拖动或使用方向键探索":"Drag to explore · or use arrow keys"}</span></div>
+      <div className="v9-rail-footer"><span className="v9-rail-count" aria-live="polite">{String(position.index+1).padStart(2,"0")} / {String(entries.length).padStart(2,"0")}</span><div className="v9-rail-progress" role="progressbar" aria-label={zh?"浏览进度":"Browse progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(position.progress*100)}><span style={{width:`${Math.max(8,position.progress*100)}%`}}/></div><span className="v9-rail-hint"><Hand size={17} aria-hidden="true"/>{zh?"拖动或使用方向键探索":"Drag to explore"}</span><div className="v9-key-hint"><kbd>←</kbd><kbd>→</kbd><span>{zh?"或使用方向键":"or use arrow keys"}</span></div></div>
     </section>
   </div>;
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/constants";
-import { WorkflowWalkthrough } from "@/components/v7/WorkflowWalkthrough";
+import { TheOneFlagship } from "@/components/v9/TheOneFlagship";
 import { LivingEcosystem } from "@/components/v8/LivingEcosystem";
 import { CognitiveBloom, HorizonSculpture } from "@/components/v8/CinematicArt";
 import { ConnectedFuture } from "@/components/v8/ConnectedFuture";
@@ -125,15 +125,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         <LivingEcosystem locale={locale} />
       </section>
 
-      <section className="v7-experience" aria-labelledby="v7-experience-title">
-        <div className="v7-experience-head">
-          <p className="v7-label">{t.experienceLabel}</p>
-          <h2 id="v7-experience-title">{t.experienceTitle}</h2>
-          <p>{t.experienceBody}</p>
-          <a href={site.theOneWebsiteUrl} className="v7-pill v7-pill-light">{t.experienceAction}<ArrowUpRight size={18} aria-hidden="true" /></a>
-        </div>
-        <WorkflowWalkthrough locale={locale} />
-      </section>
+      <TheOneFlagship locale={locale} />
 
       <V9ActionAndAtlas locale={locale} />
 

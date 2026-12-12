@@ -7,6 +7,6 @@ export const contentType = "image/svg+xml";
 export const dynamic = "force-static";
 
 export default function Icon() {
-  const bytes = readFileSync(join(process.cwd(), "public", "brand", "oneai-v4.1-symbol-white.svg"));
+  const bytes = readFileSync(join(process.cwd(), "public", "brand", "oneai-v4.1-symbol-black.svg"));
   return new Response(bytes, { headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" } });
 }

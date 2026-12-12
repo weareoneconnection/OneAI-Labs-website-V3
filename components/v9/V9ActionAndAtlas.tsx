@@ -3,18 +3,13 @@
 import { useState, useRef, useEffect, useCallback, type PointerEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ProductSignature } from "./ProductSignature";
-import { ArrowUpRight, CheckCircle2, FileSearch, Code2, FileText, History, ShieldCheck, ArrowLeft, ArrowRight, Layers, FlaskConical, Network, Hand } from "lucide-react";
+import { TheOneActions } from "./TheOneFlagship";
+import { ArrowUpRight, ArrowLeft, ArrowRight, Layers, FlaskConical, Network, Hand } from "lucide-react";
 import { ecosystemEntries, type EcosystemCategory } from "@/data/ecosystem";
 import { localePath, type Locale } from "@/lib/i18n";
 
 type Filter = "all" | EcosystemCategory;
 
-const scripts = [
-  { icon:Code2, label:"Autonomous Coding", zh:"自主编程", en:"Request → proposed changes → tests → review", cn:"需求 → 代码修改 → 测试 → 审查", href:"/theone" },
-  { icon:FileSearch, label:"Deep Research", zh:"深度研究", en:"Question → sources → synthesis → citations", cn:"问题 → 资料 → 综合分析 → 来源引用", href:"/theone" },
-  { icon:FileText, label:"Document Intelligence", zh:"文档智能", en:"Input → extraction → draft → human check", cn:"资料 → 提取 → 草稿 → 人工复核", href:"/theone" },
-  { icon:History, label:"Continuous Work", zh:"持续任务", en:"Goal → checkpoints → authorized actions → verification", cn:"目标 → 检查点 → 授权执行 → 结果验收", href:"/mission" }
-] as const;
 const localeCopy = {
   en:{
     proof:"03 / INTELLIGENCE IN ACTION", title:"From possibility to proof.",
@@ -91,19 +86,7 @@ export function V9ActionAndAtlas({locale}:{locale:Locale}){
   }
   const zh=locale==="zh";
   return <div className="v9-shell">
-    <section className="v9-action" aria-labelledby="v9-proof-heading">
-      <div className="v9-intro"><p className="v9-eyebrow">{t.proof}</p><h2 id="v9-proof-heading">{t.title}</h2><p>{t.body}</p></div>
-      <div className="v9-case-grid">
-        {scripts.map(({icon:Icon,label,zh,en,cn,href},index)=><article className="v9-case" key={label}>
-          <div className="v9-case-top"><span>{String(index+1).padStart(2,"0")}</span><Icon size={24} aria-hidden="true"/></div>
-          <h3>{locale==="zh"?zh:label}</h3>
-          <p>{locale==="zh"?cn:en}</p>
-          <span className="v9-case-status"><ShieldCheck size={14} aria-hidden="true"/>{t.mode}</span>
-          <Link href={localePath(locale,href)}>{t.inspect}<ArrowUpRight size={16} aria-hidden="true"/></Link>
-        </article>)}
-      </div>
-      <div className="v9-evidence-strip"><p><CheckCircle2 size={18} aria-hidden="true"/>{t.explain}</p><Link href={localePath(locale,"/evidence")}>{t.evidence}<ArrowUpRight size={16} aria-hidden="true"/></Link></div>
-    </section>
+    <TheOneActions locale={locale} />
     <section className="v9-atlas" aria-labelledby="v9-atlas-heading">
       <div className="v9-intro"><p className="v9-eyebrow">{t.atlas}</p><h2 id="v9-atlas-heading">{t.atlasTitle}</h2><p>{t.atlasBody}</p></div>
       <div className="v9-rail-toolbar">

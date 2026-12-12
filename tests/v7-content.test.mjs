@@ -354,7 +354,10 @@ test("V4.1 official monochrome identity uses approved SVG marks",()=>{
  assert.match(nav,/oneai-v4\.1-horizontal-white\.svg/);
  assert.match(footer,/oneai-v4\.1-horizontal-white\.svg/);
  assert.match(footer,/ONE ORIGIN\. INFINITE INTELLIGENCE\./);
- assert.match(icon,/oneai-v4\.1-symbol-white\.svg/);
+ assert.equal(read("public/brand/oneai-v4.1-symbol-black.svg"), symbol.replaceAll("#FFFFFF","#000000"));
+ assert.ok(footer.includes('href="https://x.com/WAOConnectOne"'));
+ assert.ok(footer.includes('href="https://t.me/WAOCGlobalCommunity"'));
+ assert.match(icon,/oneai-v4\.1-symbol-black\.svg/);
  assert.match(og,/oneai-v4\.1-symbol-white\.svg/);
  assert.match(css,/filter:brightness\(0\)/);
  assert.doesNotMatch(nav,/oneai-official-symbol-transparent\.webp/);

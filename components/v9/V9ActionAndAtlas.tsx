@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback, type PointerEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
+import { ProductSignature } from "./ProductSignature";
 import { ArrowUpRight, CheckCircle2, FileSearch, Code2, FileText, History, ShieldCheck, ArrowLeft, ArrowRight, Layers, FlaskConical, Network, Hand } from "lucide-react";
 import { ecosystemEntries, type EcosystemCategory } from "@/data/ecosystem";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -19,16 +20,16 @@ const localeCopy = {
     proof:"03 / INTELLIGENCE IN ACTION", title:"From possibility to proof.",
     body:"Explore four representative workflows. These are capability pathways, not claims of live executions, customer deployments or independently verified benchmarks.",
     mode:"Workflow outline · Not a verified case study", inspect:"Explore capability", evidence:"View published evidence", explain:"Only source-backed tests and real execution records qualify as verified case studies.",
-    atlas:"04 / EXPLORE BY PURPOSE", atlasTitle:"Find the right part of OneAI Labs.",
-    atlasBody:"Products, platform capabilities and independent research remain distinct. A listing does not imply production integration or public availability.",
+    atlas:"04 / EXPLORE BY PURPOSE", atlasTitle:"Intelligence, in every form.",
+    atlasBody:"Discover the products, infrastructure and research shaping the future of intelligence.",
     all:"All", product:"Products", platform:"Infrastructure", research:"Research", view:"View project", boundary:"Validation boundary"
   },
   zh:{
     proof:"03 / 智能真实落地", title:"从技术可能，走向可验证成果。",
     body:"探索四类代表性任务流程。这些是能力路径说明，不代表已经完成真实生产任务、客户交付或独立基准验证。",
     mode:"工作流示意 · 非已验证案例", inspect:"了解能力", evidence:"查看公开证据", explain:"只有具备真实执行记录与来源依据的测试，才能作为已验证案例公开。",
-    atlas:"04 / 按用途探索", atlasTitle:"找到适合你的 OneAI Labs 系统。",
-    atlasBody:"产品、基础设施与独立研究分别展示。出现在目录中不代表已生产集成或对公众开放。",
+    atlas:"04 / 按用途探索", atlasTitle:"智能的万千形态。",
+    atlasBody:"探索塑造智能未来的产品、基础设施与前沿研究。",
     all:"全部", product:"产品", platform:"基础设施", research:"独立研究",view:"查看项目",boundary:"验证边界"
   }
 } as const;
@@ -113,9 +114,9 @@ export function V9ActionAndAtlas({locale}:{locale:Locale}){
       </div>
       <div className="v9-project-grid v9-card-rail" ref={rail} tabIndex={0} role="region" aria-label={zh?"横向项目目录":"Scrollable project catalog"} onScroll={updatePosition} onKeyDown={keyNavigate} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onPointerLeave={e=>{if(drag.current&&!drag.current.moved)pointerEnd(e);}} onClickCapture={e=>{if(suppressClick.current){suppressClick.current=false;if(!(e.target as Element).closest("a,summary,button")){e.preventDefault();e.stopPropagation();}}}}>
         {entries.map(entry=>{const Icon=entry.category==="product"?Layers:entry.category==="platform"?Network:FlaskConical;return <article className="v9-rail-card" data-project={entry.id} data-category={entry.category} key={entry.id}>
-          <div className="v9-rail-art" aria-hidden="true"><i/><i/><i/><i/></div>
+          <ProductSignature project={entry.id}/>
           <div className="v9-rail-card-content"><span className="v9-rail-tag"><Icon size={15} aria-hidden="true"/>{entry.category==="product"?t.product:entry.category==="platform"?t.platform:t.research}</span>
-          <h3>{entry.name}</h3><p>{entry.summary[locale]}</p>
+          <h3>{entry.name}</h3><p>{entry.summary[locale]}</p><span className="v9-rail-stage">{entry.stage[locale]}</span>
           <div className="v9-rail-card-bottom"><div className="v9-rail-card-actions"><Link href={localePath(locale,entry.href)}>{t.view}<ArrowUpRight size={15} aria-hidden="true"/></Link><details className="v9-rail-details"><summary aria-label={(zh?"查看验证边界：":"Validation boundary: ")+entry.name}>•••</summary><div><strong>{entry.stage[locale]}</strong><p><strong>{t.boundary}: </strong>{entry.boundary[locale]}</p></div></details></div></div></div>
         </article>;})}
       </div>

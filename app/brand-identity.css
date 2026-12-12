@@ -10,3 +10,10 @@
 .v82-signature-footer .v7-footer-fine span:last-child{color:#C4C8D4;font-weight:600;font-size:.64rem;letter-spacing:.11em}
 @media(max-width:1120px){.v7-brand .oneai-official-mark{width:174px}}
 @media(max-width:700px){.v7-brand .oneai-official-mark{width:146px}.oneai-official-footer-lockup img{width:210px}.v82-signature-footer .v7-footer-fine span:last-child{line-height:1.7}}
+
+/* V9.0: product-and-research dual entry, without disturbing the flagship sculpture. */
+.v9-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin-top:2rem}
+.v9-hero-actions .v7-pill{margin-top:0}
+.v9-hero-secondary{display:inline-flex;gap:.5rem;align-items:center;color:#242834;font-size:.88rem;font-weight:650;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.3rem}
+.v9-hero-secondary:focus-visible{outline:3px solid #8174b7;outline-offset:5px}
+@media(max-width:700px){.v9-hero-actions{align-items:flex-start;gap:1rem}.v9-hero-secondary{padding:.6rem 0}}

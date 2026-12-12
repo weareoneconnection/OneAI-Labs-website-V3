@@ -5,6 +5,7 @@ import { WorkflowWalkthrough } from "@/components/v7/WorkflowWalkthrough";
 import { LivingEcosystem } from "@/components/v8/LivingEcosystem";
 import { CognitiveBloom, HorizonSculpture } from "@/components/v8/CinematicArt";
 import { ConnectedFuture } from "@/components/v8/ConnectedFuture";
+import { V9ActionAndAtlas } from "@/components/v9/V9ActionAndAtlas";
 import { localePath, type Locale } from "@/lib/i18n";
 
 type TextSet = {
@@ -20,8 +21,8 @@ const copy: Record<Locale, TextSet> = {
   en: {
     eyebrow: "ONEAI LABS  /  THE NEXT FRONTIER",
     lineOne: "Beyond", lineTwo: "intelligence.",
-    subtitle: "Into possibility. We explore how intelligence becomes knowledge, creation and meaningful action in the real world.",
-    enter: "Discover our world", discover: "Scroll to discover", worlds: "AN EXPLORATION IN SEVEN SCENES",
+    subtitle: "Into possibility. We build AI systems for reasoning, research, creation and governed action — from useful products to the foundations of machine intelligence.",
+    enter: "Explore TheOne", discover: "Scroll to discover", worlds: "AN EXPLORATION IN SEVEN SCENES",
     fieldLabel: "01 / A NEW INTELLIGENCE", fieldTitle: "More than a model.", fieldBody: "Intelligence is an evolving field of systems: reasoning, memory, control and action. The value emerges in how they work together.",
     architecture: "Explore our technology", mapLabel: "02 / THE ECOSYSTEM", mapTitle: "Many disciplines. One direction.",
     mapBody: "Explore the independent products, platform capabilities and research frontiers behind OneAI Labs. Connections shown here express a vision, not a claim of production integration.",
@@ -40,8 +41,8 @@ const copy: Record<Locale, TextSet> = {
   zh: {
     eyebrow: "ONEAI LABS  /  智能新边界",
     lineOne: "超越智能。", lineTwo: "探索无限可能。",
-    subtitle: "探索如何让智能成为知识、创造力与真实世界中有意义的行动。",
-    enter: "探索 OneAI 世界", discover: "向下探索", worlds: "七幕式品牌探索",
+    subtitle: "我们构建面向推理、研究、创造与授权执行的 AI 系统，涵盖实用产品、智能体与机器智能底层研究。",
+    enter: "探索 TheOne", discover: "向下探索", worlds: "七幕式品牌探索",
     fieldLabel: "01 / 新一代智能", fieldTitle: "智能，不止于模型。",
     fieldBody: "智能正在成为一个不断演化的系统世界：推理、记忆、治理与行动。真正的价值来自它们如何协同工作。",
     architecture: "探索技术体系", mapLabel: "02 / 技术生态", mapTitle: "多元系统，共同方向。",
@@ -98,7 +99,7 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
           <p className="v7-kicker"><span className="v7-kicker-rule" />{t.eyebrow}</p>
           <h1 id="v7-title"><span>{t.lineOne}</span><em>{t.lineTwo}</em></h1>
           <p className="v7-arrival-subtitle">{t.subtitle}</p>
-          <Link className="v7-pill v7-pill-dark" href="#intelligence">{t.enter}<ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <div className="v9-hero-actions"><a className="v7-pill v7-pill-dark" href={site.theOneWebsiteUrl}>{t.enter}<ArrowUpRight size={18} aria-hidden="true" /></a><Link className="v9-hero-secondary" href={localePath(locale,"/research")}>{t.researchAction}<ArrowUpRight size={17} aria-hidden="true" /></Link></div>
         </div>
         <SpectrumArtifact />
         <div className="v7-arrival-bottom"><span>{t.worlds}</span><a href="#intelligence">{t.discover}<ArrowDown size={15} aria-hidden="true" /></a></div>
@@ -133,6 +134,8 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
         </div>
         <WorkflowWalkthrough locale={locale} />
       </section>
+
+      <V9ActionAndAtlas locale={locale} />
 
       <section className="v7-research" aria-labelledby="v7-research-title">
         <div className="v7-research-copy">

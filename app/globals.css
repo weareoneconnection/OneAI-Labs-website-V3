@@ -15,6 +15,7 @@
 @import "./v8-sculpture.css";
 @import "./v8-ecosystem-complete.css";
 @import "./brand-identity.css";
+@import "./v9.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

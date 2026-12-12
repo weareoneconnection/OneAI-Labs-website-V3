@@ -16,6 +16,7 @@
 @import "./v8-ecosystem-complete.css";
 @import "./brand-identity.css";
 @import "./v9.css";
+@import "./v92.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

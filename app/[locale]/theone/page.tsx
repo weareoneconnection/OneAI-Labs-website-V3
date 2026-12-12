@@ -7,7 +7,6 @@ import {
   BriefcaseBusiness,
   Code2,
   Database,
-  Download,
   FileCheck2,
   FileText,
   Layers3,
@@ -19,10 +18,9 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
-import Image from "next/image";
+import { TheOneFlagship, TheOneActions } from "@/components/v9/TheOneFlagship";
 
-import { TheOneMark } from "@/components/brand/TheOneMark";
-import { theOneCapabilities, theOneFacts, theOneSystemRoles } from "@/data/theone";
+import { theOneCapabilities, theOneSystemRoles } from "@/data/theone";
 import { site } from "@/lib/constants";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 
@@ -205,9 +203,7 @@ export async function generateMetadata({ params }: PageParams) {
 export default async function TheOnePage({ params }: PageParams) {
   const { locale } = await params;
   const t = content[locale];
-  const facts = theOneFacts[locale];
   const officialUrl = locale === "zh" ? `${site.theOneWebsiteUrl}/zh` : site.theOneWebsiteUrl;
-  const downloadUrl = locale === "zh" ? `${site.theOneWebsiteUrl}/zh/download` : site.theOneDownloadUrl;
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -224,42 +220,8 @@ export default async function TheOnePage({ params }: PageParams) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
 
-      <section className="relative overflow-hidden border-b border-white/10 bg-radial-blue">
-        <div className="grid-mask absolute inset-0 opacity-60" />
-        <div className="relative site-shell-wide section-y">
-          <div className="inline-flex items-center gap-3 rounded-2xl border border-oneai-gold/25 bg-oneai-gold/[0.07] p-3 pr-5">
-            <span className="rounded-xl bg-[#faf9f5] p-1.5"><TheOneMark size={38} /></span>
-            <span className="font-mono-accent text-xs font-semibold uppercase tracking-[0.18em] text-oneai-gold">THEONE</span>
-          </div>
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.26em] text-oneai-gold sm:text-sm">{facts.eyebrow}</p>
-          <h1 className="mt-5 max-w-5xl text-5xl font-semibold leading-[1.02] tracking-[-0.05em] text-white sm:text-7xl">{facts.headline}</h1>
-          <p className="mt-6 max-w-3xl text-xl font-medium leading-8 text-cyan-100 sm:text-2xl">{facts.position}</p>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">{facts.summary}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={officialUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-oneai-bg transition hover:bg-oneai-gold">{t.official} <ArrowUpRight className="h-4 w-4" /></a>
-            <a href={site.theOneAppUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-oneai-cyan/35 px-6 py-3 text-sm font-semibold text-cyan-100 transition hover:border-oneai-cyan">{t.open} <ArrowRight className="h-4 w-4" /></a>
-            <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:border-oneai-gold/60">{t.download} <Download className="h-4 w-4" /></a>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-white/10">
-        <div className="site-shell-wide section-y">
-          <figure className="overflow-hidden rounded-3xl border border-white/10 bg-[#faf9f5] p-2 shadow-glow sm:p-3">
-            <Image src={`${site.theOneWebsiteUrl}/screens/home-${locale}.jpg`} alt={t.imageAlt} width={2400} height={1500} priority unoptimized className="block h-auto w-full rounded-2xl" />
-            <figcaption className="px-3 py-3 text-xs leading-5 text-slate-600">{t.imageNote}</figcaption>
-          </figure>
-          <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-5">
-            {facts.stats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                <strong className="font-mono-accent text-3xl text-white">{stat.value}</strong>
-                <p className="mt-2 text-sm text-slate-400">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-xs leading-5 text-slate-500">{facts.snapshotNote}</p>
-        </div>
-      </section>
+      <TheOneFlagship locale={locale} detail />
+      <TheOneActions locale={locale} detail />
 
       <section className="border-b border-white/10 bg-white/[0.025]">
         <div className="site-shell-wide section-y">
@@ -377,8 +339,8 @@ export default async function TheOnePage({ params }: PageParams) {
       </section>
 
       <section className="border-b border-white/10">
-        <div className="site-shell-wide section-y">
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <details className="site-shell-wide section-y"><summary className="cursor-pointer text-lg font-semibold text-white">{t.kernel.eyebrow}</summary>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
             <div>
               <p className="section-eyebrow">{t.kernel.eyebrow}</p>
               <h2 className="section-title mt-4">{t.kernel.heading}</h2>
@@ -398,7 +360,7 @@ export default async function TheOnePage({ params }: PageParams) {
               </div>
             </div>
           </div>
-        </div>
+        </details>
       </section>
 
       <section className="border-b border-white/10 bg-radial-blue">

@@ -18,7 +18,7 @@ test("V7 routes render bilingual flagship and three editorial pages", () => {
 
 test("V7 homepage has semantic headings, accessible link destinations and maturity disclosure", () => {
   const home = read("components/v7/DigitalFlagship.tsx");
-  for(const section of ["v7-arrival", "v7-field", "v81-ecosystem-home", "v7-experience", "v7-research", "v7-ending"]) {
+  for(const section of ["v7-arrival", "v7-field", "v81-ecosystem-home", "TheOneFlagship", "v7-research", "v7-ending"]) {
     assert.match(home, new RegExp(section));
   }
   assert.match(home, /aria-labelledby/);
@@ -88,7 +88,7 @@ test("V7 trust/evidence preserve claims while adding editorial access", () => {
 test("V7 conceptual task demo is interactive and clearly not live", () => {
   const home = read("components/v7/DigitalFlagship.tsx");
   const demo = read("components/v7/WorkflowWalkthrough.tsx");
-  assert.match(home, /WorkflowWalkthrough/);
+  assert.match(home, /TheOneFlagship/);
   assert.match(demo, /useState/);
   assert.match(demo, /aria-current/);
   assert.match(demo, /SIMULATED \/ NOT LIVE/);
@@ -370,11 +370,14 @@ test("V9.0 intelligence made visible uses honest public evidence pathways",()=>{
  assert.match(home,/V9ActionAndAtlas/);
  assert.match(home,/site.theOneWebsiteUrl/);
  assert.match(home,/localePath\(locale,"\/research"\)/);
- assert.match(v9,/not claims of live executions/);
+ assert.match(read("components/v9/TheOneFlagship.tsx"),/not claims of live executions/);
  assert.match(v9,/ecosystemEntries/);
  assert.match(v9,/aria-pressed/);
- assert.match(v9,/\/evidence/);
+ assert.match(read("components/v9/TheOneFlagship.tsx"),/\/evidence/);
  assert.match(css,/v9-project-grid/);
  assert.match(styles,/v9\.css/);
  assert.match(home,/ONEAI LABS/);
 });
+
+
+test("V9.2 replaces existing 03 surfaces with reusable product showcase",()=>{const home=read("components/v7/DigitalFlagship.tsx"), atlas=read("components/v9/V9ActionAndAtlas.tsx"), page=read("app/[locale]/theone/page.tsx"), flagship=read("components/v9/TheOneFlagship.tsx");assert.match(home,/TheOneFlagship locale/);assert.match(atlas,/TheOneActions locale/);assert.match(page,/TheOneFlagship locale/);assert.match(page,/TheOneActions locale/);assert.match(flagship,/Prior-release product screenshots/);assert.match(flagship,/Illustrative workflows/);assert.match(flagship,/aria-pressed/);assert.match(flagship,/aria-expanded/);assert.match(read("app/globals.css"),/v92\.css/);});

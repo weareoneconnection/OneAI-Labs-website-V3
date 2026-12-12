@@ -369,12 +369,12 @@ test("V9.0 intelligence made visible uses honest public evidence pathways",()=>{
  const styles=read("app/globals.css");
  assert.match(home,/V9ActionAndAtlas/);
  assert.match(home,/site.theOneWebsiteUrl/);
- assert.match(home,/localePath\\(locale,"\\/research"\\)/);
+ assert.match(home,/localePath\(locale,"\/research"\)/);
  assert.match(v9,/not claims of live executions/);
  assert.match(v9,/ecosystemEntries/);
  assert.match(v9,/aria-pressed/);
- assert.match(v9,/\\/evidence/);
+ assert.match(v9,/\/evidence/);
  assert.match(css,/v9-project-grid/);
- assert.match(styles,/v9\\.css/);
+ assert.match(styles,/v9\.css/);
  assert.match(home,/ONEAI LABS/);
 });

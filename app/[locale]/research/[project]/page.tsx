@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, FlaskConical, ShieldCheck, GitBranch, Microscope } from "lucide-react";
 import { notFound } from "next/navigation";
+import { ProductDossier } from "@/components/products/ProductDossier";
 import { getEcosystemEntry } from "@/data/ecosystem";
 import { localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -8,17 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 type Slug = "onemind" | "onegpu" | "onehack";
 const slugs: Slug[] = ["onemind","onegpu","onehack"];
 const research = {
-  onemind: {
-    en:{ eyebrow:"COGNITIVE SYSTEMS RESEARCH", question:"How can intelligence reason, remember and act with verifiable continuity?", architecture:"Cognitive planning, causal reasoning, governed memory and trusted execution interfaces.", experiments:"Protocol and shadow-evaluation work exists; live cross-service consent and independent cognitive-benefit measurements remain to be demonstrated.", next:"Independently measured improvement, consent validation and reproducible cross-engine tasks." },
-    zh:{ eyebrow:"认知系统研究",question:"如何让智能在推理、记忆和行动之间实现可验证的连续性？",architecture:"认知规划、因果推理、受治理记忆与可信执行接口。",experiments:"已开展接口协议和 Shadow 评测基础工作，但跨服务 Consent 联调及独立认知收益尚待真实验证。",next:"独立认知收益测量、授权验证和可复现的跨引擎任务。" }
-  },
-  onegpu: {
-    en:{ eyebrow:"INDEPENDENT COMPUTE RESEARCH",question:"Can a software-first compute architecture become a credible path toward future AI hardware?",architecture:"OneISA, simulator, compiler and compute API as independent research components.",experiments:"Architecture and testing roadmap are research activities; no certified hardware benchmark or production integration with TheOne / OneForge is claimed.",next:"Reproducible compiler/simulator conformance tests, real workloads and a separately validated hardware feasibility path." },
-    zh:{ eyebrow:"独立计算研发",question:"软件优先的计算体系，能否成为通向下一代 AI 硬件的可靠路径？",architecture:"OneISA、模拟器、编译器及计算接口构成相互独立的研究模块。",experiments:"目前属于架构和验证研究，不宣称已有硬件性能认证或已与 TheOne、OneForge 生产集成。",next:"可复现的编译器/模拟器一致性测试、真实工作负载和独立验证的硬件可行性研究。" }
-  },
   onehack: {
-    en:{ eyebrow:"AUTHORIZED SECURITY RESEARCH",question:"How can security research produce reproducible findings under explicit operator authority?",architecture:"Scoped assessments, finding quality, controlled tooling, verification and audit evidence.",experiments:"The OneHack product project has repository and service work; no unverified exploit success, certification or unrestricted testing is asserted here.",next:"Authorized controlled assessments, reproducible detection measurements and independent security reviews." },
-    zh:{ eyebrow:"授权安全研究",question:"安全研究如何在明确授权下形成可复现、可审查的发现？",architecture:"受限评估、检测质量、受控工具、结果验证与审计证据。",experiments:"OneHack 已开展仓库及服务研发，但不宣称未经验证的利用成功率、安全认证或不限范围的测试能力。",next:"授权范围内的受控评估、可复现检测指标与独立安全审查。" }
+    en:{ eyebrow:"AUTHORISED SECURITY RESEARCH", question:"How can security research produce findings that someone else can repeat?", architecture:"A worker examines source code inside an expiring scope. A separate verifier repeats the check with its own key and signs a receipt. A person reviews the result.", experiments:"Analysis, verification, repair proposals and release checks are implemented and covered by automated tests. We make no claim about detection rates, exploit success, certification or unrestricted testing.", next:"Detection tests on independent, labelled code; authorised assessments; and an outside security review." },
+    zh:{ eyebrow:"授权安全研究",question:"安全研究如何得出他人能够重复的发现？",architecture:"执行者在会过期的授权范围内检查源代码，独立的验证器用自己的密钥重新核对并签发收据，最后由人审阅结果。",experiments:"分析、验证、修复建议与发布检查均已实现，并由自动化测试覆盖。我们不对检出率、利用成功率、安全认证或不限范围的测试作出主张。",next:"在独立标注的代码上测试检出能力，开展经授权的评估，并接受外部安全评审。" }
   }
 } as const;
 
@@ -43,7 +36,8 @@ export default async function ResearchProjectPage({params}:ResearchParams){
   if(!slugs.includes(project as Slug))notFound();
   const node=getEcosystemEntry(project);
   if(!node)notFound();
-  const content=research[project as Slug][locale],t=labels[locale];
+  if(project==="onemind"||project==="onegpu")return <ProductDossier id={project} locale={locale}/>;
+  const content=research.onehack[locale],t=labels[locale];
   return <main className="v8-research-project">
     <header className="v8-research-project-hero">
       <p className="v8-research-eyebrow"><FlaskConical size={16} aria-hidden="true"/>{content.eyebrow}</p>
@@ -62,7 +56,7 @@ export default async function ResearchProjectPage({params}:ResearchParams){
       <h2>{locale==="zh"?"研究，需要可复现的证据。":"Research earns trust through evidence."}</h2>
       <p>{node.boundary[locale]}</p><p>{t.note}</p>
       <div className="v8-research-actions"><Link href={localePath(locale,"/research")}>{t.back}<ArrowUpRight size={17}/></Link>
-        {project==="onehack"&&<Link href={localePath(locale,"/onehack")}>{t.product}<ArrowUpRight size={17}/></Link>}
+        <Link href={localePath(locale,"/onehack")}>{t.product}<ArrowUpRight size={17}/></Link>
         <Link href={localePath(locale,"/ecosystem")}><GitBranch size={17}/>{t.explore}</Link>
       </div>
     </section>

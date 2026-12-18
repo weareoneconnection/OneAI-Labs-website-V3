@@ -111,35 +111,36 @@ test("V8.2 connected future precedes the compact corporate footer", () => {
   assert.match(css, /\.v82-future-vision/);
 });
 test("V7.3 OneHack is discoverable, bilingual, and bounded to authorized security", () => {
-  const page=read("app/[locale]/onehack/page.tsx");
+  const page=read("app/[locale]/onehack/page.tsx")+read("data/dossiers.ts");
   const products=read("components/v7/EditorialPages.tsx");
   const nav=read("data/nav.ts");
   const sitemap=read("app/sitemap.ts");
-  assert.match(page, /authorized assessment/i);
+  assert.match(page, /authorised assessment/i);
+  assert.match(page, /never chooses its own targets/);
   assert.match(page, /授权边界/);
-  assert.match(page, /Research principles/);
   assert.match(page, /pageMetadata/);
   assert.match(products, /OneHack/);
   assert.match(nav, /"\/onehack"/);
   assert.match(sitemap, /"\/onehack"/);
-  assert.match(read("app/globals.css"), /v7-onehack\.css/);
+  assert.match(read("app/globals.css"), /dossier\.css/);
 });
 
 test("AI Recycle OS research page remains accessible through research navigation and sitemap", () => {
-  const page = read("app/[locale]/ai-recycle/page.tsx");
+  const page = read("app/[locale]/ai-recycle/page.tsx") + read("data/dossiers.ts");
   const nav = read("data/nav.ts");
   const sitemap = read("app/sitemap.ts");
   assert.match(page, /pageMetadata\(locale, "\/ai-recycle"/);
   assert.match(page, /AI Recycle OS/);
   assert.match(page, /数字资产再生/);
-  assert.match(page, /IN RESEARCH & DEVELOPMENT \/ REFERENCE PLATFORM/);
+  assert.match(page, /In research & development \/ reference platform/);
   assert.match(page, /静态检查不等于功能正确性验证/);
   assert.match(page, /OneForge、OneClaw/);
-  assert.match(page, /github\.com\/weareoneconnection\/airecycle/);
+  // The repository is private, so a public link would return 404.
+  assert.doesNotMatch(page, /github\.com/);
   assert.match(read("data/ecosystem.ts"), /AI Recycle OS/);
   assert.match(nav, /"\/ai-recycle"/);
   assert.match(sitemap, /"\/ai-recycle"/);
-  assert.match(read("app/globals.css"), /v7-ai-recycle\.css/);
+  assert.match(read("app/globals.css"), /dossier\.css/);
 });
 
 test("V8 is a single-source registry with explicit independent research boundaries", () => {
@@ -167,7 +168,7 @@ test("V8 Atlas supports search, category filtering and per-node evidence boundar
 });
 test("V8 research dossiers have independent bilingual routes and bounded factual claims", () => {
   const path="app/[locale]/research/[project]/page.tsx";
-  const page=read(path);
+  const page=read(path)+read("data/dossiers.ts");
   for(const id of ["onemind","onegpu","onehack"]) assert.ok(page.includes(id));
   assert.match(page,/generateStaticParams/);
   assert.match(page,/独立认知收益/);
@@ -259,14 +260,14 @@ test("V8.3 has a viewport-gated responsive energy field without invented integra
 test("AI Recycle OS is an in-development research project and not cataloged as a released product", () => {
   const registry=read("data/ecosystem.ts");
   const nav=read("data/nav.ts");
-  const page=read("app/[locale]/ai-recycle/page.tsx");
+  const page=read("app/[locale]/ai-recycle/page.tsx")+read("data/dossiers.ts");
   const research=read("components/v7/EditorialPages.tsx");
   assert.match(registry, /id:"ai-recycle", name:"AI Recycle OS", category:"research", group:"frontier"/);
   assert.match(registry, /In research & development \/ reference platform/);
   assert.match(registry, /研发中 \/ 参考平台/);
   assert.match(registry, /export const researchEntries/);
   assert.match(registry, /export const productEntries/);
-  assert.match(page, /IN RESEARCH & DEVELOPMENT/);
+  assert.match(page, /In research & development/);
   assert.match(page, /正在研发 \/ 参考平台/);
   assert.match(nav, /Research & development/);
   assert.match(research, /researchEntries\.map/);
@@ -384,3 +385,17 @@ test("V9.0 intelligence made visible uses honest public evidence pathways",()=>{
 
 
 test("V9.2 replaces existing 03 surfaces with reusable product showcase",()=>{const home=read("components/v7/DigitalFlagship.tsx"), atlas=read("components/v9/V9ActionAndAtlas.tsx"), page=read("app/[locale]/theone/page.tsx"), flagship=read("components/v9/TheOneFlagship.tsx");assert.match(home,/TheOneFlagship locale/);assert.match(atlas,/TheOneActions locale/);assert.match(page,/TheOneFlagship locale/);assert.match(page,/TheOneActions locale/);assert.match(flagship,/Prior-release product screenshots/);assert.match(flagship,/Illustrative workflows/);assert.match(flagship,/aria-pressed/);assert.match(flagship,/aria-expanded/);assert.match(read("app/globals.css"),/v92\.css/);});
+
+test("Research product pages keep the two languages in step and state their limits",async()=>{
+ const {dossiers}=await import("../data/dossiers.ts");
+ const shape=(value)=>Array.isArray(value)?value.map(shape):value&&typeof value==="object"?Object.fromEntries(Object.entries(value).map(([key,item])=>[key,["status","tone"].includes(key)?item:shape(item)])):typeof value;
+ assert.deepEqual(Object.keys(dossiers),["onemind","onegpu","ai-recycle","onehack"]);
+ for(const [id,copy] of Object.entries(dossiers)){
+  assert.deepEqual(shape(copy.en),shape(copy.zh),id);
+  for(const locale of ["en","zh"]) assert.ok(copy[locale].limits.items.length>=4,id);
+ }
+ assert.match(dossiers.onegpu.en.intro,/not a chip/);
+ assert.match(dossiers.onegpu.zh.intro,/并不是芯片/);
+ const numbers=(table)=>table.rows.map(row=>row.slice(1).map(cell=>cell.match(/[−+]?[\d.,]+[%×]?/)[0].replace(/,$/,"")));
+ assert.deepEqual(numbers(dossiers.onegpu.en.evidence.table),numbers(dossiers.onegpu.zh.evidence.table));
+});

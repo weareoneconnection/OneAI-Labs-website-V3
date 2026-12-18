@@ -4,8 +4,6 @@
 @import "./v7.css";
 @import "./v7-deep.css";
 @import "./v7-footer.css";
-@import "./v7-onehack.css";
-@import "./v7-ai-recycle.css";
 @import "./v7-trust.css";
 @import "./v8.css";
 @import "./v8-research.css";
@@ -17,6 +15,7 @@
 @import "./brand-identity.css";
 @import "./v9.css";
 @import "./v92.css";
+@import "./dossier.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

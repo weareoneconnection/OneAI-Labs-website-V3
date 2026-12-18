@@ -10,7 +10,7 @@
 .v8-research-parts{padding:clamp(5rem,9vw,10rem) clamp(1.4rem,8vw,9rem)}
 .v8-research-parts article{display:grid;grid-template-columns:120px 1fr;border-top:1px solid #A9A4B8;gap:clamp(1rem,4vw,5rem);padding:clamp(2rem,4vw,4rem) 0}
 .v8-research-parts article:last-child{border-bottom:1px solid #A9A4B8}
-.v8-research-number{font-size:.7rem;letter-spacing:.15em;color:#88829A;padding-top:.7rem}
+.v8-research-number{font-size:.7rem;letter-spacing:.15em;color:#69637B;padding-top:.7rem}
 .v8-research-parts h2{font-size:clamp(2.5rem,5vw,5.6rem);font-weight:500;letter-spacing:-.065em;line-height:1.1}
 .v8-research-parts p{font-size:1.06rem;line-height:1.85;color:#626777;max-width:760px;margin:1.5rem 0 0}
 .v8-research-boundary{padding:clamp(6rem,10vw,11rem) clamp(1.4rem,8vw,9rem);background:#151B29;color:#F2EFEC}

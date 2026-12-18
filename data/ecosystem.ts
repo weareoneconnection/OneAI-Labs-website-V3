@@ -51,16 +51,16 @@ export const ecosystemEntries: readonly EcosystemEntry[] = [
     summary:{en:"Domain-specific construction and infrastructure intelligence.",zh:"工程与基础设施领域的专业智能应用。"},
     stage:{en:"Applied product",zh:"行业产品"},boundary:{en:"Industry results and pilot outcomes require sourced proof.",zh:"行业案例和试点结果须有可靠证据。"} },
   { id:"onehack", name:"OneHack", category:"product", group:"applied", href:"/onehack", researchHref:"/research/onehack",
-    summary:{en:"Independent security research and authorized assessment workflows.",zh:"独立安全研究与授权评估流程。"},
+    summary:{en:"Authorised code review, with a separate verifier that signs each result.",zh:"经授权的代码审查，由独立验证器核对并签名。"},
     stage:{en:"R&D / controlled assessment",zh:"研发 / 受控评估"},boundary:{en:"No unauthorized testing or unverified exploit claims.",zh:"不得宣称未经验证的利用能力或无授权测试。"} },
   { id:"ai-recycle", name:"AI Recycle OS", category:"research", group:"frontier", href:"/ai-recycle", researchHref:"/ai-recycle",
-    summary:{en:"Digital asset lifecycle, deterministic regeneration and provenance.",zh:"数字资产生命周期、确定性再生与溯源。"},
+    summary:{en:"Takes digital assets apart, recombines useful parts and records their origin.",zh:"拆解数字资产，重组有用的部分，并记录来历。"},
     stage:{en:"In research & development / reference platform",zh:"研发中 / 参考平台"},boundary:{en:"Static cleanup is not autonomous AI repair or a live asset marketplace.",zh:"静态清理不等于自主 AI 修复或上线的资产交易市场。"} },
   { id:"onemind", name:"OneMind", category:"research", group:"frontier", href:"/research/onemind", researchHref:"/research/onemind",
-    summary:{en:"Cognitive execution, causality and trusted memory research.",zh:"认知执行、因果推理与可信记忆研究。"},
+    summary:{en:"Several model families think separately, check the evidence and return one proposal.",zh:"让多个模型家族分工思考、核对证据，并给出一份方案。"},
     stage:{en:"Research / integration foundation",zh:"研究 / 集成基础"},boundary:{en:"Independent cognitive-benefit and live cross-service consent validation are pending.",zh:"独立认知收益和跨服务 Consent 实测仍需验证。"} },
   { id:"onegpu", name:"OneGPU", category:"research", group:"frontier", href:"/research/onegpu", researchHref:"/research/onegpu",
-    summary:{en:"Independent software-chip, ISA, compiler and compute research.",zh:"独立软件芯片、ISA、编译器与计算研究。"},
+    summary:{en:"An inference engine that checks itself, with compiler and instruction-set research.",zh:"会核对自身结果的推理引擎，以及编译器与指令集研究。"},
     stage:{en:"Independent R&D",zh:"独立研发"},boundary:{en:"Not integrated into TheOne or OneForge; hardware results remain unverified.",zh:"当前未接入 TheOne 或 OneForge，硬件成果仍待验证。"} }
 ] as const;
 

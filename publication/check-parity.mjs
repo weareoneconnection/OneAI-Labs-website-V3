@@ -1,7 +1,5 @@
 // Structural parity between the English and Chinese manuscripts.
-import fs from "node:fs";
-const root = new URL("../content/vision/", import.meta.url);
-const read = (l) => fs.readFileSync(new URL(`ONEAI_LABS_VISION_WHITEPAPER_${l}.md`, root), "utf8");
+import { manuscript as read } from "./edition.mjs";
 function blocks(src) {
   const out = []; let id = "front"; let table = false;
   for (const line of src.split("\n")) {
@@ -10,7 +8,7 @@ function blocks(src) {
     if (!line.trim()) { table = false; continue; }
     let t = "p";
     if (/^# /.test(line)) t = "h1"; else if (h) t = "h2"; else if (/^### /.test(line)) t = "h3";
-    else if (/^:::\w+/.test(line)) t = line.match(/^:::(\w+(?: \d+)?)/)[1]; else if (line.startsWith(":::")) t = "end";
+    else if (/^:::\w+/.test(line)) t = line.match(/^:::(\w+(?: [\dIVXΩ]+)?)/)[1]; else if (line.startsWith(":::")) t = "end";
     else if (line.startsWith("> ")) t = "q"; else if (line.startsWith("- ")) t = "li"; else if (/^\d+\. /.test(line)) t = "ol";
     else if (/^\[\d+\]/.test(line)) t = "ref"; else if (line.startsWith("|")) t = `tr${line.split("|").length - 2}`;
     out.push({ id, t, line, tags: (line.match(/\{[VIRPLU]\}/g) || []).sort().join(""), cites: (line.match(/\[\d+(?:[–-]\d+)?\]/g) || []).sort().join("") });

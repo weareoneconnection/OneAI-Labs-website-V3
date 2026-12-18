@@ -37,7 +37,8 @@ export const site = {
   // OneAI Construction runs as its own brand and its own site. The Labs site
   // introduces it and hands off; it does not restate the product copy.
   constructionUrl: "https://www.oneaiconstruction.com",
-  waocUrl: "https://www.waoc.network/",
+  // The vision itself. The coordination network and OneField use other addresses.
+  waocUrl: "https://www.weareoneconnection.org/",
   // Engagements are led by the founder directly rather than handed to an account
   // team, which caps how many can run at once. Stated on the service pages as the
   // reason we are selective — a limit that comes from how the work is done is a

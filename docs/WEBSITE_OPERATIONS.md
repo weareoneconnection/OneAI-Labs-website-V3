@@ -3,7 +3,7 @@
 This document is the canonical runbook for routes, deployment configuration, release
 validation and rollback of the corporate website.
 
-Last reviewed: 28 September 2026.
+Last reviewed: 19 December 2026.
 
 ## Canonical routes
 
@@ -17,6 +17,12 @@ Last reviewed: 28 September 2026.
 | TheOne | `/theone` | `/zh/theone` |
 | OneMission | `/mission` | `/zh/mission` |
 | OneField | `/field` | `/zh/field` |
+| Intelligence Atlas | `/ecosystem` | `/zh/ecosystem` |
+| OneYi research | `/research/oneyi` | `/zh/research/oneyi` |
+| Embodied intelligence | `/research/embodied-intelligence` | `/zh/research/embodied-intelligence` |
+| Research Evidence Center | `/research/evidence` | `/zh/research/evidence` |
+| Vision white paper | `/vision` | `/zh/vision` |
+| Industries | `/industries` | `/zh/industries` |
 | Independent evidence | `/evidence` | `/zh/evidence` |
 | Products | `/products` | `/zh/products` |
 | 30-day pilot | `/pilot` | `/zh/pilot` |
@@ -41,6 +47,17 @@ Common guessed or historical URLs are permanently redirected:
 
 English and `/zh`-prefixed variants are covered in `next.config.ts`. Careers has a
 real status page and is not redirected.
+
+## Changing strategic content
+
+1. Edit `data/strategy/`. Give a status and a basis for every connection, and limits for every record.
+2. Do not add a white paper edition to `data/strategy/publications.ts` before its release is approved.
+   Move the superseded edition to `previous` and keep its files.
+3. Run `npm run test:content`. It checks both languages, unknown systems, private repository links,
+   white paper checksums and agreement between navigation, sitemap and routes.
+
+The content security policy is in `next.config.ts`. A new external script, image, video or form host
+must be added there, or the browser will block it.
 
 ## Deployment configuration
 

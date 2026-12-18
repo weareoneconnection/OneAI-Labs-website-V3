@@ -2,12 +2,15 @@ import Link from "next/link";
 import { ArrowUpRight, FlaskConical, ShieldCheck, GitBranch, Microscope } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProductDossier } from "@/components/products/ProductDossier";
+import { BreadcrumbData } from "@/components/v10/Marks";
+import { OneYiField } from "@/components/v10/OneYiField";
+import { OneYiRelation } from "@/components/v10/OneYiRelation";
 import { getEcosystemEntry } from "@/data/ecosystem";
 import { localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
-type Slug = "onemind" | "onegpu" | "onehack";
-const slugs: Slug[] = ["onemind","onegpu","onehack"];
+type Slug = "onemind" | "onegpu" | "oneyi" | "onehack";
+const slugs: Slug[] = ["onemind","onegpu","oneyi","onehack"];
 const research = {
   onehack: {
     en:{ eyebrow:"AUTHORISED SECURITY RESEARCH", question:"How can security research produce findings that someone else can repeat?", architecture:"A worker examines source code inside an expiring scope. A separate verifier repeats the check with its own key and signs a receipt. A person reviews the result.", experiments:"Analysis, verification, repair proposals and release checks are implemented and covered by automated tests. We make no claim about detection rates, exploit success, certification or unrestricted testing.", next:"Detection tests on independent, labelled code; authorised assessments; and an outside security review." },
@@ -26,6 +29,10 @@ export async function generateMetadata({params}:ResearchParams){
   const {locale,project}=await params;
   const node=getEcosystemEntry(project);
   if(!node||!slugs.includes(project as Slug))return {};
+  if(project==="oneyi")return pageMetadata(locale,"/research/oneyi",{
+    en:{title:"OneYi — Autonomous Optimization Intelligence",description:"How OneYi searches thousands of interacting settings with a few measurements, checks every gain on real hardware, and why it refused its two fastest results."},
+    zh:{title:"OneYi — 自主优化智能",description:"了解 OneYi 如何用少量测量搜索数以万计、相互作用的配置，如何在真实硬件上核查每一分增益，以及它为何拒绝了两个最快的结果。"}
+  });
   return pageMetadata(locale,`/research/${project}`,{
     en:{title:`${node.name} Research · OneAI Labs`,description:node.summary.en},
     zh:{title:`${node.name} 研究专题 · OneAI Labs`,description:node.summary.zh}
@@ -36,9 +43,11 @@ export default async function ResearchProjectPage({params}:ResearchParams){
   if(!slugs.includes(project as Slug))notFound();
   const node=getEcosystemEntry(project);
   if(!node)notFound();
-  if(project==="onemind"||project==="onegpu")return <ProductDossier id={project} locale={locale}/>;
+  const trail=<BreadcrumbData locale={locale} trail={[{name:locale==="zh"?"研究":"Research",path:"/research"},{name:node.name,path:`/research/${project}`}]}/>;
+  if(project==="oneyi")return <>{trail}<ProductDossier id="oneyi" locale={locale} figure={<OneYiField locale={locale}/>} context={<OneYiRelation locale={locale}/>}/></>;
+  if(project==="onemind"||project==="onegpu")return <>{trail}<ProductDossier id={project} locale={locale}/></>;
   const content=research.onehack[locale],t=labels[locale];
-  return <main className="v8-research-project">
+  return <div className="v8-research-project">{trail}
     <header className="v8-research-project-hero">
       <p className="v8-research-eyebrow"><FlaskConical size={16} aria-hidden="true"/>{content.eyebrow}</p>
       <span className="v8-research-serial">ONEAI / {t.index}</span>
@@ -60,5 +69,5 @@ export default async function ResearchProjectPage({params}:ResearchParams){
         <Link href={localePath(locale,"/ecosystem")}><GitBranch size={17}/>{t.explore}</Link>
       </div>
     </section>
-  </main>;
+  </div>;
 }

@@ -46,7 +46,7 @@ export async function generateMetadata({params}:PageParams) {
 
 export default async function OneClawPage({params}:PageParams) {
   const {locale}=await params;const t=content[locale];
-  return <main className="v8-research-project">
+  return <div className="v8-research-project">
     <header className="v8-research-project-hero">
       <p className="v8-research-eyebrow"><ShieldCheck size={16} aria-hidden="true"/>{t.eyebrow}</p>
       <h1>{t.title}</h1>
@@ -68,5 +68,5 @@ export default async function OneClawPage({params}:PageParams) {
         <Link href={localePath(locale,"/contact")}>{t.contact}<ArrowUpRight size={17} aria-hidden="true"/></Link>
       </div>
     </section>
-  </main>;
+  </div>;
 }

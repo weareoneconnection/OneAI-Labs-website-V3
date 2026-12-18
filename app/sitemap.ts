@@ -8,7 +8,10 @@ const routes = [
   "/research",
   "/research/onemind",
   "/research/onegpu",
+  "/research/oneyi",
   "/research/onehack",
+  "/research/embodied-intelligence",
+  "/research/evidence",
   "/ecosystem",
   "/core",
   "/forge",
@@ -43,8 +46,9 @@ const routes = [
 
 // Only stamp routes whose source copy was actually reviewed and changed.
 // Never pretend every historical page was refreshed in the current release.
-const UPDATED_ROUTES = new Set(["/", "/platform", "/research", "/field", "/theone"]);
-const VISION_DATE = new Date("2026-12-18T00:00:00.000Z");
+const V10_ROUTES = new Set(["/", "/platform", "/research", "/research/oneyi", "/research/embodied-intelligence", "/research/evidence", "/ecosystem", "/forge", "/ai-recycle", "/video", "/industries", "/products", "/vision", "/contact", "/company"]);
+const UPDATED_ROUTES = new Set(["/field", "/theone"]);
+const V10_DATE = new Date("2026-12-19T00:00:00.000Z");
 const V6_COPY_DATE = new Date("2026-12-12T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -52,13 +56,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     locales.map((locale) => ({
       url: `${site.url}${localePath(locale, route) === "/" ? "" : localePath(locale, route)}`,
       ...(UPDATED_ROUTES.has(route) ? { lastModified: V6_COPY_DATE } : {}),
-      ...(route === "/vision" ? { lastModified: VISION_DATE } : {}),
+      ...(V10_ROUTES.has(route) ? { lastModified: V10_DATE } : {}),
       changeFrequency: "weekly" as const,
       priority: route === "/" ? 1 : 0.7,
       alternates: {
         languages: {
           en: `${site.url}${localePath("en", route) === "/" ? "" : localePath("en", route)}`,
-          "zh-CN": `${site.url}${localePath("zh", route)}`
+          "zh-CN": `${site.url}${localePath("zh", route)}`,
+          "x-default": `${site.url}${localePath("en", route) === "/" ? "" : localePath("en", route)}`
         }
       }
     }))

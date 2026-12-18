@@ -17,6 +17,7 @@
 @import "./v9.css";
 @import "./v92.css";
 @import "./vision.css";
+@import "./v10.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";
@@ -25,6 +26,9 @@
 
 :root {
   color-scheme: dark;
+  /* Small labels on the dark pages use these two; both reach 4.5:1 there. */
+  --color-slate-500: #8291a9;
+  --color-slate-600: #7a8aa2;
 }
 
 * {

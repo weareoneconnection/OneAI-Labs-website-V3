@@ -12,7 +12,9 @@ export function pageMetadata(
   path: string,
   meta: Record<Locale, LocalizedMeta>
 ): Metadata {
-  const { title, description } = meta[locale];
+  // The layout adds the company name, so a title that already ends with it would repeat it.
+  const title = meta[locale].title.replace(/\s*[·|]\s*OneAI Labs$/, "");
+  const { description } = meta[locale];
   const canonical = localePath(locale, path);
   const socialImage = `${site.url}/opengraph-image`;
 
@@ -24,7 +26,8 @@ export function pageMetadata(
       canonical,
       languages: {
         en: localePath("en", path),
-        "zh-CN": localePath("zh", path)
+        "zh-CN": localePath("zh", path),
+        "x-default": localePath("en", path)
       }
     },
     openGraph: {

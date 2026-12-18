@@ -1,9 +1,9 @@
 import type { Locale } from "@/lib/i18n";
 
-/** Copy for the four research product pages. Every statement was checked against the
+/** Copy for the five research product pages and OneForge. Every statement was checked against the
  * project repositories on 18 December 2026. Those repositories are private, so pages
  * must not link to them. A status describes one capability, never a whole product. */
-export type DossierId = "onemind" | "onegpu" | "ai-recycle" | "onehack";
+export type DossierId = "onemind" | "onegpu" | "oneyi" | "ai-recycle" | "onehack" | "oneforge";
 export type Status = "verified" | "implemented" | "research" | "planned" | "long";
 export type Step = { title: string; text: string; tone?: "core" | "check" | "person" };
 export type Dossier = {
@@ -17,7 +17,7 @@ export type Dossier = {
 };
 
 export const statusLabels: Record<Status, Record<Locale, string>> = {
-  verified: { en: "Verified locally", zh: "本机已验证" },
+  verified: { en: "Verified by us", zh: "内部已验证" },
   implemented: { en: "Implemented", zh: "已实现" },
   research: { en: "Research", zh: "研发中" },
   planned: { en: "Planned", zh: "计划中" },
@@ -269,9 +269,243 @@ export const dossiers: Record<DossierId, Record<Locale, Dossier>> = {
       contact: "交流 OneGPU 研究"
     }
   },
+  oneyi: {
+    en: {
+      eyebrow: "Autonomous Optimization Intelligence",
+      title: "Intelligence that learns\nhow to optimize intelligence.",
+      intro: "Fifteen yes-or-no settings make 32,768 combinations, and there may be time to measure two dozen. OneYi decides which ones to try. It learns from each result, and it has to prove that a faster answer is still the right answer.",
+      state: "Research. OneYi runs inside OneGPU today and has not changed any default.",
+      flow: {
+        title: "Every gain has to survive a check",
+        body: "A search starts from a fixed description of the machine, model and workload. Candidates and the current setting are measured in turn, so that a drift in the machine affects both.",
+        steps: [
+          { title: "Declare", text: "Machine, model, workload and budget" },
+          { title: "Propose", text: "The setting most worth measuring", tone: "core" },
+          [{ title: "Measure", text: "Paired runs on real hardware" }, { title: "Compare", text: "Output against a 64-bit reference", tone: "check" }],
+          { title: "Test again", text: "Prompts the search has not seen", tone: "check" },
+          { title: "Approve", text: "A person decides on adoption", tone: "person" }
+        ],
+        note: "A setting that changes the model’s answer is disqualified, however fast it is."
+      },
+      layers: {
+        title: "Where the method could lead",
+        body: "Only the first line has been tried. The others share the same shape of problem: many choices that interact, and costly measurements.",
+        items: [
+          { name: "GPU kernels", text: "Scheduling, precision, cache and tile settings", status: "research" },
+          { name: "Models and training", text: "Architecture choices and training recipes", status: "long" },
+          { name: "Software manufacture", text: "Choosing and combining parts", status: "long" },
+          { name: "Scientific experiments", text: "Deciding which experiment to run next", status: "long" },
+          { name: "Computing and engineering systems", text: "Instruction sets, buildings and energy", status: "long" },
+          { name: "Robots and factories", text: "Processes in the physical world", status: "long" }
+        ]
+      },
+      abilities: {
+        title: "How the search thinks",
+        items: [
+          { name: "A matrix of states", text: "Each setting is written as a row of choices. A move changes one or more of them, so the search walks from state to state.", status: "implemented" },
+          { name: "A smaller space", text: "Impossible and duplicate settings are removed before anything is measured.", status: "implemented" },
+          { name: "Learning from uncertainty", text: "A Gaussian process predicts the cost of untried settings and states how unsure it is.", status: "implemented" },
+          { name: "Explore or exploit", text: "The same estimate balances unknown regions against promising ones.", status: "implemented" },
+          { name: "Several goals", text: "Keeps the best trade-offs between total time, prompt reading, generation and memory. Energy is not measured yet.", status: "implemented" },
+          { name: "A budget that adapts", text: "Unstable timings can earn one more round of tests. No unfavourable sample is dropped.", status: "implemented" },
+          { name: "Interactions between choices", text: "Looks for the few pairs and groups that matter. Earlier versions found very few of them.", status: "research" },
+          { name: "Transfer", text: "A result from one machine can suggest a starting point on another. It must be measured again from the beginning.", status: "research" }
+        ]
+      },
+      evidence: {
+        title: "What the search has found",
+        body: "The most useful results are refusals. All tests were run by the developers, and nobody outside has repeated them.",
+        items: [
+          { result: "9.35% faster, refused", text: "The setting won 11 of 12 paired rounds. Reference timings had drifted by more than the gain and some tokens disagreed, so the check said no." },
+          { result: "73% and 94%", text: "An early version found the exact best of 32,768 synthetic settings in 73% of runs after 12 measurements, and 94% after 24." },
+          { result: "0.64% of interactions", text: "Version 6 recovered almost none of the true interactions, and a simpler method beat it. OneYi 2.0 uses the simple method by default." }
+        ]
+      },
+      limits: {
+        title: "What OneYi does not claim",
+        items: [
+          "It is not shown to be better than standard Bayesian optimisation.",
+          "No result has been confirmed on a second machine or by an outside party.",
+          "It does not change its own objective, budget or permission.",
+          "The name refers to the Book of Changes, whose 64 figures of six lines suggested a way to picture many states. The mathematics is modern, and the classic is not offered as proof of anything."
+        ],
+        next: "Next comes a registered benchmark on twenty families of problems, half of them chosen by others."
+      },
+      contact: "Discuss OneYi research"
+    },
+    zh: {
+      eyebrow: "自主优化智能",
+      title: "让智能学会\n如何优化智能。",
+      intro: "十五个是非选择会组成 32,768 种配置，而时间可能只够测量二十几次。OneYi 决定先试哪一些，从每次结果中学习，并且必须证明：更快的答案仍然是正确的答案。",
+      state: "研发中。OneYi 目前在 OneGPU 内运行，尚未改变任何默认设置",
+      flow: {
+        title: "每一分增益，都要经得起检查",
+        body: "搜索从一份固定的说明开始，写明机器、模型与工作负载。候选与当前设置交替测量，这样机器状态的漂移会同时影响两者。",
+        steps: [
+          { title: "声明", text: "机器、模型、负载与预算" },
+          { title: "提议", text: "最值得测量的配置", tone: "core" },
+          [{ title: "测量", text: "在真实硬件上配对运行" }, { title: "比对", text: "以 64 位参考核对输出", tone: "check" }],
+          { title: "再次测试", text: "使用搜索没有见过的提示词", tone: "check" },
+          { title: "批准", text: "由人决定是否采用", tone: "person" }
+        ],
+        note: "只要配置改变了模型的答案，无论多快都会被取消资格。"
+      },
+      layers: {
+        title: "这套方法可能通向哪里",
+        body: "只有第一行已经尝试过。其余方向具有相同形态的问题：选择很多且相互影响，而测量成本很高。",
+        items: [
+          { name: "GPU 计算核", text: "调度、精度、缓存与分块设置", status: "research" },
+          { name: "模型与训练", text: "架构选择与训练方案", status: "long" },
+          { name: "软件制造", text: "选择并组合部件", status: "long" },
+          { name: "科学实验", text: "决定下一个实验做什么", status: "long" },
+          { name: "计算与工程系统", text: "指令集、建筑与能源", status: "long" },
+          { name: "机器人与工厂", text: "物理世界中的过程", status: "long" }
+        ]
+      },
+      abilities: {
+        title: "搜索如何思考",
+        items: [
+          { name: "状态矩阵", text: "每种配置写成一行选择。一次移动改变其中一项或多项，搜索由此从一个状态走向另一个状态。", status: "implemented" },
+          { name: "更小的空间", text: "在测量之前，先去掉不可能和重复的配置。", status: "implemented" },
+          { name: "从不确定中学习", text: "高斯过程预测尚未尝试的配置，并写明自己有多不确定。", status: "implemented" },
+          { name: "探索或利用", text: "同一份估计用来平衡未知区域与有希望的区域。", status: "implemented" },
+          { name: "多个目标", text: "在总时间、读取提示词、生成与内存之间，保留最好的取舍。能耗尚未测量。", status: "implemented" },
+          { name: "自适应的预算", text: "计时不稳定时，可以增加一轮测试。不利的样本不会被丢弃。", status: "implemented" },
+          { name: "选择之间的相互作用", text: "寻找真正重要的少数组合。早期版本找回的很少。", status: "research" },
+          { name: "迁移", text: "一台机器上的结果可以提示另一台机器的起点，但必须从头重新测量。", status: "research" }
+        ]
+      },
+      evidence: {
+        title: "搜索找到了什么",
+        body: "最有用的结果是那些拒绝。全部测试由开发者运行，尚无外部人员复现。",
+        items: [
+          { result: "快 9.35%，被拒绝", text: "该配置在 12 轮配对测试中胜出 11 轮。参考计时的漂移大于增益，且部分词元不一致，因此检查没有通过。" },
+          { result: "73% 与 94%", text: "早期版本在 32,768 种合成配置中寻找精确最优，12 次测量后的成功率为 73%，24 次后为 94%。" },
+          { result: "0.64% 的相互作用", text: "第 6 版几乎没有找回真实的相互作用，并输给了更简单的方法。OneYi 2.0 默认采用简单方法。" }
+        ]
+      },
+      limits: {
+        title: "OneYi 不作出的主张",
+        items: [
+          "尚未证明它优于标准的贝叶斯优化。",
+          "没有任何结果在第二台机器上得到确认，也没有外部复现。",
+          "它不会改变自己的目标、预算或权限。",
+          "名称取自《易经》。六爻组成的六十四卦，启发了一种描绘众多状态的方式。这里使用的是现代数学，经典并不用来证明任何结论。"
+        ],
+        next: "下一步是一项事先登记的基准测试，包含二十个问题族，其中一半由他人选定。"
+      },
+      contact: "交流 OneYi 研究"
+    }
+  },
+  oneforge: {
+    en: {
+      eyebrow: "Governed Intelligence Capability Manufacturing",
+      title: "Make capability.\nKeep the right to refuse it.",
+      intro: "Training a model is the easy half. OneForge manages everything around it: where the data came from, how the result was tested, who approved it, and how to return to the previous version. Most of its value lies in what it refuses to release.",
+      state: "Operating. Model release and cloud training have been verified. Commercial use has not begun.",
+      flow: {
+        title: "One release path for every kind of capability",
+        body: "A model, an agent and a self-proposed improvement all pass through the same steps. None of them has a shortcut.",
+        steps: [
+          { title: "Version", text: "Data with its full origin" },
+          { title: "Train", text: "Builds a candidate", tone: "core" },
+          { title: "Evaluate", text: "Against the version in use", tone: "check" },
+          { title: "Approve", text: "A second person with separate credentials", tone: "person" },
+          { title: "Release", text: "Shadow, then a small share, then all" },
+          { title: "Roll back", text: "The previous version stays ready", tone: "check" }
+        ],
+        note: "Whoever asks for a release can never approve it. This rule cannot be switched off."
+      },
+      abilities: {
+        title: "Three factories, one set of rules",
+        items: [
+          { name: "Model Factory", text: "Runs data, training, evaluation and release. Proven on one machine and with cloud GPUs.", status: "verified" },
+          { name: "Agent Factory", text: "Versions agents as models are versioned. A coding agent has completed the path in one repository.", status: "implemented" },
+          { name: "Evolution Factory", text: "Turns a real failure into a candidate and tests it. No candidate has yet passed its own gate.", status: "research" },
+          { name: "Independent approval", text: "A second person signs, with credentials the requester does not hold.", status: "verified" },
+          { name: "Controlled release and rollback", text: "Moves traffic in stages and can return to the last good version.", status: "verified" },
+          { name: "Isolated work", text: "Engineering runs apart from production. Stronger isolation still awaits acceptance.", status: "implemented" },
+          { name: "Recovery at scale", text: "Backup and high-availability code exists. A 30-day observation and recovery drill do not.", status: "implemented" },
+          { name: "Many organisations", text: "Enterprise sign-on and tested separation between tenants.", status: "planned" }
+        ]
+      },
+      evidence: {
+        title: "A refusal is a result",
+        body: "The gate is only worth having if it can say no. All of these runs were made and scored by the developers.",
+        items: [
+          { result: "0.5700 against 0.6283", text: "On 27 August 2026 a Qwen3-8B adapter was trained on two cloud GPUs. It scored below the version in use and was refused. Production did not change." },
+          { result: "0.5417 against a gate of 0.6", text: "The best real score so far for a self-proposed improvement. It did not pass." },
+          { result: "0.9857 to 1.0000", text: "An invoice-reading adapter improved on 30 sealed synthetic cases on 10 September 2026. It remains a candidate." }
+        ]
+      },
+      limits: {
+        title: "What OneForge does not claim",
+        items: [
+          "It has not trained a large language model from the beginning.",
+          "Fine-tuning with an adapter is not the same as making a new model.",
+          "A successful training run does not mean that the model improved.",
+          "It cannot widen its own permission or release its own work."
+        ],
+        next: "Next comes a candidate that passes the same gate on tests prepared by someone else."
+      },
+      contact: "Discuss OneForge"
+    },
+    zh: {
+      eyebrow: "受治理的智能能力制造",
+      title: "制造能力，\n也保留拒绝的权利。",
+      intro: "训练模型只是较容易的一半。OneForge 管理围绕训练的一切：数据来自哪里、结果如何测试、由谁批准，以及怎样回到前一版本。它的价值，大多在于它拒绝发布的东西。",
+      state: "运行中。模型发布与云端训练已经验证，尚未开始商业使用",
+      flow: {
+        title: "每一种能力，都走同一条发布路径",
+        body: "模型、智能体与系统自己提出的改进，都要经过同样的步骤，没有任何一种可以走捷径。",
+        steps: [
+          { title: "版本", text: "记录完整来源的数据" },
+          { title: "训练", text: "构建候选", tone: "core" },
+          { title: "评测", text: "与正在使用的版本比较", tone: "check" },
+          { title: "批准", text: "由持独立凭证的第二人签核", tone: "person" },
+          { title: "发布", text: "先影子，再小流量，最后全量" },
+          { title: "回滚", text: "前一版本随时待命", tone: "check" }
+        ],
+        note: "提出发布的人永远不能批准自己的发布，这条规则无法关闭。"
+      },
+      abilities: {
+        title: "三座工厂，一套规则",
+        items: [
+          { name: "模型工厂", text: "管理数据、训练、评测与发布，已在单机与云端 GPU 上验证。", status: "verified" },
+          { name: "智能体工厂", text: "像管理模型一样管理智能体版本。一个编程智能体已在单个代码仓库中走完全程。", status: "implemented" },
+          { name: "进化工厂", text: "把真实失败变成候选并测试。目前还没有候选通过自己的门禁。", status: "research" },
+          { name: "独立批准", text: "由第二人签核，所用凭证不在申请人手中。", status: "verified" },
+          { name: "受控发布与回滚", text: "分阶段切换流量，并能回到上一个正常版本。", status: "verified" },
+          { name: "隔离工作", text: "工程任务与生产环境分开运行，更强的隔离仍待验收。", status: "implemented" },
+          { name: "规模化恢复", text: "已有备份与高可用代码，尚未完成 30 天观测与恢复演练。", status: "implemented" },
+          { name: "服务多个组织", text: "企业登录，以及经过测试的租户隔离。", status: "planned" }
+        ]
+      },
+      evidence: {
+        title: "拒绝，也是一种结果",
+        body: "门禁只有能够说“不”，才有存在的价值。以下运行均由开发者完成并评分。",
+        items: [
+          { result: "0.5700 对 0.6283", text: "2026 年 8 月 27 日，在两块云端 GPU 上训练了一个 Qwen3-8B 适配器。它的得分低于正在使用的版本，因此被拒绝，生产版本没有改变。" },
+          { result: "0.5417，门禁为 0.6", text: "这是系统自行提出的改进目前取得的最好真实成绩，没有通过。" },
+          { result: "0.9857 升至 1.0000", text: "2026 年 9 月 10 日，发票读取适配器在 30 个封存的合成案例上有所提高，目前仍是候选。" }
+        ]
+      },
+      limits: {
+        title: "OneForge 不作出的主张",
+        items: [
+          "它没有从头训练过大型语言模型。",
+          "用适配器微调，不等于制造了新模型。",
+          "训练顺利完成，不代表模型变好。",
+          "它不能扩大自己的权限，也不能发布自己的成果。"
+        ],
+        next: "下一步，是让一个候选在他人准备的测试上通过同一道门禁。"
+      },
+      contact: "交流 OneForge"
+    }
+  },
   "ai-recycle": {
     en: {
-      eyebrow: "Digital asset regeneration",
+      eyebrow: "Digital Asset Regeneration & Autonomous Intelligence Manufacturing",
       title: "Give digital assets\na second life.",
       intro: "Most software is abandoned long before its useful parts wear out. AI Recycle OS studies how to take code, models and data apart, recombine what is still useful, and keep a record of where each part came from.",
       state: "In research & development / reference platform",
@@ -296,6 +530,8 @@ export const dossiers: Record<DossierId, Record<Locale, Dossier>> = {
           { name: "Separate test worker", text: "Runs candidates in an isolated container and signs what it observed.", status: "implemented" },
           { name: "Cross-project recomposition", text: "Finds compatible Python parts in different projects and assembles a new package for review.", status: "research" },
           { name: "Bounded repair", text: "A model may propose a fix after a real failing test. A person sets the files and the number of attempts.", status: "research" },
+          { name: "Knowledge fusion and capability reuse", text: "Carries a useful ability from one asset to another. Design work only.", status: "planned" },
+          { name: "Autonomous software manufacture", text: "Builds, tests and repairs a product without step-by-step direction. People would still approve delivery.", status: "long" },
           { name: "Model regeneration", text: "Tools for screening, combining and distilling models. No real large-model merge has been performed.", status: "research" },
           { name: "OneForge and OneClaw connections", text: "Adapters exist and are off by default.", status: "planned" }
         ]
@@ -322,7 +558,7 @@ export const dossiers: Record<DossierId, Record<Locale, Dossier>> = {
       contact: "Discuss AI Recycle OS"
     },
     zh: {
-      eyebrow: "数字资产再生",
+      eyebrow: "数字资产再生与自主智能制造",
       title: "让数字资产，\n焕发新的生命力。",
       intro: "大多数软件被放弃时，其中有用的部分还远未失去价值。AI Recycle OS 研究如何拆解代码、模型与数据，重组仍然有用的部分，并记录每个部分的来历。",
       state: "正在研发 / 参考平台",
@@ -347,6 +583,8 @@ export const dossiers: Record<DossierId, Record<Locale, Dossier>> = {
           { name: "独立的测试执行者", text: "在隔离容器中运行候选，并对观察到的结果签名。", status: "implemented" },
           { name: "跨项目重组", text: "在不同项目中找到兼容的 Python 部分，组装成新的软件包供审阅。", status: "research" },
           { name: "有界修复", text: "只有出现真实的失败测试后，模型才可以提出修复。可改的文件与次数由人设定。", status: "research" },
+          { name: "知识融合与能力复用", text: "把有用的能力从一项资产带到另一项，目前只有设计。", status: "planned" },
+          { name: "自主软件制造", text: "无须逐步指挥即可构建、测试并修复产品，交付仍由人批准。", status: "long" },
           { name: "模型再生", text: "用于筛查、组合与蒸馏模型的工具，尚未执行过真实的大模型合并。", status: "research" },
           { name: "与 OneForge、OneClaw 的连接", text: "已有适配器，默认关闭。", status: "planned" }
         ]

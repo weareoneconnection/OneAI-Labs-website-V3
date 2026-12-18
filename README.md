@@ -12,10 +12,9 @@ release validation live in [`docs/WEBSITE_OPERATIONS.md`](docs/WEBSITE_OPERATION
 OneAI Labs is a commercial website focused on:
 
 - OneAI Core: AI SaaS Operating Layer
-- V6 homepage: a concise intelligence-infrastructure thesis, interactive four-layer system map and deep-page navigation
 - Seven existing platform responsibilities: Core, Forge, TheOne, OneMission, OneClaw, OneField and Independent Verifier
-- OneMind and OneGPU are research tracks, not additional certified production platform systems
-- Applied businesses: OneAI Construction and OneVideo Studio
+- OneMind, OneGPU, OneYi, AI Recycle OS, OneHack and OneAI Digital Human are research tracks, not additional certified production platform systems
+- Applied businesses: OneAI Construction, OneVideo and OneAI Trading OS (Preview)
 - Conversion: product access, assessment and a bounded 30-day governed agent pilot
 
 ## Quick Start
@@ -64,6 +63,9 @@ editing the scripts.
 | Legal identity and official email | `lib/constants.ts` |
 | Company position and claims boundaries | `docs/COMPANY_REFERENCE.md` |
 | Product ownership, maturity and public links | `data/products.ts` |
+| Systems, maturity, connections, terminology | `data/strategy/registry.ts` |
+| Research records and hypotheses | `data/strategy/evidence.ts` |
+| White paper editions | `data/strategy/publications.ts` |
 | Navigation | `data/nav.ts` |
 | Canonical routes | `app/sitemap.ts` |
 | Compatibility redirects and security headers | `next.config.ts` |
@@ -90,7 +92,13 @@ export const site = {
 ## Route Structure
 
 - `/` - OneAI Labs commercial homepage
-- `/research` - OneMind, independent computing and specialized research with evidence boundaries
+- `/ecosystem` - Intelligence Atlas: operating architecture, strategic architecture and directory
+- `/platform` - Technology architecture
+- `/research` - Research frontiers; OneMind, OneGPU, OneYi, OneHack, embodied intelligence
+- `/research/evidence` - Research Evidence Center
+- `/ai-recycle` - AI Recycle OS research
+- `/vision` - Vision white paper, editions and checksums
+- `/industries` - Industries
 - `/core` - OneAI Core details
 - `/forge` - OneForge capability control plane
 - `/agent-os` - Agent systems overview
@@ -99,7 +107,7 @@ export const site = {
 - `/field` - OneField shared reality layer
 - `/evidence` - Independent evidence and verification
 - `/studio` - OneAI Studio
-- `/video` - OneVideo Studio (AI short-drama OS)
+- `/video` - OneVideo, AI-native cinematic production
 - `/products` - Product matrix
 - `/developers` - API / developer page
 - `/pricing` - Core plans and enterprise pilot entry
@@ -114,11 +122,10 @@ export const site = {
 
 ## Design Direction
 
-- Dark navy / black background
-- Premium gold + electric blue accents
-- SaaS / AI infrastructure style
-- Commercial, clean, credible
-- Light WAOC mention only; ecosystem pages belong on `waoc.io`
+- Editorial and architectural: warm paper, ink and deep navy, with one visual language per research page
+- Shape and text carry status; colour only supports it
+- No invented metrics, customers, product interfaces or concept art presented as results
+- WAOC appears as the ultimate vision in the final homepage chapter, the white paper and the footer
 
 ## Environment Variables
 

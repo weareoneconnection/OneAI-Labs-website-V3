@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { architecturePillars } from "@/data/v6-architecture";
 import { researchEntries, productEntries } from "@/data/ecosystem";
+import { ArchitectureStages } from "@/components/v10/StrategicArchitecture";
+import { GenesisDirections } from "@/components/v10/Genesis";
 import { localePath, type Locale } from "@/lib/i18n";
 
 const labels = {
@@ -15,14 +17,7 @@ const labels = {
     researchSteps: ["Hypothesis", "Prototype", "Evaluation", "Security review", "Controlled validation"],
     researchFoot: "Progress is measured by evidence, not version numbers.", architecture: "Technology architecture",
     product: "PRODUCTS / IN PRACTICE", productTitle: "Intelligence\nyou can explore.", productIntro: "Our products are different expressions of a common ambition. Explore their capabilities individually; availability, maturity and integrations vary by product.",
-    productFeatured: "FEATURED EXPERIENCE", productExplore: "Explore the product", productMore: "MORE WAYS TO BUILD", productNote: "Each product's actual availability and integration status must be verified independently.",
-    productItems: [
-      { title: "TheOne", tag: "AI PRODUCT EXPERIENCE", description: "An intelligence workspace built around user goals, orchestration and governed action.", href: "/theone" },
-      { title: "OneAI Construction", tag: "APPLIED INTELLIGENCE", description: "Domain-focused AI for construction and infrastructure workflows.", href: "/construction" },
-      { title: "OneVideo Studio", tag: "CREATIVE SYSTEMS", description: "Explore AI-assisted video production and creative workflows.", href: "/video" },
-      { title: "OneAI Core", tag: "DEVELOPER PLATFORM", description: "Model access, routing and platform services for builders.", href: "/core" },
-      { title: "OneHack", tag: "SECURITY RESEARCH / AUTHORIZED TESTING", description: "Security analysis and controlled assessment workflows, subject to explicit authorization and verification.", href: "/onehack" }
-    ]
+    productFeatured: "FEATURED EXPERIENCE", productExplore: "Explore the product", productMore: "MORE WAYS TO BUILD", productNote: "Each product's actual availability and integration status must be verified independently."
   },
   zh: {
     tech: "技术 / 系统设计", techTitle: "智能系统，\n边界清晰。", techIntro: "模型只是起点。通过区分能力评测、认知协调、任务执行和独立验证，让技术体系能够被理解、审查与追溯。",
@@ -34,14 +29,7 @@ const labels = {
     researchSteps: ["研究假设", "原型", "评测", "安全审查", "受控验证"],
     researchFoot: "用证据衡量进展，而不是仅看版本数字。", architecture: "探索技术架构",
     product: "产品 / 实际应用", productTitle: "触手可及的\n智能体验。", productIntro: "不同产品承载同一个愿景。逐一了解能力与实际可用范围；各产品的成熟度、部署与集成状态均需独立判断。",
-    productFeatured: "重点体验", productExplore: "探索产品", productMore: "更多智能应用", productNote: "具体产品可用性与系统集成情况以各产品实际验证结果为准。",
-    productItems: [
-      { title: "TheOne", tag: "AI 产品体验", description: "围绕用户目标、任务协调和受治理行动的智能工作空间。", href: "/theone" },
-      { title: "OneAI Construction", tag: "行业应用", description: "服务工程建设与基础设施工作流程的专业 AI。", href: "/construction" },
-      { title: "OneVideo Studio", tag: "创意系统", description: "探索 AI 辅助视频制作与创意生产流程。", href: "/video" },
-      { title: "OneAI Core", tag: "开发者平台", description: "面向开发者的模型访问、路由与平台服务。", href: "/core" },
-      { title: "OneHack", tag: "安全研究 / 授权测试", description: "探索安全分析、受控评估与证据验证流程，所有实际测试均以明确授权为前提。", href: "/onehack" }
-    ]
+    productFeatured: "重点体验", productExplore: "探索产品", productMore: "更多智能应用", productNote: "具体产品可用性与系统集成情况以各产品实际验证结果为准。"
   }
 } as const;
 
@@ -49,7 +37,7 @@ function EditorialIntro({ eyebrow, title, description, kind }: { eyebrow: string
   return <header className={"v7-deep-intro v7-deep-intro-" + kind}>
     <div className="v7-deep-orb" aria-hidden="true" />
     <div className="v7-deep-copy"><p className="v7-deep-eyebrow">{eyebrow}</p><h1>{title.split("\n").map((line, i) => <span key={i}>{line}</span>)}</h1><p className="v7-deep-description">{description}</p></div>
-    <div className="v7-deep-bottom"><span>ONEAI LABS / DIGITAL FLAGSHIP</span><span>V7.0</span></div>
+    <div className="v7-deep-bottom"><span>ONEAI LABS</span></div>
   </header>;
 }
 
@@ -67,6 +55,7 @@ export function TechnologyEditorial({ locale }: { locale: Locale }) {
         </article>)}
       </div>
     </section>
+    <div className={`x-page x-${locale}`}><ArchitectureStages locale={locale} /><GenesisDirections locale={locale} /></div>
     <section className="v7-principle"><p className="v7-deep-eyebrow">{t.techPrinciple}</p><blockquote>{t.techQuote}</blockquote><p>{t.techNote}</p><div className="v7-deep-actions"><Link href={localePath(locale, "/products")}>{t.products}<ArrowUpRight size={19}/></Link><Link href={localePath(locale, "/evidence")}>{t.evidence}<ArrowRight size={19}/></Link></div></section>
   </div>;
 }
@@ -76,9 +65,10 @@ export function ResearchEditorial({ locale }: { locale: Locale }) {
   return <div className="v7-deep-page">
     <EditorialIntro eyebrow={t.research} title={t.researchTitle} description={t.researchIntro} kind="research" />
     <section className="v7-research-index" aria-labelledby="v7-research-index-heading">
-      <p className="v7-deep-eyebrow">{t.researchIndex} / 01—04</p>
+      <p className="v7-deep-eyebrow">{t.researchIndex} / {String(researchEntries.length).padStart(2, "0")}</p>
       <h2 id="v7-research-index-heading">{t.researchIndex}</h2>
       <Link className="vision-entry" href={localePath(locale, "/vision")}><strong>{locale === "zh" ? "OneAI Labs Ω 愿景白皮书" : "OneAI Labs Ω, the vision white paper"}</strong><span>{locale === "zh" ? "研究纲领与十个研究问题" : "The research programme and its ten questions"}<ArrowUpRight size={17} aria-hidden="true"/></span></Link>
+      <Link className="vision-entry" href={localePath(locale, "/research/evidence")}><strong>{locale === "zh" ? "研究证据中心" : "Research evidence center"}</strong><span>{locale === "zh" ? "方法、基线、限制与负面结果" : "Methods, baselines, limits and negative results"}<ArrowUpRight size={17} aria-hidden="true"/></span></Link>
       {researchEntries.map((track,i)=><article className="v7-research-entry" key={track.id}>
         <span className="v7-research-number">0{i+1}</span>
         <div><h3><Link className="v8-research-title-link" href={localePath(locale,track.researchHref ?? track.href)}>{track.name}<ArrowUpRight size={20} aria-hidden="true"/></Link></h3><p>{track.summary[locale]}</p></div>

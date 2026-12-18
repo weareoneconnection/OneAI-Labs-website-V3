@@ -1,4 +1,6 @@
 import { ProductDossier } from "@/components/products/ProductDossier";
+import { GenesisDirections, ManufacturingTerms, TargetLoop } from "@/components/v10/Genesis";
+import { BreadcrumbData } from "@/components/v10/Marks";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageParams) {
@@ -11,5 +13,10 @@ export async function generateMetadata({ params }: PageParams) {
 
 export default async function AIRecyclePage({ params }: PageParams) {
   const { locale } = await params;
-  return <ProductDossier id="ai-recycle" locale={locale} />;
+  return <>
+    <BreadcrumbData locale={locale} trail={[{ name: "AI Recycle OS", path: "/ai-recycle" }]} />
+    <ProductDossier id="ai-recycle" locale={locale} context={<div className={`x-page x-${locale}`}>
+      <GenesisDirections locale={locale} focus="software" /><TargetLoop locale={locale} /><ManufacturingTerms locale={locale} />
+    </div>} />
+  </>;
 }

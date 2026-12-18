@@ -9,11 +9,11 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "Evidence · What OneAI Labs Can Show, Not Just Claim",
+    title: "Evidence & Verification",
     description: "How OneAI Labs separates durable execution, independent verification, shared evidence and controlled evolution — with an honest OneForge control-plane snapshot."
   },
   zh: {
-    title: "证据 · OneAI Labs 能出示的东西，而不只是声称",
+    title: "证据与验证",
     description: "OneAI Labs 如何分离持久执行、独立验证、共享证据与受控进化，并提供诚实的 OneForge 控制平面快照。"
   }
 };
@@ -221,10 +221,10 @@ export default async function EvidencePage({ params }: PageParams) {
             <p className="mt-5 text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">{t.record.body}</p>
           </div>
 
-          <div className="mt-10 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-6 sm:p-7">
+          <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="min-w-0 rounded-3xl border border-white/10 bg-slate-950/60 p-6 sm:p-7">
               <p className="font-mono-accent text-xs uppercase tracking-[0.18em] text-slate-500">{t.record.runId}</p>
-              <div className="mt-5 flex items-center justify-between gap-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-oneai-gold">{t.record.candidateLabel}</p>
                   <p className="mt-1 text-2xl font-semibold text-white">{t.record.candidateScore}</p>
@@ -244,14 +244,14 @@ export default async function EvidencePage({ params }: PageParams) {
               <p className="mt-6 text-lg font-semibold text-white">{t.record.punch}</p>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-6 sm:p-7">
+            <div className="min-w-0 rounded-3xl border border-white/10 bg-slate-950/40 p-6 sm:p-7">
               <p className="font-mono-accent text-xs uppercase tracking-[0.18em] text-slate-500">Execution log</p>
               <div className="mt-4 space-y-2">
                 {t.record.log.map((row) => (
-                  <div key={row.time} className="flex items-center gap-3 border-b border-white/5 pb-2 font-mono-accent text-xs last:border-0">
+                  <div key={row.time} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-white/5 pb-2 font-mono-accent text-xs last:border-0">
                     <span className="text-slate-600">{row.time}</span>
                     <span className="text-slate-400">{row.event}</span>
-                    <span className="flex-1 truncate text-slate-300">{row.detail}</span>
+                    <span className="min-w-0 flex-1 text-slate-300">{row.detail}</span>
                     <span className={`shrink-0 font-semibold ${logStyle[row.status]}`}>{row.status.toUpperCase()}</span>
                   </div>
                 ))}

@@ -4,6 +4,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Navbar } from "@/components/layout/Navbar";
+import { ScrollFocus } from "@/components/layout/ScrollFocus";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/constants";
 import { htmlLang, isLocale, locales, type Locale } from "@/lib/i18n";
@@ -47,14 +48,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       template: "%s | OneAI Labs"
     },
     description: rootDescription[locale],
-    keywords: ["OneAI Labs", "Governed AI", "AI SaaS", "AI Agent Systems", "OneAI Core", "OneForge", "TheOne", "OneMission", "OneClaw", "OneField", "OneMind research", "OneGPU research", "AI operating platform", "durable missions", "independent verification", "enterprise AI", "AI agents", "OneVideo Studio", "Construction AI"],
+    keywords: ["OneAI Labs", "Governed AI", "AI SaaS", "AI Agent Systems", "OneAI Core", "OneForge", "TheOne", "OneMission", "OneClaw", "OneField", "OneMind research", "OneGPU research", "AI operating platform", "durable missions", "independent verification", "enterprise AI", "AI agents", "OneVideo", "OneYi", "Embodied intelligence", "Construction AI"],
     metadataBase: new URL(site.url),
     verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
       ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
       : undefined,
     alternates: {
       canonical: locale === "zh" ? "/zh" : "/",
-      languages: { en: "/", "zh-CN": "/zh" }
+      languages: { en: "/", "zh-CN": "/zh", "x-default": "/" }
     },
     openGraph: {
       title: "OneAI Labs",
@@ -130,6 +131,7 @@ export default async function RootLayout({
         />
         <Navbar locale={locale} />
         <main>{children}</main>
+        <ScrollFocus />
         <Footer locale={locale} />
         {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>

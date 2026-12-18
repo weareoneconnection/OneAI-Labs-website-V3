@@ -37,7 +37,7 @@ test("Architecture and research sources retain truthful status boundaries", () =
   assert.match(deep, /architecturePillars/);
   assert.match(deep, /researchEntries/);
   assert.match(deep, /boundary\[locale\]/);
-  assert.match(deep, /OneAI Construction/);
+  assert.match(read("data/ecosystem.ts"), /name:"OneAI Construction"/);
 });
 
 test("Six navigation destinations retain essential routes and internationalization", () => {
@@ -119,7 +119,8 @@ test("V7.3 OneHack is discoverable, bilingual, and bounded to authorized securit
   assert.match(page, /never chooses its own targets/);
   assert.match(page, /授权边界/);
   assert.match(page, /pageMetadata/);
-  assert.match(products, /OneHack/);
+  assert.match(products, /productEntries/);
+  assert.match(read("data/ecosystem.ts"), /name:"OneHack"/);
   assert.match(nav, /"\/onehack"/);
   assert.match(sitemap, /"\/onehack"/);
   assert.match(read("app/globals.css"), /dossier\.css/);
@@ -149,7 +150,7 @@ test("V8 is a single-source registry with explicit independent research boundari
   const deep=read("components/v7/EditorialPages.tsx");
   assert.match(data, /verifiedIntegrationEdges/);
   assert.match(data, /verifiedIntegrationEdges:[^=]+ = \[\]/);
-  for (const name of ["OneAI Core","OneForge","TheOne","OneMission","OneClaw","OneField","OneVideo Studio","OneHack","AI Recycle OS","OneMind","OneGPU"]) assert.ok(data.includes(name), name);
+  for (const name of ["OneAI Core","OneForge","TheOne","OneMission","OneClaw","OneField","OneVideo","OneYi","OneHack","AI Recycle OS","OneMind","OneGPU"]) assert.ok(data.includes(name), name);
   assert.match(data, /Not integrated into TheOne or OneForge/);
   assert.match(data, /Static cleanup is not autonomous AI repair/);
   assert.match(main, /LivingEcosystem/);
@@ -389,7 +390,7 @@ test("V9.2 replaces existing 03 surfaces with reusable product showcase",()=>{co
 test("Research product pages keep the two languages in step and state their limits",async()=>{
  const {dossiers}=await import("../data/dossiers.ts");
  const shape=(value)=>Array.isArray(value)?value.map(shape):value&&typeof value==="object"?Object.fromEntries(Object.entries(value).map(([key,item])=>[key,["status","tone"].includes(key)?item:shape(item)])):typeof value;
- assert.deepEqual(Object.keys(dossiers),["onemind","onegpu","ai-recycle","onehack"]);
+ assert.deepEqual(Object.keys(dossiers),["onemind","onegpu","oneyi","oneforge","ai-recycle","onehack"]);
  for(const [id,copy] of Object.entries(dossiers)){
   assert.deepEqual(shape(copy.en),shape(copy.zh),id);
   for(const locale of ["en","zh"]) assert.ok(copy[locale].limits.items.length>=4,id);

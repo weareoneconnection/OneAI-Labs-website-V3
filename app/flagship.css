@@ -22,7 +22,7 @@
   --oa-accent: #00d6f5;
   --oa-structure: #3f7bd8;
   --oa-dim: #6f7d8b;
-  --oa-dimmer: #55626e;
+  --oa-dimmer: #8592a0;
 }
 
 /* ---------------------------------------------------------------- motion */
@@ -303,6 +303,7 @@
 .oa-forge-bar em { justify-self: end; color: var(--oa-dim); font-style: normal; }
 
 .oa-forge-grid { display: grid; grid-template-columns: 1.45fr 0.55fr; }
+.oa-forge-main, .oa-forge-side { min-width: 0; }
 .oa-forge-main { padding: 27px; border-right: 1px solid var(--oa-line); }
 
 .oa-forge-title {
@@ -460,7 +461,8 @@
   .oa-node { font-size: 7px; }
   .oa-mission-footer { display: none; }
 
-  .oa-scores { grid-template-columns: 1fr 1fr; }
+  .oa-scores { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .oa-score strong { font-size: 34px; }
   .oa-score-vs { display: none; }
   .oa-gate { grid-column: 1 / -1; min-height: 120px; }
   .oa-forge-main { padding: 14px; }

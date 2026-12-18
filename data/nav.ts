@@ -36,6 +36,7 @@ export const navEntries: NavEntry[] = [
   { label: { en: "Developers", zh: "开发者" }, href: "/developers" },
   { label: { en: "Company", zh: "公司" }, items: [
     { label: { en: "Our story", zh: "关于我们" }, href: "/company" },
+    { label: { en: "Vision white paper", zh: "愿景白皮书" }, href: "/vision", hint: { en: "OneAI Labs Ω, version 3.0", zh: "OneAI Labs Ω，3.0 版" } },
     { label: { en: "Trust", zh: "可信与安全" }, href: "/trust" },
     { label: { en: "Careers", zh: "加入我们" }, href: "/careers" },
     { label: { en: "Contact", zh: "联系我们" }, href: "/contact" }

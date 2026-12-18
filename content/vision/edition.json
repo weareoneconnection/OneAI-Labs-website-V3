@@ -1,0 +1,30 @@
+{
+  "version": "3.0",
+  "date": "2026-12-18",
+  "en": {
+    "title": "OneAI Labs Ω",
+    "subtitle": "The Foundational Architecture of Future Intelligence",
+    "kind": "Ultimate Vision White Paper",
+    "line": "Beyond Intelligence. Toward Connected Civilization.",
+    "dateLabel": "18 December 2026",
+    "file": "oneai-labs-vision-v3.0-en.pdf",
+    "manifesto": [
+      "Think. Compute. Create. Act. Evolve. Connect.",
+      "From models to intelligence.\nFrom software to autonomous creation.\nFrom computing machines to intelligence machines.\nFrom digital intelligence to physical intelligence.\nFrom individual capabilities to connected systems.\nFrom isolated knowledge to shared understanding.",
+      "Beyond intelligence. Toward connected civilization."
+    ]
+  },
+  "zh": {
+    "title": "OneAI Labs Ω",
+    "subtitle": "未来智能的基础架构",
+    "kind": "终极愿景白皮书",
+    "line": "超越智能，走向连接的文明。",
+    "dateLabel": "2026 年 12 月 18 日",
+    "file": "oneai-labs-vision-v3.0-zh.pdf",
+    "manifesto": [
+      "思考。计算。创造。行动。进化。连接。",
+      "从模型到智能。\n从软件到自主创造。\n从计算机器到智能机器。\n从数字智能到物理智能。\n从单项能力到连接的系统。\n从孤立的知识到共享的理解。",
+      "超越智能，走向连接的文明。"
+    ]
+  }
+}

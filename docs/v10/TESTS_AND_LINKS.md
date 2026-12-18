@@ -5,8 +5,8 @@
 | 检查 | 结果 |
 | --- | --- |
 | `npm run typecheck` | 通过 |
-| `npm run lint` | 0 个错误，15 个原有警告 |
-| `npm run test:content` | 47 项通过，其中 11 项为新增 |
+| `npm run lint` | 0 个错误，17 个警告，均来自白皮书制作脚本 |
+| `npm run test:content` | 54 项通过，其中 11 项为 V10 新增 |
 | `npm run build` | 通过 |
 | `npm audit --omit=dev` | 0 个漏洞 |
 | `git diff --check` | 通过 |

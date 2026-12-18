@@ -1,0 +1,32 @@
+{
+  "version": "4.0",
+  "date": "2026-12-19",
+  "en": {
+    "title": "OneAI Labs Ω",
+    "subtitle": "The Foundational Architecture of Autonomous Intelligence",
+    "kind": "Ultimate Vision White Paper",
+    "line": "Beyond Intelligence. Toward Connected Civilization.",
+    "dateLabel": "19 December 2026",
+    "file": "OneAI-Labs-Omega-Vision-White-Paper-V4.0-EN.pdf",
+    "manifesto": [
+      "Think. Compute. Create. Act. Evolve. Connect.",
+      "From models to intelligence.\nFrom software to autonomous creation.\nFrom computing machines to intelligence machines.\nFrom digital intelligence to physical intelligence.\nFrom isolated knowledge to shared understanding.",
+      "OneAI Labs creates and advances intelligence.\nWAOC envisions a more connected civilization.",
+      "Beyond Intelligence. Toward Connected Civilization."
+    ]
+  },
+  "zh": {
+    "title": "OneAI Labs Ω",
+    "subtitle": "自主智能的基础架构",
+    "kind": "终极愿景白皮书",
+    "line": "超越智能，走向连接的文明。",
+    "dateLabel": "2026 年 12 月 19 日",
+    "file": "OneAI-Labs-Omega-Vision-White-Paper-V4.0-CN.pdf",
+    "manifesto": [
+      "思考。计算。创造。行动。进化。连接。",
+      "从模型到智能。\n从软件到自主创造。\n从计算机器到智能机器。\n从数字智能到物理智能。\n从孤立的知识到共享的理解。",
+      "OneAI Labs 创造并推进智能。\nWAOC 展望一个更加连接的文明。",
+      "超越智能，走向连接的文明。"
+    ]
+  }
+}

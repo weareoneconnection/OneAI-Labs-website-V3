@@ -1,0 +1,233 @@
+{
+ "1": {
+  "h": 600,
+  "dark": true,
+  "kind": "c",
+  "en": "Omega. From one origin, many strands of intelligence turn together and open again.",
+  "zh": "Omega。许多智能之线自同一起源出发，共同回转，再次展开。"
+ },
+ "2": {
+  "h": 578,
+  "dark": false,
+  "kind": "s",
+  "en": "The landscape as a set of questions: what has been reported, what remains open, and the gap they share.",
+  "zh": "以问题呈现的全球图景：已经报告的进展、尚未解决的问题，以及它们共同的缺口。"
+ },
+ "3": {
+  "h": 674,
+  "dark": false,
+  "kind": "s",
+  "en": "Autonomous Intelligence Genesis: people supply purpose and judgement, a governed whole creates, and verification stands outside. H1 to H5 mark where each hypothesis applies.",
+  "zh": "自主智能创生：人提供目的与判断，受治理的整体进行创造，验证位于其外。H1 至 H5 标出各假设所对应的位置。"
+ },
+ "4": {
+  "h": 600,
+  "dark": false,
+  "kind": "s",
+  "en": "Six dimensions of intelligence, what they supply to one another and the limits they share.",
+  "zh": "智能的六个维度、彼此提供的支持，以及共同的限度。"
+ },
+ "5": {
+  "h": 640,
+  "dark": false,
+  "kind": "s",
+  "en": "Universal intelligence infrastructure: four layers and one boundary. The diagram shows responsibilities. Figure 6 shows which connections exist.",
+  "zh": "通用智能基础设施：四层与一道边界。本图表示职责；哪些连接已经存在，见图 6。"
+ },
+ "6": {
+  "h": 602,
+  "dark": false,
+  "kind": "s",
+  "en": "Connections found in review, left, and the target architecture, right. Line style records maturity.",
+  "zh": "审阅所见的连接（左）与目标架构（右）。线型表示成熟度。"
+ },
+ "7": {
+  "h": 624,
+  "dark": false,
+  "kind": "s",
+  "en": "What each engine gives the others, with the state of each exchange.",
+  "zh": "六大引擎彼此给予什么，以及每种交换的状态。"
+ },
+ "8": {
+  "h": 520,
+  "dark": false,
+  "kind": "s",
+  "en": "OneMind turns a request into a proposal. The authority to act lies outside it, and claims are graded by evidence.",
+  "zh": "OneMind 把请求变成方案。行动权限在它之外，主张按证据分级。"
+ },
+ "9": {
+  "h": 500,
+  "dark": false,
+  "kind": "s",
+  "en": "OneField: the four parts of a remembered item, and the states through which knowledge is meant to pass.",
+  "zh": "OneField：被记住的条目的四个部分，以及知识应当经历的各个状态。"
+ },
+ "10": {
+  "h": 560,
+  "dark": false,
+  "kind": "s",
+  "en": "TheOne as an intelligence operating system: goals, authority and continuity inside; verification outside.",
+  "zh": "作为智能操作系统的 TheOne：目标、权限与连续性在内，验证在外。"
+ },
+ "11": {
+  "h": 494,
+  "dark": false,
+  "kind": "s",
+  "en": "OneGPU: one description, several targets, and a reference that decides which is right.",
+  "zh": "OneGPU：一份描述，多种目标，以及判定对错的参考实现。"
+ },
+ "12": {
+  "h": 560,
+  "dark": false,
+  "kind": "s",
+  "en": "OneYi as a search through a binary state space, ending at a gate that can refuse a faster candidate.",
+  "zh": "OneYi 在二进制状态空间中搜索，终点是一道可以拒绝更快候选的门禁。"
+ },
+ "13": {
+  "h": 478,
+  "dark": false,
+  "kind": "s",
+  "en": "From a software engine to OneChip: a route of co-design, with most of its length unproved.",
+  "zh": "从软件引擎到 OneChip：一条协同设计的路线，其中大部分尚未得到证明。"
+ },
+ "14": {
+  "h": 640,
+  "dark": false,
+  "kind": "c",
+  "en": "OneComputer Ω, seven layers from the human interface to the chip. No product or prototype exists.",
+  "zh": "OneComputer Ω：从人机界面到芯片的七个层次。没有产品，也没有原型。"
+ },
+ "15": {
+  "h": 476,
+  "dark": false,
+  "kind": "s",
+  "en": "AI Recycle OS: assets are taken apart, checked for rights and compatibility, recombined, tested and returned with a passport.",
+  "zh": "AI Recycle OS：资产经拆解、权利与兼容性核查、重组和测试，带着护照回到资产库。"
+ },
+ "16": {
+  "h": 540,
+  "dark": false,
+  "kind": "d",
+  "en": "OneForge: the governance path of a capability, and a recorded run that it refused.",
+  "zh": "OneForge：一项能力的治理路径，以及一次被它拒绝的运行记录。"
+ },
+ "17": {
+  "h": 594,
+  "dark": false,
+  "kind": "s",
+  "en": "Model Genesis: seven kinds of combination that should not be confused, and the path by which a new model is made and judged.",
+  "zh": "模型创生：不应混淆的七种结合方式，以及一个新模型被制造与评判的路径。"
+ },
+ "18": {
+  "h": 590,
+  "dark": false,
+  "kind": "s",
+  "en": "The Generation Test. Two systems and a control face the same frozen tasks at the same budget.",
+  "zh": "创生检验：两个系统与一个对照组，以相同预算面对同样的冻结任务。"
+ },
+ "19": {
+  "h": 694,
+  "dark": false,
+  "kind": "s",
+  "en": "The autonomous intelligence manufacturing loop in twelve steps, as a target.",
+  "zh": "自主智能制造闭环的十二个步骤（目标）。"
+ },
+ "20": {
+  "h": 600,
+  "dark": false,
+  "kind": "s",
+  "en": "The governed evolution loop and the conjecture that verification bounds it.",
+  "zh": "受治理的进化闭环，以及“验证为其设限”的猜想。"
+ },
+ "21": {
+  "h": 514,
+  "dark": false,
+  "kind": "s",
+  "en": "From digital to physical intelligence in six levels, ordered by consequence.",
+  "zh": "从数字智能到物理智能的六个层级，按后果排序。"
+ },
+ "22": {
+  "h": 590,
+  "dark": false,
+  "kind": "c",
+  "en": "OneRobot Ω: cognition, control and protection as three separate systems. Future research concept.",
+  "zh": "OneRobot Ω：认知、控制与保护是三个独立的系统。未来研究概念。"
+ },
+ "23": {
+  "h": 500,
+  "dark": false,
+  "kind": "c",
+  "en": "OneFactory Ω: from need to product record, with a twin that carries evidence. Future research concept.",
+  "zh": "OneFactory Ω：从需要到产品记录，由承载证据的孪生贯穿。未来研究概念。"
+ },
+ "24": {
+  "h": 530,
+  "dark": false,
+  "kind": "c",
+  "en": "The digital–physical loop. Future research concept.",
+  "zh": "数字—物理闭环。未来研究概念。"
+ },
+ "25": {
+  "h": 564,
+  "dark": false,
+  "kind": "s",
+  "en": "Three industries on one shared foundation, each judged by someone no software can persuade.",
+  "zh": "同一共享基础上的三个行业，各有一位任何软件都无法说服的裁判。"
+ },
+ "26": {
+  "h": 530,
+  "dark": false,
+  "kind": "s",
+  "en": "One Core. Infinite Industries. The strategy on three axes.",
+  "zh": "One Core. Infinite Industries. 沿三个维度展开的战略。"
+ },
+ "27": {
+  "h": 560,
+  "dark": false,
+  "kind": "s",
+  "en": "The intended flow of evidence, and the ladder of independence on which it stands.",
+  "zh": "证据的预定流向，以及它所依托的独立性阶梯。"
+ },
+ "28": {
+  "h": 560,
+  "dark": false,
+  "kind": "s",
+  "en": "Human authorisation and the independent safety boundary.",
+  "zh": "人类授权与独立安全边界。"
+ },
+ "29": {
+  "h": 496,
+  "dark": false,
+  "kind": "s",
+  "en": "The autonomy ceiling: permitted autonomy depends on the action and not on the sophistication of the actor.",
+  "zh": "自主权上限：可授予的自主权取决于行动，而不取决于行动者有多高明。"
+ },
+ "30": {
+  "h": 540,
+  "dark": false,
+  "kind": "s",
+  "en": "Three tiers of the ecosystem and the cycle that returns value to research.",
+  "zh": "生态的三个层级，以及让价值回到研究的循环。"
+ },
+ "31": {
+  "h": 566,
+  "dark": false,
+  "kind": "s",
+  "en": "Eight stages toward Omega as a graph of dependencies.",
+  "zh": "以依赖关系呈现的通往 Ω 的八个阶段。"
+ },
+ "32": {
+  "h": 516,
+  "dark": true,
+  "kind": "c",
+  "en": "Two questions: OneAI Labs and We Are One Connection.",
+  "zh": "两个问题：OneAI Labs 与 We Are One Connection。"
+ },
+ "33": {
+  "h": 640,
+  "dark": true,
+  "kind": "c",
+  "en": "Ω, connected civilization. A vision and not a system.",
+  "zh": "Ω，连接的文明。它是愿景，不是系统。"
+ }
+}

@@ -1,0 +1,13 @@
+/* Adjustments for the longer contents of V4.0. Loaded after print.css, for this edition only. */
+.toc:not(.figs) h2.t{font-size:21pt;margin-bottom:2mm}
+.toc:not(.figs) .pt{margin:2.2mm 0 .3mm;font-size:8pt}
+.toc:not(.figs) .row{font-size:8.5pt;line-height:1.18;padding:.3mm 0}
+.toc.figs h2.t{font-size:21pt;margin-bottom:3mm}
+.toc.figs .row{font-size:8.1pt;line-height:1.3;padding:.5mm 0}
+body.zh .toc.figs .row{font-size:8.6pt;padding:.95mm 0}
+/* A sentence-long last line should not open a page of its own. */
+#appb>p{font-size:9.6pt;line-height:1.45}
+#appb .rq{margin-bottom:5.2mm}
+body.zh #appc td{padding-top:1.35mm;padding-bottom:1.35mm}
+body.en #appf table{font-size:8.1pt;line-height:1.36}
+body.en #appf td{padding-top:1.05mm;padding-bottom:1.05mm}

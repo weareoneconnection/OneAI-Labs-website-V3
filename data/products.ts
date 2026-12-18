@@ -144,9 +144,9 @@ export const products: Record<Locale, Product[]> = {
       icon: Boxes
     },
     {
-      name: "OneVideo Studio",
-      tagline: "AI Short-Drama Operating System",
-      description: "Turn one sentence into a scripted, voiced and publishable short drama.",
+      name: "OneVideo",
+      tagline: "AI-Native Cinematic Production Platform",
+      description: "Scripts, shots, voices and edits in one production system. Short drama is the first finished format.",
       href: "https://www.onevideo.studio/",
       poweredBy: "Drama beat engine + native-voice pipeline",
       stage: "Beta",
@@ -297,9 +297,9 @@ export const products: Record<Locale, Product[]> = {
       icon: Boxes
     },
     {
-      name: "OneVideo Studio",
-      tagline: "AI 短剧操作系统",
-      description: "一句话变成有剧本、有配音、可直接发布的短剧。",
+      name: "OneVideo",
+      tagline: "AI 原生影视制作平台",
+      description: "把剧本、镜头、声音与剪辑放进同一套制作系统，短剧是首个能够完成的形式。",
       href: "https://www.onevideo.studio/",
       poweredBy: "剧情节拍引擎 + 原声演出管线",
       stage: "Beta",

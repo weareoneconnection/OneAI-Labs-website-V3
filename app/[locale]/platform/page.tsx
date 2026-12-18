@@ -1,4 +1,5 @@
 import { TechnologyEditorial } from "@/components/v7/EditorialPages";
+import { BreadcrumbData } from "@/components/v10/Marks";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 export async function generateMetadata({ params }: PageParams) {
   const { locale } = await params;
@@ -9,5 +10,5 @@ export async function generateMetadata({ params }: PageParams) {
 }
 export default async function PlatformPage({ params }: PageParams) {
   const { locale } = await params;
-  return <TechnologyEditorial locale={locale} />;
+  return <><BreadcrumbData locale={locale} trail={[{ name: locale === "zh" ? "技术架构" : "Architecture", path: "/platform" }]} /><TechnologyEditorial locale={locale} /></>;
 }

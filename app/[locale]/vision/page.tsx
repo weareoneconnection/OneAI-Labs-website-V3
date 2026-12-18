@@ -1,3 +1,4 @@
+import { BreadcrumbData } from "@/components/v10/Marks";
 import { VisionPaper } from "@/components/vision/VisionPaper";
 import { site } from "@/lib/constants";
 import { localePath } from "@/lib/i18n";
@@ -37,6 +38,7 @@ export default async function VisionPage({ params }: PageParams) {
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <BreadcrumbData locale={locale} trail={[{ name: meta[locale].title, path: "/vision" }]} />
     <VisionPaper locale={locale} />
   </>;
 }

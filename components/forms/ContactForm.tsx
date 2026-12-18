@@ -99,6 +99,19 @@ const content = {
   }
 } as const;
 
+/** Research and partnership enquiries ask a different first question, and no workflow stage. */
+const topics = {
+  research: {
+    en: { label: "What you would like to do", options: ["Replicate or check a published result", "Discuss a method or hypothesis", "Offer a benchmark, data or hardware", "Work with us on a study", "Something else"], message: "Your question", placeholder: "Which project or record is it about? What would you like to check, and what would you need from us?" },
+    zh: { label: "你想做什么", options: ["复现或核查一项已公布的结果", "讨论方法或假设", "提供基准、数据或硬件", "与我们共同开展研究", "其他"], message: "你的问题", placeholder: "涉及哪个项目或哪条记录？你想核查什么，需要我们提供什么？" }
+  },
+  partner: {
+    en: { label: "What brings you here", options: ["An industry we could serve together", "An institution or public body", "Investment", "Technology or manufacturing", "Something else"], message: "What you have in mind", placeholder: "What are you responsible for, and what would you want to see proven first?" },
+    zh: { label: "你的来意", options: ["希望共同服务某个产业", "机构或公共部门", "投资", "技术或制造", "其他"], message: "你的想法", placeholder: "你负责什么？希望先看到什么得到证明？" }
+  }
+} as const;
+const subjects: Record<string, string> = { pilot: "New OneAI Labs pilot assessment", research: "New OneAI Labs research enquiry", partner: "New OneAI Labs partnership enquiry" };
+
 const inputClass =
   "mt-3 w-full rounded-2xl border border-white/10 bg-oneai-bg px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-oneai-cyan";
 
@@ -108,6 +121,10 @@ export function ContactForm({ locale, initialIntent = "general" }: { locale: Loc
   const [status, setStatus] = useState<Status>("idle");
   const started = useRef(false);
   const t = content[locale];
+  const topic = initialIntent === "research" || initialIntent === "partner" ? topics[initialIntent][locale] : null;
+  const fields = topic
+    ? t.fields.filter((field) => field.name !== "stage" && field.name !== "industry").map((field) => field.name === "need" ? { ...field, label: topic.label, options: topic.options } : field)
+    : t.fields;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -190,7 +207,7 @@ export function ContactForm({ locale, initialIntent = "general" }: { locale: Loc
         </div>
       ) : null}
       <div className="grid gap-6 md:grid-cols-2">
-        {t.fields.map((field) => {
+        {fields.map((field) => {
           const options = "options" in field ? field.options : undefined;
           return (
             <div key={field.name} className={options ? "md:col-span-2" : undefined}>
@@ -225,14 +242,14 @@ export function ContactForm({ locale, initialIntent = "general" }: { locale: Loc
 
       <div className="mt-6">
         <label htmlFor="message" className="block text-sm font-semibold text-white">
-          {t.message}
+          {topic?.message ?? t.message}
         </label>
         <textarea
           id="message"
           name="message"
           required
           rows={6}
-          placeholder={t.messagePlaceholder}
+          placeholder={topic?.placeholder ?? t.messagePlaceholder}
           className={inputClass}
         />
       </div>
@@ -249,7 +266,7 @@ export function ContactForm({ locale, initialIntent = "general" }: { locale: Loc
       </div>
 
       <input type="hidden" name="intent" value={initialIntent} />
-      <input type="hidden" name="_subject" value={initialIntent === "pilot" ? "New OneAI Labs pilot assessment" : "New OneAI Labs enquiry"} />
+      <input type="hidden" name="_subject" value={subjects[initialIntent] ?? "New OneAI Labs enquiry"} />
       <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
 
       <label className="mt-6 flex items-start gap-3 text-sm leading-6 text-slate-400">

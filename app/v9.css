@@ -106,3 +106,7 @@
 @media(hover:hover) and (pointer:fine){.v9-rail-card:hover .v9-signature{transform:translateY(-5px) scale(1.055)}}
 @media(max-width:700px){.v9-rail-card{flex-basis:min(82vw,320px);min-height:420px}.v9-rail-card-content{min-height:420px;padding:22px}.v9-key-hint{display:none}.v9-card-rail.v9-project-grid{padding-inline:1.4rem;scroll-padding-inline:1.4rem}}
 @media(prefers-reduced-motion:reduce){.v9-signature{transition:none!important;transform:none!important}}
+
+.v9-rail-card[data-project=oneyi]{background:linear-gradient(145deg,#7d3022,#2a1411)}
+.v9-rail-card[data-project=digital-human]{background:linear-gradient(145deg,#6d4a52,#2c2029)}
+.v9-rail-card[data-project=verifier]{background:linear-gradient(145deg,#414f78,#1a2136)}

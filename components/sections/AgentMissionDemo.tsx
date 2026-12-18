@@ -156,7 +156,7 @@ export function AgentMissionDemo({ locale }: { locale: Locale }) {
 
             <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-4 text-xs leading-5 text-slate-500 sm:flex-row sm:items-start sm:justify-between">
               <span><strong className="font-semibold text-slate-300">{t.sourceLabel}:</strong> {t.source}</span>
-              <span className="shrink-0 text-slate-600">{missionDemoSource[locale]}</span>
+              <span className="min-w-0 break-words text-slate-600">{missionDemoSource[locale]}</span>
             </div>
           </div>
         </div>

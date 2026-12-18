@@ -4,7 +4,8 @@ This is the canonical source for company facts and public positioning used by th
 corporate website. Product pages may explain a system in more detail, but they must
 not contradict this document.
 
-Last reviewed for V6 positioning: 12 December 2026.
+Last reviewed: 19 December 2026, for the V10 website. Systems, maturity, connections,
+terminology and official links are held as data in `data/strategy/registry.ts`.
 
 ## Legal identity
 
@@ -25,6 +26,17 @@ pressure rather than serving as disconnected demos.
 The public company line is:
 
 > Governed AI infrastructure for real-world work.
+
+The long-term strategic position, used for architecture, research and the white paper, is:
+
+> Universal Intelligence Infrastructure. / 通用智能基础设施。
+
+It describes direction, not current capability. Brand lines: "ONE ORIGIN. INFINITE
+INTELLIGENCE.", "Think. Compute. Create. Act. Evolve. Connect.", "Beyond Intelligence.
+Toward Connected Civilization." and "One Core. Infinite Industries."
+
+WAOC (We Are One Connection, https://www.weareoneconnection.org/) is the highest
+civilisational vision. It is never a product, component, service or owner of OneAI Labs.
 
 Do not describe the company as a model wrapper, a chatbot studio or an autonomous
 self-evolving system.
@@ -58,7 +70,10 @@ boundary, not a self-attestation made by the executing agent.
 Applied businesses are products OneAI Labs builds and operates in a domain:
 
 - **OneAI Construction** — intelligence for the built world.
-- **OneVideo Studio** — governed creative production from script to episode.
+- **OneVideo** — an AI-native cinematic production platform. Short drama is the format that
+  works today. The public site of the product is still branded OneVideo Studio.
+- **OneAI Trading OS** — market research, risk review and strategy evaluation. Preview; simulated
+  orders by default; never investment advice.
 
 Labs surfaces are smaller or earlier explorations. They must not be presented as
 equivalent in maturity or commercial weight to the platform or applied businesses.

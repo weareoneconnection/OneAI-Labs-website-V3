@@ -1,13 +1,15 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ProductSignature } from "@/components/v9/ProductSignature";
 import { dossiers, statusLabels, type DossierId, type Status, type Step } from "@/data/dossiers";
 import { getEcosystemEntry } from "@/data/ecosystem";
+import { site } from "@/lib/constants";
 import { localePath, type Locale } from "@/lib/i18n";
 
 const ui = {
-  en: { date: "Checked against the project records on 18 December 2026.", research: "All research", ecosystem: "See the ecosystem" },
-  zh: { date: "内容已于 2026 年 12 月 18 日对照项目记录核实。", research: "全部研究", ecosystem: "查看生态体系" }
+  en: { date: "Checked against the project records on 18 December 2026.", evidence: "Research evidence", open: "Open OneForge", research: "All research", ecosystem: "See the ecosystem" },
+  zh: { date: "内容已于 2026 年 12 月 18 日对照项目记录核实。", evidence: "研究证据", open: "打开 OneForge", research: "全部研究", ecosystem: "查看生态体系" }
 } as const;
 
 function StatusMark({ status, locale }: { status: Status; locale: Locale }) {
@@ -18,7 +20,8 @@ function FlowStep({ step }: { step: Step }) {
   return <div className={`pd-step pd-step-${step.tone ?? "plain"}`}><strong>{step.title}</strong><span>{step.text}</span></div>;
 }
 
-export function ProductDossier({ id, locale }: { id: DossierId; locale: Locale }) {
+/** `figure` follows the process; `context` follows the evidence. Both are optional. */
+export function ProductDossier({ id, locale, figure, context }: { id: DossierId; locale: Locale; figure?: ReactNode; context?: ReactNode }) {
   const t = dossiers[id][locale], labels = ui[locale];
   const name = getEcosystemEntry(id)?.name ?? id;
   return <article className={`pd pd-${id} pd-${locale}`}>
@@ -39,6 +42,8 @@ export function ProductDossier({ id, locale }: { id: DossierId; locale: Locale }
       </li>)}</ol>
       <p className="pd-flow-note">{t.flow.note}</p>
     </section>
+
+    {figure}
 
     {t.layers && <section className="pd-layers" aria-labelledby="pd-layers">
       <div className="pd-head"><h2 id="pd-layers">{t.layers.title}</h2><p>{t.layers.body}</p></div>
@@ -66,16 +71,20 @@ export function ProductDossier({ id, locale }: { id: DossierId; locale: Locale }
       <dl>{t.evidence.items.map((item) => <div key={item.result}><dt>{item.result}</dt><dd>{item.text}</dd></div>)}</dl>
     </section>
 
+    {context}
+
     <section className="pd-limits" aria-labelledby="pd-limits">
       <div><h2 id="pd-limits">{t.limits.title}</h2><p>{t.limits.next}</p></div>
       <div>
         <ul>{t.limits.items.map((item) => <li key={item}>{item}</li>)}</ul>
         <nav aria-label={name}>
-          <Link className="pd-primary" href={localePath(locale, "/contact")}>{t.contact}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <Link className="pd-primary" href={localePath(locale, "/contact") + (id === "oneforge" ? "" : "?intent=research")}>{t.contact}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+          {id === "oneforge" && <a href={site.forgeUrl} target="_blank" rel="noopener noreferrer">{labels.open}</a>}
+          <Link href={localePath(locale, "/research/evidence")}>{labels.evidence}</Link>
           <Link href={localePath(locale, "/research")}>{labels.research}</Link>
           <Link href={localePath(locale, "/ecosystem")}>{labels.ecosystem}</Link>
         </nav>
-        <p className="pd-date">{labels.date}</p>
+        <p className="pd-date">{id === "oneyi" || id === "oneforge" ? labels.date.replace("18", "19") : labels.date}</p>
       </div>
     </section>
   </article>;

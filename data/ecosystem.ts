@@ -44,8 +44,8 @@ export const ecosystemEntries: readonly EcosystemEntry[] = [
   { id:"oneai-trading", name:"OneAI Trading OS", category:"product", group:"applied", href:"/trading",
     summary:{en:"AI-assisted market research, risk review and trading-journal workflows.",zh:"AI 辅助市场研究、风险复核与交易日志工作流。"},
     stage:{en:"Research-oriented product",zh:"研究型产品"},boundary:{en:"No investment recommendations, guaranteed outcomes or autonomous trade execution are asserted.",zh:"不提供投资建议，不承诺收益，也不宣称已具备自主交易执行能力。"} },
-  { id:"onevideo", name:"OneVideo Studio", category:"product", group:"applied", href:"/video",
-    summary:{en:"AI-assisted cinematic production and creative workflows.",zh:"AI 辅助影视制作与创意工作流。"},
+  { id:"onevideo", name:"OneVideo", category:"product", group:"applied", href:"/video",
+    summary:{en:"AI-native cinematic production, beginning with short drama.",zh:"AI 原生影视制作，从短剧开始。"},
     stage:{en:"Product development",zh:"产品研发"},boundary:{en:"Available generation and export workflows must be checked per release.",zh:"生成与导出功能以实际产品版本为准。"} },
   { id:"construction", name:"OneAI Construction", category:"product", group:"applied", href:"/construction",
     summary:{en:"Domain-specific construction and infrastructure intelligence.",zh:"工程与基础设施领域的专业智能应用。"},
@@ -61,14 +61,23 @@ export const ecosystemEntries: readonly EcosystemEntry[] = [
     stage:{en:"Research / integration foundation",zh:"研究 / 集成基础"},boundary:{en:"Independent cognitive-benefit and live cross-service consent validation are pending.",zh:"独立认知收益和跨服务 Consent 实测仍需验证。"} },
   { id:"onegpu", name:"OneGPU", category:"research", group:"frontier", href:"/research/onegpu", researchHref:"/research/onegpu",
     summary:{en:"An inference engine that checks itself, with compiler and instruction-set research.",zh:"会核对自身结果的推理引擎，以及编译器与指令集研究。"},
-    stage:{en:"Independent R&D",zh:"独立研发"},boundary:{en:"Not integrated into TheOne or OneForge; hardware results remain unverified.",zh:"当前未接入 TheOne 或 OneForge，硬件成果仍待验证。"} }
+    stage:{en:"Independent R&D",zh:"独立研发"},boundary:{en:"Not integrated into TheOne or OneForge. Speed was measured on one Apple GPU; circuit work is simulation only.",zh:"当前未接入 TheOne 或 OneForge。速度只在一台 Apple GPU 上测量，电路工作仅为仿真。"} },
+  { id:"oneyi", name:"OneYi", category:"research", group:"frontier", href:"/research/oneyi", researchHref:"/research/oneyi", evidenceHref:"/research/evidence",
+    summary:{en:"Searches for better settings when each measurement is expensive.",zh:"在每次测量都很昂贵时，寻找更好的配置。"},
+    stage:{en:"Research inside OneGPU",zh:"OneGPU 内的研究项目"},boundary:{en:"No search result has been adopted, and no gain has been shown on other machines.",zh:"尚无搜索结果被采用，也未证明能在其他机器上取得增益。"} },
+  { id:"digital-human", name:"OneAI Digital Human", category:"research", group:"frontier", href:"/research/embodied-intelligence", researchHref:"/research/embodied-intelligence", evidenceHref:"/research/evidence",
+    summary:{en:"A rendered character that listens, remembers and speaks in real time.",zh:"能够实时倾听、记忆与说话的渲染角色。"},
+    stage:{en:"Research / demonstration",zh:"研发 / 演示"},boundary:{en:"It does not see a room, plan a movement or control a machine.",zh:"它看不到房间，不规划动作，也不控制机器。"} },
+  { id:"verifier", name:"Independent Verifier", category:"platform", group:"execution", href:"/evidence", evidenceHref:"/evidence",
+    summary:{en:"Checks results outside the system that produced them and signs its findings.",zh:"在产生结果的系统之外进行核验，并对结论签名。"},
+    stage:{en:"Implemented, pending acceptance",zh:"已实现，待验收"},boundary:{en:"It judges the evidence submitted to it. It is not an outside audit.",zh:"它只核验提交给它的证据，不等于第三方审计。"} }
 ] as const;
 
 export const researchEntries = ecosystemEntries.filter((entry) => entry.category === "research" || entry.id === "onehack");
 export const productEntries = ecosystemEntries.filter((entry) => entry.category === "product");
 export const getEcosystemEntry = (id: string): EcosystemEntry | undefined => ecosystemEntries.find((entry) => entry.id === id);
 
-/** Relationships remain deliberately empty until a sourced integration registry is approved.
- * Visual grouping NEVER implies integration.
+/** Kept empty for compatibility. Sourced connections, each with a status and a basis, are in
+ * data/strategy/registry.ts. Visual grouping NEVER implies integration.
  */
 export const verifiedIntegrationEdges: readonly { from: string; to: string; evidenceHref: string }[] = [];

@@ -17,6 +17,7 @@
 @import "./brand-identity.css";
 @import "./v9.css";
 @import "./v92.css";
+@import "./vision.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

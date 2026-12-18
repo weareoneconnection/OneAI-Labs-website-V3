@@ -1,0 +1,23 @@
+{
+  "name": "oneai-vision-publication",
+  "private": true,
+  "type": "module",
+  "description": "Builds the OneAI Labs Ω vision white paper figures and PDFs from the reviewed Markdown source.",
+  "scripts": {
+    "check": "node check-parity.mjs",
+    "figures": "node figures.mjs",
+    "og": "node og.mjs",
+    "fit": "node build-pdf.mjs --fit",
+    "pdf": "node build-pdf.mjs",
+    "build": "npm run check && npm run figures && npm run og && npm run pdf"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/noto-sans-sc": "5.3.2",
+    "@fontsource/noto-serif-sc": "5.3.2",
+    "@fontsource/source-serif-4": "5.3.2",
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.66.1"
+  }
+}

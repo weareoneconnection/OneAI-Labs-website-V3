@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import { ProductSignature } from "@/components/v9/ProductSignature";
 import { dossiers, statusLabels, type DossierId, type Status, type Step } from "@/data/dossiers";
 import { getEcosystemEntry } from "@/data/ecosystem";
@@ -73,6 +74,8 @@ export function ProductDossier({ id, locale, figure, context }: { id: DossierId;
 
     {context}
 
+    <SystemRecord id={id} locale={locale} />
+
     <section className="pd-limits" aria-labelledby="pd-limits">
       <div><h2 id="pd-limits">{t.limits.title}</h2><p>{t.limits.next}</p></div>
       <div>
@@ -84,7 +87,7 @@ export function ProductDossier({ id, locale, figure, context }: { id: DossierId;
           <Link href={localePath(locale, "/research")}>{labels.research}</Link>
           <Link href={localePath(locale, "/ecosystem")}>{labels.ecosystem}</Link>
         </nav>
-        <p className="pd-date">{id === "oneyi" || id === "oneforge" ? labels.date.replace("18", "19") : labels.date}</p>
+        <p className="pd-date">{id !== "onehack" ? labels.date.replace("18", "19") : labels.date}</p>
       </div>
     </section>
   </article>;

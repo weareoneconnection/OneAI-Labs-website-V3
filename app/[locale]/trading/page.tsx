@@ -1,3 +1,4 @@
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import { PageHero } from "@/components/sections/PageHero";
 import { FeatureCard } from "@/components/cards/FeatureCard";
 import { BarChart3, BookOpenCheck, Radar, ShieldAlert } from "lucide-react";
@@ -123,7 +124,7 @@ export default async function TradingPage({ params }: PageParams) {
         </div>
       </section>
       <VerticalDetail locale={locale} content={t.detail} />
-      <FinalCTASection locale={locale} />
+      <SystemRecord id="oneai-trading" locale={locale} /><FinalCTASection locale={locale} />
     </>
   );
 }

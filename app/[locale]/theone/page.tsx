@@ -1,3 +1,4 @@
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import {
   Activity,
   ArrowRight,
@@ -68,7 +69,7 @@ const content = {
     technicalHeading: "The architecture and maturity stay public.",
     technicalBody: "Open the sections below for the seven-layer model and the L1–L6 maturity ladder. They explain how the product is built without replacing the product website.",
     architectureSummary: "Seven layers that keep identity, authority and proof stable",
-    maturitySummary: "Maturity: L4 foundation verified, L5 independently unproven",
+    maturitySummary: "Maturity: L4 foundation implemented, L5 not shown",
     layers: [
       ["Root intelligence", "Understanding, reasoning, decisions, delegation, reflection and adaptation."],
       ["Trusted kernel", "Identity, state, runs, policy, approval, budget, permission, scheduling and recovery."],
@@ -138,7 +139,7 @@ const content = {
     technicalHeading: "架构与成熟度继续公开。",
     technicalBody: "展开下面两个部分，可以查看七层架构和 L1–L6 成熟度阶梯。它们解释产品如何构建，但不会取代产品官网。",
     architectureSummary: "维持身份、权限与证据稳定的七层架构",
-    maturitySummary: "成熟度：L4 基础已验证，L5 尚未获得独立证明",
+    maturitySummary: "成熟度：L4 基础已实现，L5 尚未得到证明",
     layers: [
       ["根智能层", "理解、推理、决策、委派、反思与适应。"],
       ["可信内核", "身份、状态、运行、策略、审批、预算、权限、调度与恢复。"],
@@ -362,6 +363,8 @@ export default async function TheOnePage({ params }: PageParams) {
           </div>
         </details>
       </section>
+
+    <SystemRecord id="theone" locale={locale} />
 
       <section className="border-b border-white/10 bg-radial-blue">
         <div className="site-shell-narrow section-y text-center">

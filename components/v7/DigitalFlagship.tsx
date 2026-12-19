@@ -7,57 +7,49 @@ import { CognitiveBloom, HorizonSculpture } from "@/components/v8/CinematicArt";
 import { ConnectedFuture } from "@/components/v8/ConnectedFuture";
 import { V9ActionAndAtlas } from "@/components/v9/V9ActionAndAtlas";
 import { localePath, type Locale } from "@/lib/i18n";
+import { railFacts, starMap } from "@/lib/omega";
 
 type TextSet = {
   eyebrow: string; lineOne: string; lineTwo: string; subtitle: string; enter: string;
   discover: string; worlds: string; fieldLabel: string; fieldTitle: string; fieldBody: string;
   architecture: string; mapLabel: string; mapTitle: string; mapBody: string; viewTechnology: string;
-  experienceLabel: string; experienceTitle: string; experienceBody: string; experienceAction: string;
   researchLabel: string; researchTitle: string; researchBody: string; researchAction: string;
   closingLabel: string; closingTitle: string; closingAccent: string; closingBody: string;
-  explore: string; contact: string; statusResearch: string; statusPlatform: string; statusProduct: string;
+  explore: string; contact: string;
 };
 const copy: Record<Locale, TextSet> = {
   en: {
     eyebrow: "ONEAI LABS  /  THE NEXT FRONTIER",
     lineOne: "Beyond", lineTwo: "intelligence.",
-    subtitle: "Into possibility. We build AI systems for reasoning, research, creation and governed action — from useful products to the foundations of machine intelligence.",
+    subtitle: "Into possibility. OneAI Labs builds foundational systems for intelligence, from cognitive engines and computing to software engineering and governed operations.",
     enter: "Explore TheOne", discover: "Scroll to discover", worlds: "AN EXPLORATION IN SEVEN SCENES",
     fieldLabel: "01 / A NEW INTELLIGENCE", fieldTitle: "More than a model.", fieldBody: "Intelligence is an evolving field of systems: reasoning, memory, control and action. The value emerges in how they work together.",
     architecture: "Explore our technology", mapLabel: "02 / THE ECOSYSTEM", mapTitle: "Many disciplines. One direction.",
-    mapBody: "Explore the independent products, platform capabilities and research frontiers behind OneAI Labs. Connections shown here express a vision, not a claim of production integration.",
+    mapBody: "One operating system, six engines, and the services and industries they are meant to serve. Being shown together is not a claim of production integration; each line states what is connected today.",
     viewTechnology: "Explore architecture",
-    experienceLabel: "03 / EXPERIENCE", experienceTitle: "The future should be usable.",
-    experienceBody: "TheOne brings intelligence into a product experience. Explore what is available today and distinguish working capabilities from work in progress.",
-    experienceAction: "Experience TheOne",
-    researchLabel: "04 / RESEARCH FRONTIERS", researchTitle: "Curiosity is infrastructure.",
+    researchLabel: "05 / RESEARCH FRONTIERS", researchTitle: "Curiosity is infrastructure.",
     researchBody: "From cognitive systems to independent compute research, we publish what we are exploring, what we have tested and what remains to be proven.",
     researchAction: "Enter the research lab",
-    closingLabel: "05 / WHAT COMES NEXT", closingTitle: "The future isn't something", closingAccent: "we wait for.",
+    closingLabel: "06 / WHAT COMES NEXT", closingTitle: "The future isn't something", closingAccent: "we wait for.",
     closingBody: "It is something we build — thoughtfully, openly and with evidence.",
-    explore: "Explore the products", contact: "Start a conversation",
-    statusResearch: "INDEPENDENT RESEARCH", statusPlatform: "PLATFORM", statusProduct: "PRODUCT"
+    explore: "Explore the products", contact: "Start a conversation"
   },
   zh: {
     eyebrow: "ONEAI LABS  /  智能新边界",
     lineOne: "超越智能。", lineTwo: "探索无限可能。",
-    subtitle: "我们构建面向推理、研究、创造与授权执行的 AI 系统，涵盖实用产品、智能体与机器智能底层研究。",
+    subtitle: "OneAI Labs 构建智能的基础系统，涵盖认知引擎、计算研究、软件工程，以及受治理的智能运营。",
     enter: "探索 TheOne", discover: "向下探索", worlds: "七幕式品牌探索",
     fieldLabel: "01 / 新一代智能", fieldTitle: "智能，不止于模型。",
     fieldBody: "智能正在成为一个不断演化的系统世界：推理、记忆、治理与行动。真正的价值来自它们如何协同工作。",
     architecture: "探索技术体系", mapLabel: "02 / 技术生态", mapTitle: "多元系统，共同方向。",
-    mapBody: "探索 OneAI Labs 的独立产品、平台能力及前沿研究。此处的关联表达技术愿景，并不代表所有系统已完成生产集成。",
+    mapBody: "一个操作系统、六个基础引擎，以及它们所服务的运行服务与产业。同处一图不代表已完成生产集成，每条连线都会说明目前的真实状态。",
     viewTechnology: "查看技术架构",
-    experienceLabel: "03 / 真实体验", experienceTitle: "未来，应该触手可及。",
-    experienceBody: "TheOne 将智能带入产品体验。了解当前可用能力，以及仍在研发和验证中的部分。",
-    experienceAction: "体验 TheOne",
-    researchLabel: "04 / 研究前沿", researchTitle: "以好奇心探索未来。",
+    researchLabel: "05 / 研究前沿", researchTitle: "以好奇心探索未来。",
     researchBody: "从认知系统到独立计算研究，我们公开探索方向、已完成的验证，以及尚待证明的问题。",
     researchAction: "进入研究实验室",
-    closingLabel: "05 / 下一段旅程", closingTitle: "未来不是等待而来，", closingAccent: "而是由我们创造。",
+    closingLabel: "06 / 下一段旅程", closingTitle: "未来不是等待而来，", closingAccent: "而是由我们创造。",
     closingBody: "以严谨的工程、开放的探索和可验证的成果，推动智能向前。",
-    explore: "探索产品", contact: "开启交流",
-    statusResearch: "独立研究", statusPlatform: "平台", statusProduct: "产品"
+    explore: "探索产品", contact: "开启交流"
   }
 };
 
@@ -122,12 +114,12 @@ export function DigitalFlagship({ locale }: { locale: Locale }) {
           <h2 id="v81-ecosystem-title">{t.mapTitle}</h2>
           <p>{t.mapBody}</p>
         </div>
-        <LivingEcosystem locale={locale} />
+        <LivingEcosystem locale={locale} map={starMap(locale)} />
       </section>
 
       <TheOneFlagship locale={locale} />
 
-      <V9ActionAndAtlas locale={locale} />
+      <V9ActionAndAtlas locale={locale} facts={railFacts(locale)} />
 
       <section className="v7-research" aria-labelledby="v7-research-title">
         <div className="v7-research-copy">

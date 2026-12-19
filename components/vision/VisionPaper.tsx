@@ -12,14 +12,14 @@ import { STATUS, type Chapter, type Part } from "@/lib/vision/parse.mjs";
 const copy = {
   en: {
     read: "Read online", pdf: "Download PDF", contents: "Contents", front: "Opening", back: "Appendices",
-    part: (n: string) => `Part ${n}`, version: "Version", other: "中文版", otherPdf: "Chinese PDF", history: "Editions and checksums",
+    part: (n: string) => `Part ${n}`, since: "This text is fixed. Results recorded after it appear only in the", sinceLink: "research evidence center", version: "Version", other: "中文版", otherPdf: "Chinese PDF", history: "Editions and checksums",
     explore: "Explore the architecture", exploreIntro: "Choose a system to see what it is responsible for and what it must never do. The text comes from Table A.1 of this paper.",
     waoc: "Visit We Are One Connection", manifesto: "Closing",
     archived: (v: string) => `You are reading an earlier edition, kept unchanged. Version ${v} replaces it.`, newer: (v: string) => `Read Version ${v}`
   },
   zh: {
     read: "在线阅读", pdf: "下载 PDF", contents: "目录", front: "卷首", back: "附录",
-    part: (n: string) => `第${({ I: "一", II: "二", III: "三", IV: "四", V: "五", VI: "六" } as Record<string, string>)[n]}篇`, version: "版本", other: "English edition", otherPdf: "英文版 PDF", history: "版本与校验值",
+    part: (n: string) => `第${({ I: "一", II: "二", III: "三", IV: "四", V: "五", VI: "六" } as Record<string, string>)[n]}篇`, since: "正文保持不变，此后的新结果只记录在", sinceLink: "研究证据中心", version: "版本", other: "English edition", otherPdf: "英文版 PDF", history: "版本与校验值",
     explore: "探索架构", exploreIntro: "选择一个系统，查看它负责什么，以及它绝不能做什么。文字取自本文表 A.1。",
     waoc: "访问 We Are One Connection", manifesto: "终章",
     archived: (v: string) => `这是原样保留的历史版本，现已由 ${v} 版取代。`, newer: (v: string) => `阅读 ${v} 版`
@@ -67,6 +67,7 @@ export function VisionPaper({ locale, edition: id = CURRENT }: { locale: Locale;
           <a className="vp-button vp-button-quiet" href={pdfPath(locale, id)} download>{t.pdf}<Download size={16} aria-hidden="true" /></a>
         </div>
         <p className="vp-edition">{t.version} {edition.version} · {meta.dateLabel} · <Link href={localePath(other, editionPath(id))} hrefLang={other === "zh" ? "zh-CN" : "en"} lang={other === "zh" ? "zh-CN" : "en"}>{t.other}</Link> · <a href={pdfPath(other, id)} download>{t.otherPdf}</a> · <a href="#editions">{t.history}</a></p>
+        {id === CURRENT && <p className="vp-edition vp-since">{t.since} <Link href={localePath(locale, "/research/evidence")}>{t.sinceLink}</Link></p>}
       </div>
     </header>
     <details className="vp-mobile-contents"><summary>{t.contents}</summary><nav aria-label={t.contents}><Contents parts={parts} locale={locale} /></nav></details>

@@ -1,3 +1,4 @@
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import { PageHero } from "@/components/sections/PageHero";
 import { OneAICoreSection } from "@/components/sections/OneAICoreSection";
 import { CoreArchitectureSection } from "@/components/sections/CoreArchitectureSection";
@@ -49,7 +50,7 @@ export default async function CorePage({ params }: PageParams) {
       <CoreArchitectureSection locale={locale} />
       <DeveloperSection locale={locale} />
       <SecuritySection locale={locale} />
-      <FinalCTASection locale={locale} />
+      <SystemRecord id="oneai-core" locale={locale} /><FinalCTASection locale={locale} />
     </>
   );
 }

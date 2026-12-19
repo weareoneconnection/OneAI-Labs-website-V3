@@ -35,7 +35,9 @@ export const officialLinks = {
   trading: "https://oneaitradingbot.vercel.app/"
 } as const;
 
-/** How far one capability has come. Same scale as the white paper. */
+/** How far one capability has come. Same scale as the white paper. A system as a whole carries the
+ * status printed in Appendix A of the published paper, and a test compares the two. Parts of a system
+ * may stand higher or lower than the whole, and say so where they are described. */
 export const maturityIds = ["verified", "implemented", "research", "planned", "long", "vision"] as const;
 export type Maturity = (typeof maturityIds)[number];
 export const maturity: Record<Maturity, { label: T; meaning: T }> = {
@@ -69,19 +71,19 @@ const same = (name: string): T => ({ en: name, zh: name });
 export const systems: readonly System[] = [
   { id: "waoc", name: { en: "WAOC Ω", zh: "WAOC Ω" }, role: { en: "Connected Civilization", zh: "连接的文明" }, maturity: "vision", stage: "vision", href: officialLinks.waoc },
   { id: "labs", name: same("OneAI Labs"), role: identity.strategic, maturity: "vision", stage: "vision", href: "/vision" },
-  { id: "theone", name: same("TheOne"), role: { en: "Universal Intelligence OS", zh: "通用智能操作系统" }, maturity: "verified", stage: "current", href: "/theone", listed: true },
-  { id: "onemind", name: same("OneMind"), role: { en: "Cognitive Intelligence", zh: "认知智能" }, maturity: "research", stage: "research", href: "/research/onemind", listed: true },
-  { id: "onefield", name: same("OneField"), role: { en: "Knowledge Intelligence", zh: "知识智能" }, maturity: "verified", stage: "current", href: "/field", listed: true },
-  { id: "onegpu", name: same("OneGPU"), role: { en: "Computing Intelligence", zh: "计算智能" }, maturity: "verified", stage: "research", href: "/research/onegpu", listed: true },
-  { id: "oneyi", name: same("OneYi"), role: { en: "Optimization Intelligence", zh: "优化智能" }, maturity: "research", stage: "research", href: "/research/oneyi", listed: true },
-  { id: "ai-recycle", name: same("AI Recycle OS"), role: { en: "Regenerative Intelligence", zh: "再生智能" }, maturity: "implemented", stage: "research", href: "/ai-recycle", listed: true },
-  { id: "oneforge", name: same("OneForge"), role: { en: "Intelligence Manufacturing", zh: "智能制造" }, maturity: "verified", stage: "current", href: "/forge", listed: true },
-  { id: "oneai-core", name: same("OneAI Core"), role: { en: "Model access and cost control", zh: "模型接入与成本控制" }, maturity: "verified", stage: "current", href: "/core", listed: true },
+  { id: "theone", name: same("TheOne"), role: { en: "Universal Intelligence Operating System", zh: "通用智能操作系统" }, maturity: "implemented", stage: "current", href: "/theone", listed: true },
+  { id: "onemind", name: same("OneMind"), role: { en: "Cognitive Intelligence Engine", zh: "认知智能引擎" }, maturity: "research", stage: "research", href: "/research/onemind", listed: true },
+  { id: "onefield", name: same("OneField"), role: { en: "Knowledge & Memory Infrastructure", zh: "知识与记忆基础设施" }, maturity: "implemented", stage: "current", href: "/field", listed: true },
+  { id: "onegpu", name: same("OneGPU"), role: { en: "Universal Compute & Graphics Research", zh: "通用计算与图形研究" }, maturity: "research", stage: "research", href: "/research/onegpu", listed: true },
+  { id: "oneyi", name: same("OneYi"), role: { en: "Optimization Intelligence Engine", zh: "优化智能引擎" }, maturity: "research", stage: "research", href: "/research/oneyi", listed: true },
+  { id: "ai-recycle", name: same("AI Recycle OS"), role: { en: "Digital Asset Regeneration & Model Recomposition", zh: "数字资产再生与模型重组" }, maturity: "research", stage: "research", href: "/ai-recycle", listed: true },
+  { id: "oneforge", name: same("OneForge"), role: { en: "Autonomous Software & Capability Manufacturing", zh: "自主软件与能力制造" }, maturity: "implemented", stage: "current", href: "/forge", listed: true },
+  { id: "oneai-core", name: same("OneAI Core"), role: { en: "Model access and cost control", zh: "模型接入与成本控制" }, maturity: "implemented", stage: "current", href: "/core", listed: true },
   { id: "onemission", name: same("OneMission"), role: { en: "Durable missions", zh: "持久使命" }, maturity: "implemented", stage: "current", href: "/mission", listed: true },
-  { id: "oneclaw", name: same("OneClaw"), role: { en: "Authorised execution", zh: "授权执行" }, maturity: "verified", stage: "current", href: "/oneclaw", listed: true },
+  { id: "oneclaw", name: same("OneClaw"), role: { en: "Authorised execution", zh: "授权执行" }, maturity: "implemented", stage: "current", href: "/oneclaw", listed: true },
   { id: "onehack", name: same("OneHack"), role: { en: "Authorised security research", zh: "授权安全研究" }, maturity: "implemented", stage: "research", href: "/onehack", listed: true },
   { id: "oneai-bot", name: same("OneAI Bot"), role: { en: "Assistant in messaging", zh: "消息平台中的助手" }, maturity: "implemented", stage: "current", href: "/oneai-bot", listed: true },
-  { id: "digital-human", name: same("OneAI Digital Human"), role: { en: "Virtual presence", zh: "虚拟形象" }, maturity: "research", stage: "research", href: "/research/embodied-intelligence", listed: true },
+  { id: "digital-human", name: same("OneAI Digital Human"), role: { en: "Virtual presence", zh: "虚拟形象" }, maturity: "implemented", stage: "research", href: "/research/embodied-intelligence", listed: true },
   { id: "verifier", name: { en: "Independent Verification", zh: "独立验证" }, role: { en: "Checks results with its own key", zh: "以自有密钥核验结果" }, maturity: "implemented", stage: "current", href: "/evidence", listed: true },
   { id: "evidence-infrastructure", name: { en: "Evidence Infrastructure", zh: "证据基础设施" }, role: { en: "Receipts, lineage and records", zh: "收据、谱系与记录" }, maturity: "verified", stage: "current", href: "/research/evidence" },
   { id: "authorization", name: { en: "Human Authorization", zh: "人类授权" }, role: { en: "A person approves consequential steps", zh: "重要步骤由人批准" }, maturity: "verified", stage: "current", href: "/trust" },
@@ -89,7 +91,7 @@ export const systems: readonly System[] = [
   { id: "controlled-release", name: { en: "Controlled Capability Release", zh: "受控能力发布" }, role: { en: "Evaluation, approval and rollback", zh: "评测、批准与回滚" }, maturity: "verified", stage: "current", href: "/forge" },
   { id: "onevideo", name: same("OneVideo"), role: { en: "AI-native cinematic production", zh: "AI 原生影视制作" }, maturity: "implemented", stage: "current", href: "/video", listed: true },
   { id: "construction", name: same("OneAI Construction"), role: { en: "The built world", zh: "建成环境" }, maturity: "implemented", stage: "current", href: "/construction", listed: true },
-  { id: "oneai-trading", name: same("OneAI Trading OS"), role: { en: "Market research and risk", zh: "市场研究与风险" }, maturity: "research", stage: "current", href: "/trading", listed: true },
+  { id: "oneai-trading", name: same("OneAI Trading OS"), role: { en: "Market research and risk", zh: "市场研究与风险" }, maturity: "implemented", stage: "current", href: "/trading", listed: true },
   { id: "future-industries", name: { en: "Future Industries", zh: "未来产业" }, role: { en: "An open set, chosen by need", zh: "按需要进入的开放集合" }, maturity: "long", stage: "vision", href: "/industries" },
   { id: "onecomputer", name: same("OneComputer"), role: { en: "AI-native personal computing", zh: "AI 原生个人计算" }, maturity: "long", stage: "vision", href: "/vision#horizons" },
   { id: "onechip", name: same("OneChip"), role: { en: "Computing hardware", zh: "计算硬件" }, maturity: "long", stage: "vision", href: "/vision#horizons" },
@@ -103,26 +105,28 @@ export const getSystem = (id: string): System => {
 };
 
 /** Strategic grouping. It says what belongs together, not what is connected. */
-export type Layer = { id: string; name: T; note: T; systems: readonly string[] };
+export type Layer = { id: string; name: T; note: T; systems: readonly string[];
+  /** Set on the four layers of the Ω architecture, counted from the top. */
+  level?: 1 | 2 | 3 | 4 };
 export const layers: readonly Layer[] = [
   { id: "vision", name: { en: "Ultimate vision", zh: "终极愿景" }, note: { en: "Not a product and not a component.", zh: "不是产品，也不是组件。" }, systems: ["waoc"] },
   { id: "company", name: { en: "Strategy", zh: "战略定位" }, note: { en: "The long-term purpose of the company.", zh: "公司的长期使命。" }, systems: ["labs"] },
-  { id: "os", name: { en: "Operating layer", zh: "操作层" }, note: { en: "Goals, authority and coordination.", zh: "目标、权限与协调。" }, systems: ["theone"] },
-  { id: "engines", name: { en: "Six intelligence engines", zh: "六个智能引擎" }, note: { en: "Each engine develops on its own evidence.", zh: "每个引擎依据自己的证据发展。" }, systems: ["onemind", "onefield", "onegpu", "oneyi", "ai-recycle", "oneforge"] },
-  { id: "services", name: { en: "Services and execution", zh: "服务与执行" }, note: { en: "Where intelligence is used and work is done.", zh: "智能在这里被使用，工作在这里完成。" }, systems: ["oneai-core", "onemission", "oneclaw", "onehack", "oneai-bot", "digital-human"] },
-  { id: "trust", name: { en: "Trust and governance", zh: "信任与治理" }, note: { en: "Applies to every layer.", zh: "适用于每一层。" }, systems: ["verifier", "evidence-infrastructure", "authorization", "privacy", "controlled-release"] },
-  { id: "industry", name: { en: "Open industry", zh: "开放产业" }, note: { en: "Three products today, with no fixed number.", zh: "目前三个产品，数量不设上限。" }, systems: ["onevideo", "construction", "oneai-trading", "future-industries"] },
+  { id: "os", level: 1, name: { en: "Intelligence Operating System", zh: "智能操作系统" }, note: { en: "Goals, authority and coordination.", zh: "目标、权限与协调。" }, systems: ["theone"] },
+  { id: "engines", level: 2, name: { en: "Foundational Engines", zh: "基础引擎" }, note: { en: "Each engine develops on its own evidence.", zh: "每个引擎依据自己的证据发展。" }, systems: ["onemind", "onefield", "onegpu", "oneyi", "ai-recycle", "oneforge"] },
+  { id: "services", level: 3, name: { en: "Runtime Services", zh: "运行服务" }, note: { en: "Where intelligence is used and work is done.", zh: "智能在这里被使用，工作在这里完成。" }, systems: ["oneai-core", "onemission", "oneclaw", "oneai-bot", "digital-human", "onehack"] },
+  { id: "trust", name: { en: "Trust and governance", zh: "信任与治理" }, note: { en: "Applies to every layer. Verification belongs to none of the products it checks.", zh: "适用于每一层。验证不属于任何受其核验的产品。" }, systems: ["verifier", "evidence-infrastructure", "authorization", "privacy", "controlled-release"] },
+  { id: "industry", level: 4, name: { en: "Industry Intelligence", zh: "产业智能" }, note: { en: "Three products today, with no fixed number.", zh: "目前三个产品，数量不设上限。" }, systems: ["onevideo", "construction", "oneai-trading", "future-industries"] },
   { id: "horizons", name: { en: "Future horizons", zh: "未来视野" }, note: { en: "Research concepts without prototypes.", zh: "尚无原型的研究概念。" }, systems: ["onecomputer", "onechip", "onerobot", "onefactory"] }
 ];
 
 /** Connections between systems. Grouping never implies one of these. */
-export const connectionStatusIds = ["verified", "implemented", "experimental", "planned"] as const;
+export const connectionStatusIds = ["verified", "implemented", "planned", "conceptual"] as const;
 export type ConnectionStatus = (typeof connectionStatusIds)[number];
 export const connectionStatus: Record<ConnectionStatus, { label: T; meaning: T }> = {
-  verified: { label: { en: "Verified", zh: "已验证" }, meaning: { en: "A production record exists.", zh: "有生产运行记录。" } },
-  implemented: { label: { en: "Implemented", zh: "已实现" }, meaning: { en: "Coded and tested; not accepted in operation.", zh: "已有代码与测试，尚未通过运行验收。" } },
-  experimental: { label: { en: "Experimental", zh: "实验中" }, meaning: { en: "Advice or trial only. It cannot change production.", zh: "只提供建议或试验，不能改变生产。" } },
-  planned: { label: { en: "Planned", zh: "计划中" }, meaning: { en: "Design only, or switched off by default.", zh: "只有设计，或默认关闭。" } }
+  verified: { label: { en: "Verified integration", zh: "已验证集成" }, meaning: { en: "A production record exists.", zh: "有生产运行记录。" } },
+  implemented: { label: { en: "Implemented interface", zh: "已实现接口" }, meaning: { en: "Coded and tested. It may run as advice only or be switched off, and has not been accepted in operation.", zh: "已有代码与测试。可能只提供建议或处于关闭状态，尚未通过运行验收。" } },
+  planned: { label: { en: "Planned integration", zh: "计划集成" }, meaning: { en: "Design only, or switched off by default.", zh: "只有设计，或默认关闭。" } },
+  conceptual: { label: { en: "Conceptual relationship", zh: "概念关系" }, meaning: { en: "A shared direction. No interface exists.", zh: "方向相关，没有接口。" } }
 };
 export type Connection = { from: string; to: string; status: ConnectionStatus; carries: T; basis: T };
 export const connections: readonly Connection[] = [
@@ -134,13 +138,18 @@ export const connections: readonly Connection[] = [
   { from: "oneforge", to: "oneai-core", status: "implemented", carries: { en: "Released models", zh: "已发布的模型" }, basis: { en: "Coded and not enabled.", zh: "已有代码，尚未启用。" } },
   { from: "theone", to: "onemission", status: "implemented", carries: { en: "Missions", zh: "使命" }, basis: { en: "Shared contract and code. Not reviewed in operation.", zh: "已有共同契约与代码，尚未审查实际运行。" } },
   { from: "theone", to: "verifier", status: "implemented", carries: { en: "Results to check", zh: "待核验的结果" }, basis: { en: "A separately run service signs with its own key. Not yet a mature independent product.", zh: "由单独运行的服务以自有密钥签名，尚不是成熟的独立产品。" } },
-  { from: "onefield", to: "onemind", status: "experimental", carries: { en: "Knowledge under consent", zh: "经同意的知识" }, basis: { en: "Read-only protocol with tests. Runs in shadow and is off by default.", zh: "只读协议，带有测试。以影子模式运行，默认关闭。" } },
-  { from: "onemind", to: "theone", status: "experimental", carries: { en: "Advice", zh: "建议" }, basis: { en: "Shadow advice that does not affect decisions.", zh: "影子建议，不影响决策。" } },
-  { from: "oneyi", to: "onegpu", status: "experimental", carries: { en: "Candidate settings", zh: "候选配置" }, basis: { en: "An opt-in local search. Defaults have not changed.", zh: "需主动开启的本机搜索，默认设置没有改变。" } },
+  { from: "onefield", to: "onemind", status: "implemented", carries: { en: "Knowledge under consent", zh: "经同意的知识" }, basis: { en: "Read-only protocol with tests. Runs in shadow and is off by default.", zh: "只读协议，带有测试。以影子模式运行，默认关闭。" } },
+  { from: "onemind", to: "theone", status: "implemented", carries: { en: "Advice", zh: "建议" }, basis: { en: "Shadow advice that does not affect decisions.", zh: "影子建议，不影响决策。" } },
+  { from: "oneyi", to: "onegpu", status: "implemented", carries: { en: "Candidate settings", zh: "候选配置" }, basis: { en: "An opt-in local search. Defaults have not changed.", zh: "需主动开启的本机搜索，默认设置没有改变。" } },
   { from: "ai-recycle", to: "oneforge", status: "planned", carries: { en: "Regenerated candidates", zh: "再生候选" }, basis: { en: "An adapter exists and is off by default.", zh: "已有适配器，默认关闭。" } },
   { from: "ai-recycle", to: "oneclaw", status: "planned", carries: { en: "Isolated tasks", zh: "隔离任务" }, basis: { en: "An adapter exists and is off by default.", zh: "已有适配器，默认关闭。" } },
   { from: "onegpu", to: "oneforge", status: "planned", carries: { en: "Computing engine", zh: "计算引擎" }, basis: { en: "Design only.", zh: "只有设计。" } },
-  { from: "oneyi", to: "oneforge", status: "planned", carries: { en: "Optimised candidates", zh: "优化候选" }, basis: { en: "Design only.", zh: "只有设计。" } }
+  { from: "oneyi", to: "oneforge", status: "planned", carries: { en: "Optimised candidates", zh: "优化候选" }, basis: { en: "Design only.", zh: "只有设计。" } },
+  { from: "onegpu", to: "digital-human", status: "implemented", carries: { en: "Local model responses", zh: "本地模型回复" }, basis: { en: "Merged in December 2026 and tested with a CPU worker and a randomly generated model. Not run on a GPU or accepted.", zh: "2026 年 12 月合并，用 CPU 执行者与随机生成的模型测试过。尚未在 GPU 上运行，也未验收。" } },
+  { from: "theone", to: "onehack", status: "implemented", carries: { en: "Authorised source for review", zh: "获授权审查的源代码" }, basis: { en: "Coded on both sides in December 2026. No record of operation was reviewed.", zh: "双方于 2026 年 12 月写入代码，尚未审查运行记录。" } },
+  { from: "theone", to: "onevideo", status: "conceptual", carries: { en: "Nothing today", zh: "目前没有" }, basis: { en: "OneVideo runs as a separate product.", zh: "OneVideo 作为独立产品运行。" } },
+  { from: "theone", to: "construction", status: "conceptual", carries: { en: "Nothing today", zh: "目前没有" }, basis: { en: "OneAI Construction runs as a separate product.", zh: "OneAI Construction 作为独立产品运行。" } },
+  { from: "theone", to: "oneai-trading", status: "conceptual", carries: { en: "Nothing today", zh: "目前没有" }, basis: { en: "OneAI Trading OS runs as a separate product.", zh: "OneAI Trading OS 作为独立产品运行。" } }
 ];
 
 /** The seven systems that run the platform, and the one thing each must never do. */
@@ -159,12 +168,12 @@ export const operating: readonly Duty[] = [
 export type LoopStep = { id: string; name: T; does: T; into?: ConnectionStatus };
 export const targetLoop: readonly LoopStep[] = [
   { id: "theone", name: same("TheOne"), does: { en: "States the goal and the limits", zh: "写明目标与限制" } },
-  { id: "onemind", name: same("OneMind"), does: { en: "Plans and questions", zh: "规划与质疑" }, into: "experimental" },
-  { id: "onefield", name: same("OneField"), does: { en: "Supplies permitted knowledge", zh: "提供获准使用的知识" }, into: "experimental" },
+  { id: "onemind", name: same("OneMind"), does: { en: "Plans and questions", zh: "规划与质疑" }, into: "implemented" },
+  { id: "onefield", name: same("OneField"), does: { en: "Supplies permitted knowledge", zh: "提供获准使用的知识" }, into: "implemented" },
   { id: "ai-recycle", name: same("AI Recycle OS"), does: { en: "Finds and recombines assets", zh: "寻找并重组资产" }, into: "planned" },
   { id: "oneforge", name: same("OneForge"), does: { en: "Trains and evaluates", zh: "训练与评测" }, into: "planned" },
   { id: "onegpu", name: same("OneGPU"), does: { en: "Runs the computation", zh: "执行计算" }, into: "planned" },
-  { id: "oneyi", name: same("OneYi"), does: { en: "Searches for better settings", zh: "搜索更好的配置" }, into: "experimental" },
+  { id: "oneyi", name: same("OneYi"), does: { en: "Searches for better settings", zh: "搜索更好的配置" }, into: "implemented" },
   { id: "verifier", name: { en: "Independent Verification", zh: "独立验证" }, does: { en: "Checks without taking part", zh: "不参与制造，只做核验" }, into: "planned" },
   { id: "authorization", name: { en: "Human Authorization", zh: "人类授权" }, does: { en: "Accepts or refuses", zh: "接受或拒绝" }, into: "planned" },
   { id: "controlled-release", name: { en: "Controlled Release", zh: "受控发布" }, does: { en: "Shadow, canary, rollback", zh: "影子、灰度、回滚" }, into: "implemented" }

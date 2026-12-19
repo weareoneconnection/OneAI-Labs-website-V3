@@ -24,7 +24,6 @@
 .x-mark[data-maturity=vision] i{border-radius:0;transform:rotate(45deg) scale(.85)}
 .x-line i{flex:none;width:1.9rem;border-top:3px solid currentColor}
 .x-line[data-connection=implemented] i{border-top-width:1.5px}
-.x-line[data-connection=experimental] i{border-top:2px dashed currentColor}
 .x-line[data-connection=planned] i{border-top:3px dotted currentColor}
 
 /* atlas */
@@ -155,7 +154,7 @@ a.x-cell:hover{background:#ffffff14}a.x-cell:hover>svg{opacity:1}
 .pd .x-loop{background:var(--pd-dark)}
 .x-loop>ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.4rem 0}
 .x-loop li{position:relative;display:flex;flex-direction:column;gap:.2rem;padding:1.1rem 1.4rem 0 0;border-top:2px solid #fff}
-.x-loop li[data-into=verified]{border-top-width:4px}.x-loop li[data-into=experimental]{border-top-style:dashed}.x-loop li[data-into=planned]{border-top-style:dotted;border-top-width:3px}.x-loop li[data-into=implemented]{border-top-width:1.5px}
+.x-loop li[data-into=verified]{border-top-width:4px}.x-loop li[data-into=conceptual]{border-top-style:dotted}.x-loop li[data-into=planned]{border-top-style:dotted;border-top-width:3px}.x-loop li[data-into=implemented]{border-top-width:1.5px}
 .x-loop li:before{content:"";position:absolute;left:0;top:-.5rem;width:.85rem;height:.85rem;border-radius:50%;background:#fff}
 .x-loop li strong{color:#fff;font-size:1.15rem;line-height:1.35;font-weight:600}.x-loop li>span:last-child{font-size:1rem;line-height:1.5}
 .x-loop li .x-line{font-size:.9rem;order:3;margin-top:.5rem;color:#e2e4ec}

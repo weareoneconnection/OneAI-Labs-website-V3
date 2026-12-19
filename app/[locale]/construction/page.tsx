@@ -1,3 +1,4 @@
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Boxes, ClipboardList, Layers, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
@@ -242,6 +243,8 @@ export default async function ConstructionPage({ params }: PageParams) {
           </div>
         </div>
       </section>
+
+      <SystemRecord id="construction" locale={locale} />
 
       <section className="site-shell-wide section-y">
         <div className="max-w-3xl">

@@ -34,7 +34,8 @@ test("Architecture and research sources retain truthful status boundaries", () =
   const deep = read("components/v7/EditorialPages.tsx");
   for(const id of ["intelligence", "governance", "execution", "trust"]) assert.match(source,new RegExp('id: "' + id + '"'));
   assert.match(source, /OneGPU remains separate from TheOne and OneForge/);
-  assert.match(deep, /architecturePillars/);
+  assert.match(deep, /layers\.filter/);
+  assert.match(deep, /getSystem/);
   assert.match(deep, /researchEntries/);
   assert.match(deep, /boundary\[locale\]/);
   assert.match(read("data/ecosystem.ts"), /name:"OneAI Construction"/);
@@ -181,7 +182,9 @@ test("V8 research dossiers have independent bilingual routes and bounded factual
   assert.match(read("data/nav.ts"), /"\/ecosystem"/);
 });
 
-test("V8.1 homepage is a curated central constellation, not the full Atlas directory", () => {
+const starIds = (omega) => new Set(omega.starViews.flatMap((view) => view.nodes.map((node) => node.id)));
+
+test("V8.1 homepage is a curated central constellation, not the full Atlas directory", async () => {
   const home=read("components/v7/DigitalFlagship.tsx");
   const living=read("components/v8/LivingEcosystem.tsx");
   const css=read("app/v8-living.css");
@@ -189,15 +192,15 @@ test("V8.1 homepage is a curated central constellation, not the full Atlas direc
   assert.doesNotMatch(home,/IntelligenceAtlas/);
   assert.match(living,/v81-living-center/);
   assert.match(living,/OneAI/);
-  assert.match(living,/featuredIds/);
-  assert.match(living,/onehack/);
-  assert.match(living,/ai-recycle/);
-  assert.match(living,/onefield/);
-  assert.match(living,/onemind/);
-  assert.match(living,/ecosystemEntries/);
+  const shown=starIds(await import("../data/strategy/omega.ts"));
+  for (const id of ["onehack","ai-recycle","onefield","onemind","onegpu","oneyi"]) assert.ok(shown.has(id),id);
+  assert.match(home,/starMap\(locale\)/);
+  assert.match(living,/StarMap/);
   assert.match(living,/aria-pressed/);
-  assert.match(living,/独立研究/);
-  assert.match(living,/technical integration/);
+  assert.match(living,/maturityLabel/);
+  assert.match(living,/data-connection/);
+  assert.match(home,/not a claim of production integration/);
+  assert.match(home,/不代表已完成生产集成/);
   assert.match(css,/\.v81-living-center/);
   assert.match(css,/@media\(max-width:700px\)/);
   assert.match(css,/prefers-reduced-motion:reduce/);
@@ -242,7 +245,7 @@ test("V8.3 has a viewport-gated responsive energy field without invented integra
   const field = read("components/v8/LivingEnergyField.tsx");
   const style = read("app/v8-energy.css");
   assert.match(living, /LivingEnergyField/);
-  assert.match(living, /ecosystemEntries/);
+  assert.match(living, /StarMap/);
   assert.match(living, /activeIndex/);
   assert.match(living, /aria-pressed/);
   assert.match(field, /requestAnimationFrame/);
@@ -290,12 +293,12 @@ test("V8.4 stronger sculpture retains accessible, lightweight truthful ecosystem
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /max-width:700px/);
   assert.match(read("app/globals.css"), /v8-sculpture\.css/);
-  assert.match(home, /ecosystemEntries/);
+  assert.match(home, /StarMap/);
   assert.match(registry, /id:"ai-recycle", name:"AI Recycle OS", category:"research"/);
   assert.match(registry, /verifiedIntegrationEdges/);
 });
 
-test("V8.4 ecosystem completion includes OneClaw, OneMission, OneAI Bot and Trading OS", () => {
+test("V8.4 ecosystem completion includes OneClaw, OneMission, OneAI Bot and Trading OS", async () => {
   const living=read("components/v8/LivingEcosystem.tsx");
   const registry=read("data/ecosystem.ts");
   const nav=read("data/nav.ts");
@@ -303,15 +306,13 @@ test("V8.4 ecosystem completion includes OneClaw, OneMission, OneAI Bot and Trad
   const style=read("app/v8-ecosystem-complete.css");
   const sitemap=read("app/sitemap.ts");
   const bot=read("app/[locale]/oneai-bot/page.tsx");
-  const featuredMatch=living.match(/const featuredIds = \[([\s\S]*?)\] as const;/);
-  assert.ok(featuredMatch, "feature lineup exists");
-  const items=[...featuredMatch[1].matchAll(/"([^"]+)"/g)].map(x=>x[1]);
-  assert.equal(items.length,12);
-  assert.equal(new Set(items).size,12);
-  for (const id of ["oneclaw","onemission","oneai-bot","oneai-trading"]) assert.ok(items.includes(id), id);
+  const { starViews }=await import("../data/strategy/omega.ts");
+  const items=starIds({ starViews });
+  assert.ok(items.size>=16);
+  for (const view of starViews) assert.equal(new Set(view.nodes.map(node=>node.id)).size,view.nodes.length,view.id);
+  for (const id of ["oneclaw","onemission","oneai-bot","oneai-trading"]) assert.ok(items.has(id), id);
   for (const label of ["OneClaw","OneMission","OneAI Bot","OneAI Trading OS"]) assert.ok(registry.includes('name:"'+label+'"'),label);
   assert.match(registry,/id:"ai-recycle", name:"AI Recycle OS", category:"research"/);
-  assert.match(living,/String\(nodes\.length\)\.padStart\(2,"0"\)/);
   assert.match(living,/activeAngle/);
   assert.match(field,/angleRef\.current/);
   assert.doesNotMatch(field,/const directions = \[/);

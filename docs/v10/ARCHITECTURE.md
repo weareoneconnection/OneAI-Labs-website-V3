@@ -8,7 +8,7 @@
 | --- | --- |
 | `registry.ts` | 公司身份、品牌用语、战略定位、28 个系统、15 条连接、架构层、产业、未来视野、官方链接、成熟度、双语术语 |
 | `evidence.ts` | 19 条研究记录与 2 个已发布的假设 |
-| `publications.ts` | 白皮书版本。`current` 为 3.0，`previous` 为空 |
+| `publications.ts` | 白皮书版本。`current` 为 4.0，`previous` 含 3.0（在线地址 `/vision/v3`） |
 | `embodiment.ts` | 具身智能三层、闭环与安全条件 |
 | `cinema.ts` | OneVideo 的 11 个制作部门，分写现在与将来 |
 

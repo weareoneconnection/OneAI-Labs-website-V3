@@ -22,6 +22,7 @@ Last reviewed: 19 December 2026.
 | Embodied intelligence | `/research/embodied-intelligence` | `/zh/research/embodied-intelligence` |
 | Research Evidence Center | `/research/evidence` | `/zh/research/evidence` |
 | Vision white paper | `/vision` | `/zh/vision` |
+| Vision white paper V3.0 (archived) | `/vision/v3` | `/zh/vision/v3` |
 | Industries | `/industries` | `/zh/industries` |
 | Independent evidence | `/evidence` | `/zh/evidence` |
 | Products | `/products` | `/zh/products` |

@@ -1,3 +1,10 @@
+# Vision white paper V4.0 on the website
+
+- `/vision` and `/zh/vision` serve V4.0: 28 chapters, eight appendices, 33 figures, 110 references. PDFs: 127 pages in English, 117 in Chinese.
+- V3.0 moves to `/vision/v3` and `/zh/vision/v3`. Its manuscripts, figures and PDFs are unchanged, and so are the PDF addresses.
+- The evidence page lists the five hypotheses of V4.0. The horizon conditions follow Chapters 13 and 27.
+- Chapter numbers differ between editions. Appendix H of V4.0 gives the correspondence.
+
 # V9.3: Vision Ω publication release
 
 ## Added

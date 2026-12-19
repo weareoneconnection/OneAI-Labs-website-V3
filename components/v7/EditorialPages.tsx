@@ -67,7 +67,7 @@ export function ResearchEditorial({ locale }: { locale: Locale }) {
     <section className="v7-research-index" aria-labelledby="v7-research-index-heading">
       <p className="v7-deep-eyebrow">{t.researchIndex} / {String(researchEntries.length).padStart(2, "0")}</p>
       <h2 id="v7-research-index-heading">{t.researchIndex}</h2>
-      <Link className="vision-entry" href={localePath(locale, "/vision")}><strong>{locale === "zh" ? "OneAI Labs Ω 愿景白皮书" : "OneAI Labs Ω, the vision white paper"}</strong><span>{locale === "zh" ? "研究纲领与十个研究问题" : "The research programme and its ten questions"}<ArrowUpRight size={17} aria-hidden="true"/></span></Link>
+      <Link className="vision-entry" href={localePath(locale, "/vision")}><strong>{locale === "zh" ? "OneAI Labs Ω 愿景白皮书" : "OneAI Labs Ω, the vision white paper"}</strong><span>{locale === "zh" ? "研究纲领、五个假设与十个研究问题" : "The research programme, five hypotheses and ten questions"}<ArrowUpRight size={17} aria-hidden="true"/></span></Link>
       <Link className="vision-entry" href={localePath(locale, "/research/evidence")}><strong>{locale === "zh" ? "研究证据中心" : "Research evidence center"}</strong><span>{locale === "zh" ? "方法、基线、限制与负面结果" : "Methods, baselines, limits and negative results"}<ArrowUpRight size={17} aria-hidden="true"/></span></Link>
       {researchEntries.map((track,i)=><article className="v7-research-entry" key={track.id}>
         <span className="v7-research-number">0{i+1}</span>

@@ -92,11 +92,15 @@ test("No private repository, commit or excluded project is published", () => {
   }
 });
 
-test("Version 3.0 remains the current white paper until a release is approved", () => {
-  assert.equal(publications.current.version, "3.0");
-  assert.equal(publications.current.version, JSON.parse(read("content/vision/edition.json")).version);
+test("Version 4.0 is current and Version 3.0 is archived byte for byte", () => {
+  const { current, previous } = publications;
+  assert.equal(current.version, "4.0"); assert.deepEqual(previous.map((item) => [item.version, item.path]), [["3.0", "/vision/v3"]]);
+  for (const [item, path] of [[current, "content/vision/v4/edition.json"], [previous[0], "content/vision/edition.json"]]) {
+    const edition = JSON.parse(read(path)); assert.equal(item.version, edition.version); assert.equal(item.date, edition.date);
+    for (const locale of ["en", "zh"]) { assert.equal(item.files[locale], edition[locale].file); assert.ok(item.title[locale].endsWith(edition[locale].subtitle)); }
+  }
   const expected = { en: "6c18a2d55019b60fe31c6cf2003c241f1e5988b0465b49ec7f39605d57fc6d5f", zh: "501f7ddb5085e21b0e7f8674b688daf6ccea76070c76cee994b503a23317990c" };
-  for (const locale of ["en", "zh"]) assert.equal(createHash("sha256").update(readFileSync(join(root, "public/whitepapers", publications.current.files[locale]))).digest("hex"), expected[locale]);
+  for (const locale of ["en", "zh"]) assert.equal(createHash("sha256").update(readFileSync(join(root, "public/whitepapers", previous[0].files[locale]))).digest("hex"), expected[locale]);
 });
 
 test("Navigation, sitemap and routes agree", () => {

@@ -2,7 +2,7 @@
 // so that they cannot drift from the paper. usage: node v4/registers.mjs (from publication/)
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url)), docs = path.join(here, "docs"); fs.mkdirSync(docs, { recursive: true });
-const src = Object.fromEntries(["EN", "ZH"].map((l) => [l, fs.readFileSync(path.join(here, `manuscript/ONEAI_LABS_VISION_WHITEPAPER_V4_${l}.md`), "utf8")]));
+const src = Object.fromEntries(["EN", "ZH"].map((l) => [l, fs.readFileSync(path.join(here, `../../content/vision/v4/ONEAI_LABS_VISION_WHITEPAPER_V4_${l}.md`), "utf8")]));
 const blocks = (s, kind) => [...s.matchAll(new RegExp(`^:::${kind} (\\S+) \\| (.+)\\n([\\s\\S]*?)\\n:::$`, "gm"))].map(([, n, title, body]) => ({ n, title, rows: body.split("\n").map((r) => r.replace(/^- /, "").split(" | ")) }));
 const NAMES = { V: ["Verified", "已验证"], I: ["Implemented", "已实现"], R: ["Research", "研发中"], P: ["Planned", "计划中"], L: ["Long-term research", "长期研究"], U: ["Ultimate vision", "终极愿景"] };
 const label = (s, i) => s.replace(/\{([VIRPLU])\}/g, (_, k) => `[${NAMES[k][i]}]`);

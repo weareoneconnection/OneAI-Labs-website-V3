@@ -20,11 +20,11 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "OneAI Construction · Intelligence for the Built World",
+    title: "OneAI Construction: AI for BIM, Schedules and Site Evidence",
     description: "Construction OS and Construction Twin — BIM, schedules, documents, field evidence and agents in one governed project intelligence system, built on the OneAI platform."
   },
   zh: {
-    title: "OneAI Construction · 面向建成环境的智能",
+    title: "OneAI Construction：面向 BIM、进度与现场证据的 AI",
     description: "Construction OS 与 Construction Twin——把 BIM、进度、文档、现场证据与 Agent 收进同一套受治理的项目智能系统，构建于 OneAI 平台之上。"
   }
 };

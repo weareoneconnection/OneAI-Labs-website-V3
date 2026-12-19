@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articles } from "@/data/insights";
 import { site } from "@/lib/constants";
 import { localePath, locales } from "@/lib/i18n";
 
@@ -12,6 +13,7 @@ const routes = [
   "/research/onehack",
   "/research/embodied-intelligence",
   "/research/evidence",
+  "/insights",
   "/ecosystem",
   "/core",
   "/forge",
@@ -45,21 +47,18 @@ const routes = [
   "/terms"
 ];
 
-// Only stamp routes whose source copy was actually reviewed and changed.
-// Never pretend every historical page was refreshed in the current release.
-const V10_ROUTES = new Set(["/", "/platform", "/research", "/research/oneyi", "/research/embodied-intelligence", "/research/evidence", "/ecosystem", "/forge", "/ai-recycle", "/video", "/industries", "/products", "/vision", "/vision/v3", "/contact", "/company"]);
-const UPDATED_ROUTES = new Set(["/field", "/theone"]);
-const V10_DATE = new Date("2026-12-19T00:00:00.000Z");
-const V6_COPY_DATE = new Date("2026-12-12T00:00:00.000Z");
+// The day the content of each page last changed. Search engines ignore dates that are always "today",
+// so move one only when that page's own copy changes.
+const CHANGED = "2026-12-19";
+const OLDER: Record<string, string> = {"/careers": "2026-09-28", "/privacy": "2026-09-28", "/terms": "2026-09-28", "/studio": "2026-09-28"};
+const changed = (route: string) => new Date(`${OLDER[route] ?? CHANGED}T00:00:00.000Z`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.flatMap((route) =>
+  const dates = new Map(articles.map((item) => [`/insights/${item.slug}`, new Date(`${item.updated ?? item.published}T00:00:00.000Z`)]));
+  return [...routes, ...dates.keys()].flatMap((route) =>
     locales.map((locale) => ({
       url: `${site.url}${localePath(locale, route) === "/" ? "" : localePath(locale, route)}`,
-      ...(UPDATED_ROUTES.has(route) ? { lastModified: V6_COPY_DATE } : {}),
-      ...(V10_ROUTES.has(route) ? { lastModified: V10_DATE } : {}),
-      changeFrequency: "weekly" as const,
-      priority: route === "/" ? 1 : 0.7,
+      lastModified: dates.get(route) ?? changed(route),
       alternates: {
         languages: {
           en: `${site.url}${localePath("en", route) === "/" ? "" : localePath("en", route)}`,

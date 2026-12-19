@@ -28,7 +28,8 @@ export function pageMetadata(
         en: localePath("en", path),
         "zh-CN": localePath("zh", path),
         "x-default": localePath("en", path)
-      }
+      },
+      types: { "application/rss+xml": localePath(locale, "/feed.xml") }
     },
     openGraph: {
       title: `${title} | ${site.name}`,

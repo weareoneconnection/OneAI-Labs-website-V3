@@ -23,7 +23,8 @@ export const navEntries: NavEntry[] = [
     { label: { en: "AI Recycle OS", zh: "AI Recycle OS" }, href: "/ai-recycle", hint: { en: "Research & development", zh: "正在研发" } },
     { label: { en: "OneHack research", zh: "OneHack 研究" }, href: "/research/onehack" },
     { label: { en: "Embodied intelligence", zh: "具身智能" }, href: "/research/embodied-intelligence" },
-    { label: { en: "Research evidence center", zh: "研究证据中心" }, href: "/research/evidence" }
+    { label: { en: "Research evidence center", zh: "研究证据中心" }, href: "/research/evidence" },
+    { label: { en: "Articles", zh: "文章" }, href: "/insights" }
   ] },
   { label: { en: "Products", zh: "产品" }, items: [
     { label: { en: "All products", zh: "所有产品" }, href: "/products" },

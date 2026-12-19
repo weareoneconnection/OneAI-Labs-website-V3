@@ -6,6 +6,8 @@ import "../globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollFocus } from "@/components/layout/ScrollFocus";
 import { Footer } from "@/components/layout/Footer";
+import { ReferralTracker } from "@/components/analytics/ReferralTracker";
+import { organizationSchema, websiteSchema } from "@/lib/identity";
 import { site } from "@/lib/constants";
 import { htmlLang, isLocale, locales, type Locale } from "@/lib/i18n";
 
@@ -33,8 +35,8 @@ export function generateStaticParams() {
 }
 
 const rootDescription: Record<Locale, string> = {
-  en: "ONEAI LABS SDN. BHD. develops intelligence infrastructure for governed AI work, connecting models, cognitive control, durable execution, consent, trusted memory and independently verifiable evidence.",
-  zh: "ONEAI LABS SDN. BHD. 构建面向真实工作的智能基础设施，连接模型、认知治理、持久执行、授权与可信记忆及独立验证证据。"
+  en: "OneAI Labs builds TheOne, an AI agent workspace with human approval, and publishes research on LLM inference, reasoning and optimisation, including the results that failed.",
+  zh: "OneAI Labs 开发由人批准关键行动的 AI 智能体工作空间 TheOne，并公开大模型推理、推理协作与优化研究，包括失败的结果。"
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -48,7 +50,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       template: "%s | OneAI Labs"
     },
     description: rootDescription[locale],
-    keywords: ["OneAI Labs", "Governed AI", "AI SaaS", "AI Agent Systems", "OneAI Core", "OneForge", "TheOne", "OneMission", "OneClaw", "OneField", "OneMind research", "OneGPU research", "AI operating platform", "durable missions", "independent verification", "enterprise AI", "AI agents", "OneVideo", "OneYi", "Embodied intelligence", "Construction AI"],
     metadataBase: new URL(site.url),
     verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
       ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
@@ -73,37 +74,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     }
   };
 }
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  legalName: site.legalName,
-  url: site.url,
-  email: site.email,
-  description: "Intelligence infrastructure for real-world AI: model access, governed control, durable work, trusted memory and independent verification.",
-  foundingDate: "2026-05-18",
-  identifier: site.registrationNo,
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: site.jurisdiction
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    email: site.email,
-    url: `${site.url}/contact`
-  }
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: site.name,
-  url: site.url,
-  publisher: { "@type": "Organization", name: site.name, url: site.url },
-  inLanguage: ["en", "zh-CN"]
-};
 
 export default async function RootLayout({
   children,
@@ -133,7 +103,7 @@ export default async function RootLayout({
         <main>{children}</main>
         <ScrollFocus />
         <Footer locale={locale} />
-        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+        {gaId ? <><GoogleAnalytics gaId={gaId} /><ReferralTracker locale={locale} /></> : null}
       </body>
     </html>
   );

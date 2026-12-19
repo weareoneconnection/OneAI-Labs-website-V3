@@ -19,6 +19,7 @@
 @import "./vision.css";
 @import "./v10.css";
 @import "./omega.css";
+@import "./insights.css";
 
 @config "../tailwind.config.ts";
 @source "../app/**/*.{ts,tsx}";

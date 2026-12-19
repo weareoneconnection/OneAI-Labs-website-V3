@@ -9,11 +9,11 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "Evidence & Verification",
+    title: "AI Agent Evidence and Independent Verification",
     description: "How OneAI Labs separates durable execution, independent verification, shared evidence and controlled evolution — with an honest OneForge control-plane snapshot."
   },
   zh: {
-    title: "证据与验证",
+    title: "AI 智能体的证据与独立验证",
     description: "OneAI Labs 如何分离持久执行、独立验证、共享证据与受控进化，并提供诚实的 OneForge 控制平面快照。"
   }
 };

@@ -107,7 +107,7 @@ test("Navigation, sitemap and routes agree", () => {
   const sitemap = read("app/sitemap.ts"), dynamic = read("app/[locale]/research/[project]/page.tsx");
   const groups = Object.fromEntries(navigation.map((item) => [item.label.en, (item.items ?? []).map((entry) => entry.label.en)]));
   assert.deepEqual(Object.keys(groups), ["Discover", "Technology", "Research", "Products", "Developers", "Company"]);
-  assert.deepEqual(groups.Research, ["Research frontiers", "OneMind", "OneGPU", "OneYi", "AI Recycle OS", "OneHack research", "Embodied intelligence", "Research evidence center"]);
+  assert.deepEqual(groups.Research, ["Research frontiers", "OneMind", "OneGPU", "OneYi", "AI Recycle OS", "OneHack research", "Embodied intelligence", "Research evidence center", "Articles"]);
   for (const item of navigation.flatMap((entry) => entry.items ?? [entry])) {
     if (!item.href || item.href.startsWith("http")) continue;
     const path = item.href.split("#")[0]; if (path === "/") continue;

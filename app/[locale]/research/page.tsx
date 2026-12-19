@@ -4,8 +4,8 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 export async function generateMetadata({ params }: PageParams) {
   const { locale } = await params;
   return pageMetadata(locale, "/research", {
-    en: { title: "Research · OneAI Labs", description: "Research frontiers in cognition, AI compute and specialized intelligent systems with explicit validation boundaries." },
-    zh: { title: "研究前沿 · OneAI Labs", description: "探索认知系统、AI 计算与专业智能研究，以及尚待验证的关键边界。" }
+    en: { title: "AI Research: Inference, Reasoning and Optimization", description: "OneAI Labs research on LLM inference, multi-model reasoning, optimization, security and digital humans, with the maturity and open question of each project." },
+    zh: { title: "AI 研究：推理、认知与优化", description: "OneAI Labs 在大模型推理、多模型认知、优化、安全与数字人方面的研究，并写明每个项目的成熟度与待解问题。" }
   });
 }
 export default async function ResearchPage({ params }: PageParams) {

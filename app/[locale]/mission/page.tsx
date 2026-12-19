@@ -9,8 +9,8 @@ import { site } from "@/lib/constants";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
-  en: { title: "OneMission · Durable Mission and Work Runtime", description: "OneMission turns governed plans into durable task graphs, assignments, leases, approvals, retries and independently verifiable completion." },
-  zh: { title: "OneMission · 持久化使命与工作运行时", description: "OneMission 把受治理计划变成持久任务图、分配、租约、审批、重试与可独立验证的完成结果。" }
+  en: { title: "OneMission: Durable Task Runtime for AI Agents", description: "OneMission turns governed plans into durable task graphs, assignments, leases, approvals, retries and independently verifiable completion." },
+  zh: { title: "OneMission：AI 智能体的持久任务运行时", description: "OneMission 把受治理计划变成持久任务图、分配、租约、审批、重试与可独立验证的完成结果。" }
 };
 
 const content = {

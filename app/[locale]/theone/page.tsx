@@ -19,20 +19,22 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
+import { PlainAnswers } from "@/components/insights/PlainAnswers";
 import { TheOneFlagship, TheOneActions } from "@/components/v9/TheOneFlagship";
 
 import { theOneCapabilities, theOneSystemRoles } from "@/data/theone";
 import { site } from "@/lib/constants";
+import { organizationId, websiteId } from "@/lib/identity";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "TheOne · Beyond Answers. Into Action.",
-    description: "TheOne is OneAI Labs' governed AI operating system for coding, research, documents, voice, goals and automations."
+    title: "TheOne: AI Agent Workspace with Human Approval",
+    description: "TheOne is an AI agent workspace for coding, research, documents and ongoing tasks. It asks before consequential actions and keeps a record of the work."
   },
   zh: {
-    title: "TheOne · 不止回答，开始行动",
-    description: "TheOne 是 OneAI Labs 面向编程、调研、文档、语音、目标与自动化的受治理 AI 操作系统。"
+    title: "TheOne：由人批准关键行动的 AI 智能体工作空间",
+    description: "TheOne 是用于编程、调研、文档与持续任务的 AI 智能体工作空间，在重要行动之前请求许可，并保留工作记录。"
   }
 };
 
@@ -213,8 +215,8 @@ export default async function TheOnePage({ params }: PageParams) {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web, macOS, Windows",
     description: meta[locale].description,
-    creator: { "@type": "Organization", name: site.name, url: site.url },
-    isPartOf: { "@type": "WebSite", name: site.name, url: site.url }
+    creator: { "@id": organizationId },
+    isPartOf: { "@id": websiteId }
   };
 
   return (
@@ -223,6 +225,7 @@ export default async function TheOnePage({ params }: PageParams) {
 
       <TheOneFlagship locale={locale} detail />
       <TheOneActions locale={locale} detail />
+      <PlainAnswers id="theone" locale={locale} />
 
       <section className="border-b border-white/10 bg-white/[0.025]">
         <div className="site-shell-wide section-y">

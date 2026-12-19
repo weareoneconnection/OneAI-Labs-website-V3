@@ -1,4 +1,4 @@
-import { figureMeta, figureSrc } from "@/lib/vision/load";
+import { figureMeta, figureSrc, type EditionId } from "@/lib/vision/load";
 import { inline, STATUS, type Block, type Inline as InlineToken, type StatusCode } from "@/lib/vision/parse.mjs";
 import type { Locale } from "@/lib/i18n";
 
@@ -20,9 +20,9 @@ export function Inline({ text, locale }: { text: string; locale: Locale }) {
   return <>{inline(text).map(render)}</>;
 }
 
-export function VisionFigure({ n, id, locale }: { n: number; id: string; locale: Locale }) {
-  const meta = figureMeta(n);
-  const src = figureSrc(n, locale);
+export function VisionFigure({ n, id, locale, edition }: { n: number; id: string; locale: Locale; edition: EditionId }) {
+  const meta = figureMeta(n, edition);
+  const src = figureSrc(n, locale, edition);
   const zh = locale === "zh";
   const label = zh ? `图 ${n}` : `Figure ${n}`;
   return <figure id={id} className={meta.dark ? "vp-figure vp-figure-dark" : "vp-figure"}>
@@ -35,7 +35,7 @@ export function VisionFigure({ n, id, locale }: { n: number; id: string; locale:
   </figure>;
 }
 
-export function VisionBlock({ block, locale }: { block: Block; locale: Locale }) {
+export function VisionBlock({ block, locale, edition }: { block: Block; locale: Locale; edition: EditionId }) {
   const zh = locale === "zh";
   const t = (text: string) => <Inline text={text} locale={locale} />;
   switch (block.type) {
@@ -43,7 +43,7 @@ export function VisionBlock({ block, locale }: { block: Block; locale: Locale })
     case "h3": return <h3 id={block.id}>{t(block.text)}<a className="vp-anchor" href={`#${block.id}`} aria-label={zh ? "本节链接" : "Link to this section"}>#</a></h3>;
     case "ul": return <ul>{block.items.map((item, i) => <li key={i}>{t(item)}</li>)}</ul>;
     case "ol": return <ol>{block.items.map((item, i) => <li key={i}>{t(item)}</li>)}</ol>;
-    case "figure": return <VisionFigure n={block.n} id={block.id} locale={locale} />;
+    case "figure": return <VisionFigure n={block.n} id={block.id} locale={locale} edition={edition} />;
     case "table": {
       const caption = block.number ? (zh ? `表 ${block.number}` : `Table ${block.number}`) : undefined;
       return <div className="vp-table" id={block.id ?? undefined} role="group" tabIndex={0} aria-label={caption ?? (zh ? "表格" : "Table")}>

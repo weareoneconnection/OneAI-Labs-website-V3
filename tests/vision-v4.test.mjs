@@ -1,16 +1,16 @@
-// Version 4.0 is prepared under publication/v4. The website keeps serving Version 3.0 until a separate release.
+// Version 4.0 is the current edition. Version 3.0 stays available, unchanged, at /vision/v3.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { test } from "node:test";
 import { parseManuscript, inline } from "../lib/vision/parse.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const langs = ["en", "zh"], base = "publication/v4";
-const source = Object.fromEntries(langs.map((l) => [l, read(`${base}/manuscript/ONEAI_LABS_VISION_WHITEPAPER_V4_${l.toUpperCase()}.md`)]));
+const langs = ["en", "zh"], base = "publication/v4", content = "content/vision/v4", figures = "public/vision/v4/figures";
+const source = Object.fromEntries(langs.map((l) => [l, read(`${content}/ONEAI_LABS_VISION_WHITEPAPER_V4_${l.toUpperCase()}.md`)]));
 const doc = Object.fromEntries(langs.map((l) => [l, parseManuscript(source[l])]));
 const chapters = (l) => doc[l].parts.flatMap((part) => part.chapters);
 const blocks = (l) => chapters(l).flatMap((chapter) => chapter.blocks);
-const figure = (l, n) => read(`${base}/figures/${l}/fig-${String(n).padStart(2, "0")}.svg`);
+const figure = (l, n) => read(`${figures}/${l}/fig-${String(n).padStart(2, "0")}.svg`);
 
 test("V4 has six parts, 28 chapters and eight appendices in both languages", () => {
   for (const l of langs) {
@@ -42,10 +42,10 @@ test("V4 internal links resolve, and five hypotheses and eight stages are presen
 });
 
 test("V4 figures are complete, safe, and hardware concepts are marked", () => {
-  const captions = JSON.parse(read(`${base}/figures.json`));
+  const captions = JSON.parse(read(`${content}/figures.json`));
   assert.equal(Object.keys(captions).length, 33);
   for (const l of langs) {
-    assert.equal(readdirSync(new URL(`../${base}/figures/${l}`, import.meta.url)).filter((f) => f.endsWith(".svg")).length, 33);
+    assert.equal(readdirSync(new URL(`../${figures}/${l}`, import.meta.url)).filter((f) => f.endsWith(".svg")).length, 33);
     for (let n = 1; n <= 33; n++) { assert.doesNotMatch(figure(l, n), /<script|onload=|<image|https?:\/\/(?!www\.w3\.org)/i); assert.ok(captions[n][l].length > 8); }
   }
   for (const n of [14, 22, 23, 24]) { assert.match(figure("en", n), /CONCEPTUAL ILLUSTRATION/i); assert.match(figure("zh", n), /概念示意图/); }
@@ -70,8 +70,18 @@ test("the public evidence registry has 30 complete entries and no private commit
   for (const text of [csv, md]) assert.deepEqual([...text.matchAll(/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g)].map((m) => m[0]).filter((hash) => !open.has(hash)), []);
 });
 
-test("V4 PDFs exist, and the website still serves V3", () => {
-  const edition = JSON.parse(read(`${base}/edition.json`)); assert.equal(edition.version, "4.0");
-  for (const l of langs) { const url = new URL(`../${base}/pdf/${edition[l].file}`, import.meta.url); assert.ok(existsSync(url)); assert.ok(statSync(url).size > 1e6); assert.equal(readFileSync(url).subarray(0, 5).toString(), "%PDF-"); }
-  assert.equal(JSON.parse(read("content/vision/edition.json")).version, "3.0");
+test("the website offers V4 and keeps V3 at its own address", () => {
+  const edition = JSON.parse(read(`${content}/edition.json`)); assert.equal(edition.version, "4.0");
+  for (const l of langs) { const url = new URL(`../public/whitepapers/${edition[l].file}`, import.meta.url); assert.ok(statSync(url).size > 1e6); assert.equal(readFileSync(url).subarray(0, 5).toString(), "%PDF-"); assert.ok(existsSync(new URL(`../public/vision/v4/og-${l}.png`, import.meta.url))); }
+  assert.match(read("app/[locale]/vision/page.tsx"), /id="v4"/); assert.match(read("app/[locale]/vision/v3/page.tsx"), /id="v3"/);
+  assert.match(read("lib/vision/load.ts"), /CURRENT: EditionId = "v4"/);
+  assert.match(read("app/sitemap.ts"), /"\/vision\/v3"/);
+});
+
+test("the hypotheses shown on the evidence page are quoted from Appendix B", () => {
+  const data = read("data/strategy/evidence.ts").split("export const hypotheses")[1];
+  for (const l of langs) for (const item of blocks(l).filter((b) => b.type === "rq" && b.n.startsWith("H"))) {
+    assert.ok(data.includes(`/vision#${item.id}`));
+    for (const row of [2, 5]) assert.ok(data.includes(item.rows[row][1]), `${l} ${item.n} ${item.rows[row][0]}`);
+  }
 });

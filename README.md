@@ -97,7 +97,8 @@ export const site = {
 - `/research` - Research frontiers; OneMind, OneGPU, OneYi, OneHack, embodied intelligence
 - `/research/evidence` - Research Evidence Center
 - `/ai-recycle` - AI Recycle OS research
-- `/vision` - Vision white paper, editions and checksums
+- `/vision` - Vision white paper V4.0, editions and checksums
+- `/vision/v3` - Archived edition V3.0
 - `/industries` - Industries
 - `/core` - OneAI Core details
 - `/forge` - OneForge capability control plane

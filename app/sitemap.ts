@@ -34,6 +34,7 @@ const routes = [
   "/pricing",
   "/company",
   "/vision",
+  "/vision/v3",
   "/careers",
   "/contact",
   "/trading",
@@ -46,7 +47,7 @@ const routes = [
 
 // Only stamp routes whose source copy was actually reviewed and changed.
 // Never pretend every historical page was refreshed in the current release.
-const V10_ROUTES = new Set(["/", "/platform", "/research", "/research/oneyi", "/research/embodied-intelligence", "/research/evidence", "/ecosystem", "/forge", "/ai-recycle", "/video", "/industries", "/products", "/vision", "/contact", "/company"]);
+const V10_ROUTES = new Set(["/", "/platform", "/research", "/research/oneyi", "/research/embodied-intelligence", "/research/evidence", "/ecosystem", "/forge", "/ai-recycle", "/video", "/industries", "/products", "/vision", "/vision/v3", "/contact", "/company"]);
 const UPDATED_ROUTES = new Set(["/field", "/theone"]);
 const V10_DATE = new Date("2026-12-19T00:00:00.000Z");
 const V6_COPY_DATE = new Date("2026-12-12T00:00:00.000Z");

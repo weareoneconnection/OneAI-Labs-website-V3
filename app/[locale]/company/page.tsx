@@ -22,11 +22,11 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "Company",
+    title: "AI Company in Malaysia: What We Build",
     description: `${site.legalName} builds AI infrastructure and applied intelligence systems — the OneAI operating platform, and the businesses that run on it.`
   },
   zh: {
-    title: "公司",
+    title: "马来西亚人工智能公司：我们做什么",
     description: `${site.legalName} 构建 AI 基础设施与应用智能系统——OneAI 运行平台，以及跑在它上面的业务。`
   }
 };

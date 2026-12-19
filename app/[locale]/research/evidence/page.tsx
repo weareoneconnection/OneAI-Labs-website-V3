@@ -7,8 +7,8 @@ import { localePath } from "@/lib/i18n";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
-  en: { title: "Research Evidence Center", description: "Benchmarks, technical records, negative results and hypotheses from OneAI Labs research, each with its method, hardware, baseline and limits." },
-  zh: { title: "研究证据中心", description: "OneAI Labs 研究的基准测试、技术记录、负面结果与假设，每一项都写明方法、硬件、基线与限制。" }
+  en: { title: "AI Research Evidence: Benchmarks and Failed Results", description: "Benchmarks, technical records, negative results and hypotheses from OneAI Labs research, each with its method, hardware, baseline and limits." },
+  zh: { title: "AI 研究证据：基准测试与失败结果", description: "OneAI Labs 研究的基准测试、技术记录、负面结果与假设，每一项都写明方法、硬件、基线与限制。" }
 };
 export async function generateMetadata({ params }: PageParams) {
   const { locale } = await params;

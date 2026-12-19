@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { PlainAnswers } from "@/components/insights/PlainAnswers";
 import { SystemRecord } from "@/components/omega/SystemRecord";
 import { ProductSignature } from "@/components/v9/ProductSignature";
 import { dossiers, statusLabels, type DossierId, type Status, type Step } from "@/data/dossiers";
@@ -35,6 +36,8 @@ export function ProductDossier({ id, locale, figure, context }: { id: DossierId;
       </div>
       <div className="pd-art" aria-hidden="true"><ProductSignature project={id} /></div>
     </header>
+
+    {(id === "onegpu" || id === "onemind" || id === "oneforge") && <PlainAnswers id={id} locale={locale} />}
 
     <section className="pd-flow" aria-labelledby="pd-flow">
       <div className="pd-head"><h2 id="pd-flow">{t.flow.title}</h2><p>{t.flow.body}</p></div>

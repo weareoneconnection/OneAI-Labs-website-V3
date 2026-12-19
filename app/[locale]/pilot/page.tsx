@@ -8,11 +8,11 @@ import { site } from "@/lib/constants";
 
 const meta = {
   en: {
-    title: "30-Day Governed Agent Pilot",
+    title: "30-Day AI Agent Pilot for One Business Workflow",
     description: "A scoped 30-day pilot for one operational workflow, with authority boundaries, durable execution, independent verification and an evidence-backed outcome review."
   },
   zh: {
-    title: "30 天受治理 Agent 试点",
+    title: "30 天 AI 智能体试点：从一个业务流程开始",
     description: "围绕一个真实业务流程开展 30 天试点，包含权限边界、持久执行、独立验证和有证据支撑的结果复盘。"
   }
 };

@@ -8,8 +8,8 @@ import { site } from "@/lib/constants";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
-  en: { title: "OneField · Trusted Memory & Coordination", description: "OneField provides a tenant-scoped memory graph, consent-gated knowledge, revocable access and evidence references for governed AI systems." },
-  zh: { title: "OneField · 可信记忆与协作基础设施", description: "OneField 通过租户隔离记忆图谱、Consent 授权、可撤销知识读取与验证证据引用，构建可信协作基础设施。" }
+  en: { title: "OneField: Consent-Based Memory for AI Agents", description: "OneField provides a tenant-scoped memory graph, consent-gated knowledge, revocable access and evidence references for governed AI systems." },
+  zh: { title: "OneField：以同意为前提的 AI 智能体记忆", description: "OneField 通过租户隔离记忆图谱、Consent 授权、可撤销知识读取与验证证据引用，构建可信协作基础设施。" }
 };
 
 const content = {

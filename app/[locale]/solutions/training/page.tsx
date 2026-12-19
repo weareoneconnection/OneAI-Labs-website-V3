@@ -19,11 +19,11 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "Enterprise AI Training",
+    title: "LLM Fine-Tuning Service, Starting with Your Baseline",
     description: "Assessment-first model training: we look at your data and your baseline, tell you whether fine-tuning will actually beat it, and show the evaluation that decides."
   },
   zh: {
-    title: "企业 AI 训练",
+    title: "大模型微调服务：从你的基线开始",
     description: "以评估开始的模型训练：先看你的数据和基线，判断微调到底能不能赢过它，并把做出这个判断的评测过程给你看。"
   }
 };

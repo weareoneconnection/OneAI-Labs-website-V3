@@ -19,11 +19,11 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "AI Agent Development",
+    title: "AI Agent Development, Starting with an Assessment",
     description: "Assessment-first AI agent engagements: we scope what you want an agent to do, tell you whether it is worth building, and only then talk about a pilot."
   },
   zh: {
-    title: "AI 智能体开发",
+    title: "AI 智能体开发：从评估开始",
     description: "以评估开始的 AI 智能体合作：先厘清你想让智能体做什么，给出值不值得做的结论，可行才谈试点。"
   }
 };

@@ -7,11 +7,11 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "Pricing · Commercial API Access and Cost Controls",
+    title: "OneAI Core API Pricing: Free, Pro, Team and Enterprise",
     description: "OneAI Core pricing is built around commercial API access: model routing, structured outputs, customer usage, billing and cost guardrails. Free, Pro, Team and Enterprise plans."
   },
   zh: {
-    title: "定价 · 商业 API 访问与成本控制",
+    title: "OneAI Core API 定价：Free、Pro、Team 与 Enterprise",
     description: "OneAI Core 的定价围绕商业 API 访问设计：模型路由、结构化输出、客户用量、计费和成本护栏。提供 Free、Pro、Team 和 Enterprise 套餐。"
   }
 };

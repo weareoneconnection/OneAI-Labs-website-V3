@@ -7,11 +7,11 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "Trust Center · Security, Governance and Compliance",
+    title: "AI Security and Governance: What Is in Place",
     description: "What OneAI Labs actually has in place today for security, AI governance, data handling, reliability and compliance — stated plainly, including what is not yet certified."
   },
   zh: {
-    title: "Trust Center · 安全、治理与合规",
+    title: "AI 安全与治理：目前已经做到的",
     description: "OneAI Labs 在安全、AI 治理、数据处理、可靠性与合规方面目前真正具备的东西——直接说清楚，包括尚未认证的部分。"
   }
 };

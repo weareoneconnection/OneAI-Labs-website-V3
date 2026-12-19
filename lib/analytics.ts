@@ -15,7 +15,8 @@ export const analyticsEvents = {
   contactFormError: "contact_form_error",
   missionDemoScenarioSelect: "mission_demo_scenario_select",
   missionDemoStepSelect: "mission_demo_step_select",
-  pricingView: "pricing_view"
+  pricingView: "pricing_view",
+  searchReferral: "search_referral"
 } as const;
 
 export type AnalyticsEventName = (typeof analyticsEvents)[keyof typeof analyticsEvents];

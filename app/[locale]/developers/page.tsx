@@ -23,8 +23,8 @@ const copy = {
 export async function generateMetadata({ params }: PageParams) {
   const { locale } = await params;
   return pageMetadata(locale, "/developers", {
-    en: { title: "Developers · OneAI Labs", description: "Explore OneAI API interfaces for generation, chat completion and model discovery." },
-    zh: { title: "开发者 · OneAI Labs", description: "探索 OneAI API 的生成、对话与模型目录接口。" }
+    en: { title: "LLM API for Developers: Generation, Chat and Models", description: "Explore OneAI API interfaces for generation, chat completion and model discovery." },
+    zh: { title: "面向开发者的大模型 API：生成、对话与模型目录", description: "探索 OneAI API 的生成、对话与模型目录接口。" }
   });
 }
 

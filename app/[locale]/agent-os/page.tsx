@@ -6,12 +6,12 @@ import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const meta = {
   en: {
-    title: "OneAI Agent Systems · Govern, Persist, Execute and Prove",
-    description: "TheOne, OneMission, OneClaw and OneField turn Core-powered intelligence into durable, governed and independently verifiable work."
+    title: "AI Agent Orchestration: Approval, Execution and Verification",
+    description: "How TheOne, OneMission, OneClaw and OneField divide the work of an AI agent: who decides, who acts, what is remembered and who checks the result."
   },
   zh: {
-    title: "OneAI Agent 系统 · 治理、持久、执行与验证",
-    description: "TheOne、OneMission、OneClaw 与 OneField 把 Core 驱动的智能变成持久、受治理且可独立验证的工作。"
+    title: "AI 智能体编排：审批、执行与验证",
+    description: "了解 TheOne、OneMission、OneClaw 与 OneField 如何分担智能体的工作：由谁决定、由谁执行、记住什么，以及由谁检查结果。"
   }
 };
 

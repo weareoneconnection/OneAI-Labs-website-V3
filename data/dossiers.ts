@@ -161,7 +161,7 @@ export const dossiers: Record<DossierId, Record<Locale, Dossier>> = {
         items: [
           { name: "Open model families", text: "Qwen, Llama, Mistral, Phi and Gemma, plus the mixture-of-experts Mixtral and Qwen models.", status: "implemented" },
           { name: "Local API", text: "An OpenAI-compatible server on your own machine, with streaming, tool calls and concurrent requests.", status: "implemented" },
-          { name: "Stated precision", text: "An exact mode, and a faster mode with published error limits.", status: "implemented" },
+          { name: "Stated precision", text: "An exact mode, and a faster one with a declared error limit. A third, faster still, is refused for release.", status: "implemented" },
           { name: "LoRA fine-tuning", text: "Trains adapters through PyTorch and runs them on any supported backend.", status: "implemented" },
           { name: "NVIDIA, AMD and several machines", text: "The code paths exist. They have not yet been run on NVIDIA or AMD hardware.", status: "research" },
           { name: "OneYi", text: "Searches for faster configurations. Its candidates must pass the same gate.", status: "research" }
@@ -191,7 +191,7 @@ export const dossiers: Record<DossierId, Record<Locale, Dossier>> = {
         items: [
           "There is no chip, FPGA result, or measured area, power or clock speed.",
           "Performance comes from one device and one model.",
-          "It is not integrated into TheOne or OneForge.",
+          "It is not integrated into TheOne or OneForge. Its link to the Digital Human has been tested without a GPU or a real model.",
           "Production use still needs hardware and operations approval."
         ],
         next: "Next come repeat measurements by others, on different machines and real workloads."
@@ -231,7 +231,7 @@ export const dossiers: Record<DossierId, Record<Locale, Dossier>> = {
         items: [
           { name: "开放模型家族", text: "支持 Qwen、Llama、Mistral、Phi 与 Gemma，以及混合专家模型 Mixtral 和 Qwen。", status: "implemented" },
           { name: "本地接口", text: "在自己的机器上提供兼容 OpenAI 的服务，支持流式输出、工具调用与并发请求。", status: "implemented" },
-          { name: "写明的精度", text: "提供精确模式，以及公布误差上限的较快模式。", status: "implemented" },
+          { name: "写明的精度", text: "提供精确模式，以及声明误差上限的较快模式。第三种模式更快，但不予发布。", status: "implemented" },
           { name: "LoRA 微调", text: "通过 PyTorch 训练适配器，并可在任一受支持的后端运行。", status: "implemented" },
           { name: "NVIDIA、AMD 与多机运行", text: "代码路径已有，尚未在 NVIDIA 或 AMD 硬件上实际运行。", status: "research" },
           { name: "OneYi", text: "寻找更快的配置，其候选必须通过同一道门禁。", status: "research" }
@@ -261,7 +261,7 @@ export const dossiers: Record<DossierId, Record<Locale, Dossier>> = {
         items: [
           "没有芯片，没有 FPGA 结果，也没有实测的面积、功耗或频率。",
           "性能数据来自一台设备和一个模型。",
-          "目前没有接入 TheOne 或 OneForge。",
+          "目前没有接入 TheOne 或 OneForge。它与 Digital Human 的连接只在没有 GPU、没有真实模型的条件下测试过。",
           "用于生产仍需硬件与运维方面的批准。"
         ],
         next: "下一步是由他人在不同机器和真实工作负载上重复测量。"

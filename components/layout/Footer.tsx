@@ -38,7 +38,7 @@ export function Footer({locale}:{locale:Locale}) {
       <a href={`mailto:${site.email}`}>{site.email}</a>
       <div className="flex flex-wrap gap-5">
         <a href={site.waocUrl} target="_blank" rel="noopener noreferrer">We Are One Connection</a>
-        <a href="https://x.com/WAOConnectOne" target="_blank" rel="noopener noreferrer">X @WAOConnectOne</a>
+        <a href="https://x.com/WAOConnectOne" target="_blank" rel="noopener noreferrer">{locale === "zh" ? "OneAI Labs 官方 X" : "OneAI Labs on X"}</a>
         <a href="https://t.me/WAOCGlobalCommunity" target="_blank" rel="noopener noreferrer">{locale === "zh" ? "Telegram 社群" : "Telegram Community"}</a>
       </div>
       <span>ONE ORIGIN. INFINITE INTELLIGENCE.</span>

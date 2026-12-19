@@ -1,3 +1,4 @@
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BreadcrumbData, MaturityMark } from "@/components/v10/Marks";
@@ -54,6 +55,8 @@ export default async function VideoPage({ params }: PageParams) {
         <div role="row" className="fi-heads"><span role="columnheader">{t.department}</span><span role="columnheader">{t.now}</span><span role="columnheader">{t.next}</span><span role="columnheader">{t.state}</span></div>
         {departments.map((item) => <div role="row" key={item.id}><h3 role="rowheader">{item.name[locale]}</h3><p role="cell"><b>{t.now}</b>{item.now[locale]}</p><p role="cell"><b>{t.next}</b>{item.next[locale]}</p><div role="cell"><MaturityMark value={item.maturity} locale={locale} /></div></div>)}
       </div></section>
+    <SystemRecord id="onevideo" locale={locale} />
+
     <section className="fi-limits" aria-labelledby="fi-limits"><h2 id="fi-limits">{t.limits}</h2><div><ul>{t.limitItems.map((item) => <li key={item}>{item}</li>)}</ul><Link className="x-link" href={localePath(locale, "/industries")}>{t.others}</Link></div></section>
   </article>;
 }

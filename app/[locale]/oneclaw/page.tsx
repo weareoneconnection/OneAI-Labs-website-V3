@@ -1,3 +1,4 @@
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import Link from "next/link";
 import { ArrowUpRight, LockKeyhole, ShieldCheck, ClipboardCheck, Workflow } from "lucide-react";
 import { localePath } from "@/lib/i18n";
@@ -59,6 +60,8 @@ export default async function OneClawPage({params}:PageParams) {
         <div><h2>{item.title}</h2><p>{item.body}</p></div>
       </article>})}
     </section>
+    <SystemRecord id="oneclaw" locale={locale} />
+
     <section className="v8-research-boundary">
       <p className="v7-deep-eyebrow">EXECUTION / EVIDENCE / AUTHORITY</p>
       <h2>{t.boundaryTitle}</h2>

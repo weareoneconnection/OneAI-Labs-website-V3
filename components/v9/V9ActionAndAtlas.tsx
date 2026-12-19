@@ -4,42 +4,42 @@ import { useState, useRef, useEffect, useCallback, type PointerEvent, type Keybo
 import Link from "next/link";
 import { ProductSignature } from "./ProductSignature";
 import { TheOneActions } from "./TheOneFlagship";
-import { ArrowUpRight, ArrowLeft, ArrowRight, Layers, FlaskConical, Network, Hand } from "lucide-react";
-import { ecosystemEntries, type EcosystemCategory } from "@/data/ecosystem";
+import { ArrowUpRight, ArrowLeft, ArrowRight, Building2, FlaskConical, Hand, Layers, Network } from "lucide-react";
+import { ecosystemEntries } from "@/data/ecosystem";
+import type { Portfolio } from "@/data/strategy/omega";
 import { localePath, type Locale } from "@/lib/i18n";
 
-type Filter = "all" | EcosystemCategory;
+type Filter = "all" | Portfolio;
+/** Class and maturity of every listed system, read from the strategic registry on the server. */
+export type RailFacts = Record<string, { kind: Portfolio; kindLabel: string; maturity: string }>;
 
 const localeCopy = {
   en:{
-    proof:"03 / INTELLIGENCE IN ACTION", title:"From possibility to proof.",
-    body:"Explore four representative workflows. These are capability pathways, not claims of live executions, customer deployments or independently verified benchmarks.",
-    mode:"Workflow outline · Not a verified case study", inspect:"Explore capability", evidence:"View published evidence", explain:"Only source-backed tests and real execution records qualify as verified case studies.",
     atlas:"04 / EXPLORE BY PURPOSE", atlasTitle:"Intelligence, in every form.",
     atlasBody:"Discover the products, infrastructure and research shaping the future of intelligence.",
-    all:"All", product:"Products", platform:"Infrastructure", research:"Research", view:"View project", boundary:"Validation boundary"
+    all:"All", view:"View project", boundary:"Validation boundary"
   },
   zh:{
-    proof:"03 / 智能真实落地", title:"从技术可能，走向可验证成果。",
-    body:"探索四类代表性任务流程。这些是能力路径说明，不代表已经完成真实生产任务、客户交付或独立基准验证。",
-    mode:"工作流示意 · 非已验证案例", inspect:"了解能力", evidence:"查看公开证据", explain:"只有具备真实执行记录与来源依据的测试，才能作为已验证案例公开。",
     atlas:"04 / 按用途探索", atlasTitle:"智能的万千形态。",
     atlasBody:"探索塑造智能未来的产品、基础设施与前沿研究。",
-    all:"全部", product:"产品", platform:"基础设施", research:"独立研究",view:"查看项目",boundary:"验证边界"
+    all:"全部",view:"查看项目",boundary:"验证边界"
   }
 } as const;
 
-export function V9ActionAndAtlas({locale}:{locale:Locale}){
+const icons: Partial<Record<Filter, typeof Layers>> = { flagship: Layers, engine: FlaskConical, service: Network, industry: Building2 };
+
+export function V9ActionAndAtlas({locale,facts}:{locale:Locale;facts:RailFacts}){
   const t=localeCopy[locale];
   const [filter,setFilter]=useState<Filter>("all");
   const [position,setPosition]=useState({index:0,progress:0,atStart:true,atEnd:false});
   const rail=useRef<HTMLDivElement>(null);
   const drag=useRef<{id:number;x:number;left:number;moved:boolean}|null>(null);
   const suppressClick=useRef(false);
-  const order=["oneai-core","oneforge","theone","onemind","onegpu","onefield"];
+  const order=["theone","onemind","onefield","onegpu","oneyi","ai-recycle","oneforge","oneai-core","onemission","oneclaw","oneai-bot","digital-human","onehack","onevideo","construction","oneai-trading"];
   const rank=(id:string)=>order.includes(id)?order.indexOf(id):order.length;
-  const entries=ecosystemEntries.filter(entry=>filter==="all"||entry.category===filter).sort((a,b)=>rank(a.id)-rank(b.id));
-  const tabs: {id:Filter;name:string}[]=[{id:"all",name:t.all},{id:"product",name:t.product},{id:"platform",name:t.platform},{id:"research",name:t.research}];
+  const entries=ecosystemEntries.filter(entry=>filter==="all"||facts[entry.id].kind===filter).sort((a,b)=>rank(a.id)-rank(b.id));
+  const kinds:Filter[]=["flagship","engine","service","industry"];
+  const tabs: {id:Filter;name:string}[]=[{id:"all",name:t.all},...kinds.map(id=>({id,name:Object.values(facts).find(item=>item.kind===id)?.kindLabel??id}))];
   const updatePosition=useCallback(()=>{
     const el=rail.current;if(!el)return;
     const max=Math.max(0,el.scrollWidth-el.clientWidth);
@@ -91,16 +91,16 @@ export function V9ActionAndAtlas({locale}:{locale:Locale}){
       <div className="v9-intro"><p className="v9-eyebrow">{t.atlas}</p><h2 id="v9-atlas-heading">{t.atlasTitle}</h2><p>{t.atlasBody}</p></div>
       <div className="v9-rail-toolbar">
         <div className="v9-filters" role="group" aria-label={zh?"筛选项目类别":"Filter projects by category"}>
-          {tabs.map(tab=>{const Icon=tab.id==="product"?Layers:tab.id==="platform"?Network:tab.id==="research"?FlaskConical:null;return <button type="button" key={tab.id} className={filter===tab.id?"active":""} aria-pressed={filter===tab.id} onClick={()=>setFilter(tab.id)}>{Icon&&<Icon size={16} aria-hidden="true"/>}{tab.name}</button>;})}
+          {tabs.map(tab=>{const Icon=icons[tab.id];return <button type="button" key={tab.id} className={filter===tab.id?"active":""} aria-pressed={filter===tab.id} onClick={()=>setFilter(tab.id)}>{Icon&&<Icon size={16} aria-hidden="true"/>}{tab.name}</button>;})}
         </div>
         <div className="v9-rail-arrows"><button type="button" disabled={position.atStart} aria-label={zh?"向左浏览":"Previous project"} onClick={()=>move(-1)}><ArrowLeft size={21}/></button><button type="button" disabled={position.atEnd} aria-label={zh?"向右浏览":"Next project"} onClick={()=>move(1)}><ArrowRight size={21}/></button></div>
       </div>
       <div className="v9-project-grid v9-card-rail" ref={rail} tabIndex={0} role="region" aria-label={zh?"横向项目目录":"Scrollable project catalog"} onScroll={updatePosition} onKeyDown={keyNavigate} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd} onPointerLeave={e=>{if(drag.current&&!drag.current.moved)pointerEnd(e);}} onClickCapture={e=>{if(suppressClick.current){suppressClick.current=false;if(!(e.target as Element).closest("a,summary,button")){e.preventDefault();e.stopPropagation();}}}}>
-        {entries.map(entry=>{const Icon=entry.category==="product"?Layers:entry.category==="platform"?Network:FlaskConical;return <article className="v9-rail-card" data-project={entry.id} data-category={entry.category} key={entry.id}>
+        {entries.map(entry=>{const fact=facts[entry.id],Icon=icons[fact.kind]??Network;return <article className="v9-rail-card" data-project={entry.id} data-category={entry.category} key={entry.id}>
           <ProductSignature project={entry.id}/>
-          <div className="v9-rail-card-content"><span className="v9-rail-tag"><Icon size={15} aria-hidden="true"/>{entry.category==="product"?t.product:entry.category==="platform"?t.platform:t.research}</span>
-          <h3>{entry.name}</h3><p>{entry.summary[locale]}</p><span className="v9-rail-stage">{entry.stage[locale]}</span>
-          <div className="v9-rail-card-bottom"><div className="v9-rail-card-actions"><Link href={localePath(locale,entry.href)}>{t.view}<ArrowUpRight size={15} aria-hidden="true"/></Link><details className="v9-rail-details"><summary aria-label={(zh?"查看验证边界：":"Validation boundary: ")+entry.name}>•••</summary><div><strong>{entry.stage[locale]}</strong><p><strong>{t.boundary}: </strong>{entry.boundary[locale]}</p></div></details></div></div></div>
+          <div className="v9-rail-card-content"><span className="v9-rail-tag"><Icon size={15} aria-hidden="true"/>{fact.kindLabel}</span>
+          <h3>{entry.name}</h3><p>{entry.summary[locale]}</p><span className="v9-rail-stage">{fact.maturity}</span>
+          <div className="v9-rail-card-bottom"><div className="v9-rail-card-actions"><Link href={localePath(locale,entry.href)}>{t.view}<ArrowUpRight size={15} aria-hidden="true"/></Link><details className="v9-rail-details"><summary aria-label={(zh?"查看验证边界：":"Validation boundary: ")+entry.name}>•••</summary><div><strong>{fact.maturity}</strong><p><strong>{t.boundary}: </strong>{entry.boundary[locale]}</p></div></details></div></div></div>
         </article>;})}
       </div>
       <div className="v9-rail-footer"><span className="v9-rail-count" aria-live="polite">{String(position.index+1).padStart(2,"0")} / {String(entries.length).padStart(2,"0")}</span><div className="v9-rail-progress" role="progressbar" aria-label={zh?"浏览进度":"Browse progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(position.progress*100)}><span style={{width:`${Math.max(8,position.progress*100)}%`}}/></div><span className="v9-rail-hint"><Hand size={17} aria-hidden="true"/>{zh?"拖动或使用方向键探索":"Drag to explore"}</span><div className="v9-key-hint"><kbd>←</kbd><kbd>→</kbd><span>{zh?"或使用方向键":"or use arrow keys"}</span></div></div>

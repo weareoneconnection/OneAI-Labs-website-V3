@@ -2,6 +2,7 @@ import { IntelligenceAtlas } from "@/components/v8/IntelligenceAtlas";
 import { BreadcrumbData } from "@/components/v10/Marks";
 import { OperatingArchitecture } from "@/components/v10/OperatingArchitecture";
 import { GrowthDimensions, StrategicArchitecture } from "@/components/v10/StrategicArchitecture";
+import { railFacts } from "@/lib/omega";
 import { pageMetadata, type PageParams } from "@/lib/seo";
 
 const copy = {
@@ -29,6 +30,6 @@ export default async function EcosystemPage({ params }: PageParams) {
       <div className="x-head"><h2 id="x-directory-title">{t.directory}</h2><p>{t.directoryNote}</p></div>
     </section>
   </div>
-  <div className="x-directory-body"><IntelligenceAtlas locale={locale} /></div>
+  <div className="x-directory-body"><IntelligenceAtlas locale={locale} facts={railFacts(locale)} /></div>
   </>;
 }

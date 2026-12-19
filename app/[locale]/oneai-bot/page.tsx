@@ -1,3 +1,4 @@
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import Link from "next/link";
 import { ArrowUpRight, Bot, Workflow, ShieldCheck, ClipboardCheck } from "lucide-react";
 import { localePath } from "@/lib/i18n";
@@ -56,6 +57,8 @@ export default async function OneAIBotPage({params}:PageParams){
         <div><h2>{part.title}</h2><p>{part.body}</p></div>
       </article>})}
     </section>
+    <SystemRecord id="oneai-bot" locale={locale} />
+
     <section className="v8-research-boundary">
       <p className="v7-deep-eyebrow">SCOPE / VALIDATION</p>
       <h2>{locale==="zh"?"能力需要验证，执行需要授权。":"Capability needs evidence. Execution needs authority."}</h2>

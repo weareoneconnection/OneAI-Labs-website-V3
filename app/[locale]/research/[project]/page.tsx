@@ -1,8 +1,10 @@
+import { railFacts } from "@/lib/omega";
 import Link from "next/link";
 import { ArrowUpRight, FlaskConical, ShieldCheck, GitBranch, Microscope } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProductDossier } from "@/components/products/ProductDossier";
 import { BreadcrumbData } from "@/components/v10/Marks";
+import { OneGpuTracks } from "@/components/omega/OneGpuTracks";
 import { OneYiField } from "@/components/v10/OneYiField";
 import { OneYiRelation } from "@/components/v10/OneYiRelation";
 import { getEcosystemEntry } from "@/data/ecosystem";
@@ -45,7 +47,8 @@ export default async function ResearchProjectPage({params}:ResearchParams){
   if(!node)notFound();
   const trail=<BreadcrumbData locale={locale} trail={[{name:locale==="zh"?"研究":"Research",path:"/research"},{name:node.name,path:`/research/${project}`}]}/>;
   if(project==="oneyi")return <>{trail}<ProductDossier id="oneyi" locale={locale} figure={<OneYiField locale={locale}/>} context={<OneYiRelation locale={locale}/>}/></>;
-  if(project==="onemind"||project==="onegpu")return <>{trail}<ProductDossier id={project} locale={locale}/></>;
+  if(project==="onegpu")return <>{trail}<ProductDossier id="onegpu" locale={locale} figure={<OneGpuTracks locale={locale}/>}/></>;
+  if(project==="onemind")return <>{trail}<ProductDossier id={project} locale={locale}/></>;
   const content=research.onehack[locale],t=labels[locale];
   return <div className="v8-research-project">{trail}
     <header className="v8-research-project-hero">
@@ -53,7 +56,7 @@ export default async function ResearchProjectPage({params}:ResearchParams){
       <span className="v8-research-serial">ONEAI / {t.index}</span>
       <h1>{node.name}</h1>
       <p className="v8-research-question">{content.question}</p>
-      <span className="v8-research-maturity"><ShieldCheck size={16} aria-hidden="true"/>{node.stage[locale]}</span>
+      <span className="v8-research-maturity"><ShieldCheck size={16} aria-hidden="true"/>{railFacts(locale)[node.id].maturity}</span>
     </header>
     <section className="v8-research-parts">
       {[{title:t.question,body:content.question},{title:t.architecture,body:content.architecture},{title:t.evidence,body:content.experiments},{title:t.future,body:content.next}].map((part,i)=><article key={part.title}>

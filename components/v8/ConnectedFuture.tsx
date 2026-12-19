@@ -5,20 +5,20 @@ import { localePath, type Locale } from "@/lib/i18n";
 
 const copy = {
   en: {
-    label:"06 / THE CONNECTED FUTURE",
+    label:"07 / THE CONNECTED FUTURE",
     title:"Intelligence creates possibility.",
     accent:"Connection gives it direction.",
-    description:"What comes next is more than intelligent technology. It is a future shaped by people, ideas, coordination and shared purpose.",
+    description:"OneAI Labs develops the foundations of intelligence. We Are One Connection envisions a more connected civilization.",
     network:"WAOC", networkRole:"A connection and coordination network", networkAction:"Explore the network",
     manifesto:"We Are One Connection", manifestoRole:"A manifesto about connection and collective possibility", manifestoAction:"Read the manifesto",
     vision:"Explore Our Ultimate Vision", visionAction:"Read the Vision White Paper",
     note:"These are related destinations and a shared editorial vision—not a claim of deployed system interoperability."
   },
   zh: {
-    label:"06 / 连接的未来",
+    label:"07 / 连接的未来",
     title:"智能创造可能。",
     accent:"连接赋予方向。",
-    description:"未来不仅属于智能技术，也来自人与人、组织、知识、行动以及共同愿景之间的可信连接。",
+    description:"OneAI Labs 研发智能的基础。We Are One Connection 描绘一个更加相连的文明。",
     network:"WAOC", networkRole:"连接与协调网络", networkAction:"探索连接网络",
     manifesto:"We Are One Connection", manifestoRole:"关于连接与共同可能的愿景宣言", manifestoAction:"阅读连接宣言",
     vision:"探索我们的终极愿景", visionAction:"阅读愿景白皮书",

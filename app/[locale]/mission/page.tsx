@@ -1,3 +1,4 @@
+import { SystemRecord } from "@/components/omega/SystemRecord";
 import { Activity, BadgeCheck, GitBranch, RefreshCcw, ShieldCheck, Users } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { FeatureCard } from "@/components/cards/FeatureCard";
@@ -85,7 +86,7 @@ export default async function MissionPage({ params }: PageParams) {
       </section>
       <AgentMissionDemo locale={locale} />
       <VerticalDetail locale={locale} content={t.detail} />
-      <FinalCTASection locale={locale} />
+      <SystemRecord id="onemission" locale={locale} /><FinalCTASection locale={locale} />
     </>
   );
 }

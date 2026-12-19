@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { architecturePillars } from "@/data/v6-architecture";
+import { getSystem, layers } from "@/data/strategy/registry";
 import { researchEntries, productEntries } from "@/data/ecosystem";
 import { ArchitectureStages } from "@/components/v10/StrategicArchitecture";
 import { GenesisDirections } from "@/components/v10/Genesis";
 import { localePath, type Locale } from "@/lib/i18n";
+import { railFacts } from "@/lib/omega";
+
+/** Where each layer of the architecture is explained further. */
+const layerHref: Record<string, string> = { os: "/theone", engines: "/research", services: "/agent-os", industry: "/industries", trust: "/trust" };
 
 const labels = {
   en: {
     tech: "TECHNOLOGY / SYSTEM DESIGN", techTitle: "A system of intelligence.\nBuilt with boundaries.", techIntro: "Models are only a beginning. We separate capability evaluation, cognitive coordination, task execution and independent proof so the architecture remains inspectable rather than magical.",
-    techIndex: "THE RESPONSIBILITY INDEX", techIndexIntro: "Explore each domain and its explicitly defined authority. Research interfaces are not presented as verified production integrations.",
+    across: "Every layer", techIndex: "THE FOUR LAYERS", techIndexIntro: "One operating system, six engines, the services that run on them and the industries they serve. Research interfaces are not presented as verified production integrations.",
     techPrinciple: "DESIGN PRINCIPLE", techQuote: "Power without accountability is not progress.", techNote: "A system boundary is an engineering commitment, not a production certification.",
     products: "Explore products", evidence: "Inspect evidence", reach: "Where technology meets reality.",
     research: "RESEARCH / FRONTIERS", researchTitle: "The next frontier\nis an open question.", researchIntro: "We publish directions, technical maturity and unanswered questions. A prototype is not a product; an automated test is not real-world validation.",
@@ -21,7 +25,7 @@ const labels = {
   },
   zh: {
     tech: "技术 / 系统设计", techTitle: "智能系统，\n边界清晰。", techIntro: "模型只是起点。通过区分能力评测、认知协调、任务执行和独立验证，让技术体系能够被理解、审查与追溯。",
-    techIndex: "系统职责索引", techIndexIntro: "逐层探索职责与权限边界。研究接口不等于已经通过真实生产集成验证。",
+    across: "贯穿各层", techIndex: "四层架构", techIndexIntro: "一个操作系统、六个基础引擎、在其上运行的服务，以及它们所服务的产业。研究接口不等于已经通过真实生产集成验证。",
     techPrinciple: "设计原则", techQuote: "没有责任边界的强大能力，不是真正的进步。", techNote: "明确系统职责是一种工程承诺，但并不代表已经取得生产认证。",
     products: "探索产品", evidence: "查看证据", reach: "从技术走向真实世界。",
     research: "研究 / 前沿", researchTitle: "未来的边界，\n始于开放的问题。", researchIntro: "我们展示研究方向、技术成熟度和尚未解决的问题。原型不等于产品，自动化测试不等于真实场景验证。",
@@ -48,10 +52,10 @@ export function TechnologyEditorial({ locale }: { locale: Locale }) {
     <section className="v7-deep-index" aria-labelledby="v7-tech-index">
       <div className="v7-deep-index-header"><p className="v7-deep-eyebrow">{t.techIndex}</p><h2 id="v7-tech-index">{t.reach}</h2><p>{t.techIndexIntro}</p></div>
       <div className="v7-stack-list">
-        {architecturePillars.map((pillar) => <article key={pillar.id} className="v7-stack-row">
-          <div className="v7-stack-marker">{pillar.number} / 04</div>
-          <div><h3>{pillar.name[locale]}</h3><p>{pillar.explanation[locale]}</p><div className="v7-stack-systems">{pillar.systems.map(system => <span key={system}>{system}</span>)}</div></div>
-          <Link href={localePath(locale, pillar.detailHref)} aria-label={pillar.name[locale]}><ArrowUpRight size={24}/></Link>
+        {layers.filter(layer => layer.level || layer.id === "trust").sort((a, b) => (a.level ?? 9) - (b.level ?? 9)).map((layer) => <article key={layer.id} className="v7-stack-row">
+          <div className="v7-stack-marker">{layer.level ? `${layer.level} / 4` : t.across}</div>
+          <div><h3>{layer.name[locale]}</h3><p>{layer.note[locale]}</p><div className="v7-stack-systems">{layer.systems.map(id => { const system = getSystem(id); return <span key={id}>{system.name[locale]}</span>; })}</div></div>
+          <Link href={localePath(locale, layerHref[layer.id])} aria-label={layer.name[locale]}><ArrowUpRight size={24}/></Link>
         </article>)}
       </div>
     </section>
@@ -72,7 +76,7 @@ export function ResearchEditorial({ locale }: { locale: Locale }) {
       {researchEntries.map((track,i)=><article className="v7-research-entry" key={track.id}>
         <span className="v7-research-number">0{i+1}</span>
         <div><h3><Link className="v8-research-title-link" href={localePath(locale,track.researchHref ?? track.href)}>{track.name}<ArrowUpRight size={20} aria-hidden="true"/></Link></h3><p>{track.summary[locale]}</p></div>
-        <div className="v7-research-evidence"><span>{t.researchStatus}</span><strong>{track.stage[locale]}</strong><span>{t.researchBoundary}</span><p>{track.boundary[locale]}</p></div>
+        <div className="v7-research-evidence"><span>{t.researchStatus}</span><strong>{railFacts(locale)[track.id].maturity}</strong><span>{t.researchBoundary}</span><p>{track.boundary[locale]}</p></div>
       </article>)}
     </section>
     <section className="v7-process"><p className="v7-deep-eyebrow">{t.researchProcess}</p><div className="v7-process-steps">{t.researchSteps.map((step,i)=><div key={step}><span>0{i+1}</span><strong>{step}</strong></div>)}</div><p>{t.researchFoot}</p><Link href={localePath(locale, "/ecosystem")}>{t.architecture}<ArrowUpRight size={19} aria-hidden="true"/></Link></section>
@@ -92,7 +96,7 @@ export function ProductsEditorial({ locale }: { locale: Locale }) {
     <section className="v7-product-index"><p className="v7-deep-eyebrow">{t.productMore}</p><h2>{t.productMore}</h2>
       {others.map((item,i)=><Link className="v7-product-row" key={item.id} href={localePath(locale,item.href)}>
         <span>0{i+2}</span>
-        <div><small>{item.stage[locale]}</small><strong>{item.name}</strong><p>{item.summary[locale]}</p></div><ArrowUpRight size={24} aria-hidden="true"/>
+        <div><small>{railFacts(locale)[item.id].maturity}</small><strong>{item.name}</strong><p>{item.summary[locale]}</p></div><ArrowUpRight size={24} aria-hidden="true"/>
       </Link>)}
       <p className="v7-product-disclaimer">{t.productNote}</p>
     </section>

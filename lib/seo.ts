@@ -40,6 +40,7 @@ export function pageMetadata(
       images: [{ url: socialImage, width: 1200, height: 630, alt: site.name }]
     },
     twitter: {
+      site: "@WAOConnectOne",
       card: "summary_large_image",
       title: `${title} | ${site.name}`,
       description,

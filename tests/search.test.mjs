@@ -48,7 +48,8 @@ test("Page titles are unique and not cut off in search results", () => {
 test("One identity, no unconfirmed profiles, and the feeds exist", () => {
   const identity = read("lib/identity.ts");
   assert.match(identity, /#organization/); assert.match(identity, /officialProfiles\.length \? \{ sameAs/);
-  assert.doesNotMatch(identity, /aggregateRating|award|WAOConnectOne/);
+  assert.doesNotMatch(identity, /aggregateRating|award|WAOCGlobalCommunity/);
+  assert.match(identity, /officialProfiles: readonly string\[\] = \["https:\/\/x\.com\/WAOConnectOne"\]/);
   assert.ok(existsSync(join(root, "public/brand/oneai-v4.1-symbol-black.svg")));
   for (const path of ["app/feed.xml/route.ts", "app/zh/feed.xml/route.ts", "app/llms.txt/route.ts"]) assert.ok(existsSync(join(root, path)), path);
   assert.match(read("app/llms.txt/route.ts"), /No system here has passed production acceptance/);

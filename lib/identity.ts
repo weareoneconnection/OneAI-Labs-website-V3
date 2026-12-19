@@ -9,7 +9,7 @@ export const websiteId = `${site.url}/#website`;
 /** Profiles that represent OneAI Labs itself and that the company has confirmed. Leave community and
  * personal accounts out: `sameAs` states that the profile and the company are the same thing.
  */
-export const officialProfiles: readonly string[] = [];
+export const officialProfiles: readonly string[] = ["https://x.com/WAOConnectOne"];
 
 export const organizationSchema = {
   "@context": "https://schema.org",

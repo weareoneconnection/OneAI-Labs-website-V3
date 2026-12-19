@@ -67,6 +67,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       images: [{ url: socialImage, width: 1200, height: 630, alt: site.name }]
     },
     twitter: {
+      site: "@WAOConnectOne",
       card: "summary_large_image",
       title: "OneAI Labs",
       description: locale === "zh" ? "面向真实世界的智能基础设施" : "Intelligence Infrastructure for Real Work",
